@@ -137,18 +137,24 @@ def _submit_and_wait_tap_job(
     """Submit a lightweight Gaia@AIP query job selecting source_ids and wait for COMPLETED."""
     id_str = ",".join(str(int(s)) for s in source_ids)
     queue = "5m" if len(source_ids) > 200 else "30s"
-    r1 = sess.post(
-        f"{AIP_BASE_URL}/query/api/jobs/",
-        json={
-            "query": f"SELECT source_id FROM gaiadr4.gaia_source WHERE source_id IN ({id_str})",
-            "query_language": "adql-2.0",
-            "queue": queue,
-            "table_name": table_label[:60],
-        },
-        headers=hdrs,
-        timeout=timeout_sec,
-    )
-    if r1.status_code not in (200, 201):
+    r1 = None
+    for sub_try in range(2):
+        r1 = sess.post(
+            f"{AIP_BASE_URL}/query/api/jobs/",
+            json={
+                "query": f"SELECT source_id FROM gaiadr4.gaia_source WHERE source_id IN ({id_str})",
+                "query_language": "adql-2.0",
+                "queue": queue,
+                "table_name": table_label[:60],
+            },
+            headers=hdrs,
+            timeout=timeout_sec,
+        )
+        if r1.status_code in (200, 201):
+            break
+        if r1.status_code in (502, 503, 504) and sub_try == 0:
+            time.sleep(15.0)
+            continue
         raise RuntimeError(f"AIP TAP submit HTTP {r1.status_code}: {r1.text[:200]}")
     jid = r1.json()["id"]
 
@@ -194,13 +200,20 @@ def _fetch_one_delivery_parquet(
     """Create, poll, stream, validate, and atomically save one Data Delivery Parquet file."""
     aip_table = AIP_PRODUCT_TABLE_MAP[product]
     t0 = time.time()
-    rp = sess.post(
-        f"{AIP_BASE_URL}/query/api/jobs/{tap_job_id}/download/data-delivery/",
-        json={"table_name": aip_table, "response_format": "parquet"},
-        headers=hdrs,
-        timeout=timeout_sec,
-    )
-    if rp.status_code not in (200, 201):
+    rp = None
+    for create_try in range(2):
+        rp = sess.post(
+            f"{AIP_BASE_URL}/query/api/jobs/{tap_job_id}/download/data-delivery/",
+            json={"table_name": aip_table, "response_format": "parquet"},
+            headers=hdrs,
+            timeout=timeout_sec,
+        )
+        if rp.status_code in (200, 201):
+            break
+        if rp.status_code in (502, 503, 504) and create_try == 0:
+            print(f"  [AIP] transient {rp.status_code} on DD create {aip_table}; backing off 15s once", flush=True)
+            time.sleep(15.0)
+            continue
         raise RuntimeError(f"AIP DD create {aip_table} HTTP {rp.status_code}: {rp.text[:200]}")
     djid = rp.json()["id"]
 
@@ -237,26 +250,32 @@ def _fetch_one_delivery_parquet(
         time.sleep(3.0)
 
     tmp_path = dest_path.with_suffix(dest_path.suffix + ".part")
-    try:
-        with sess.get(
-            f"{AIP_BASE_URL}/query/api/jobs/{tap_job_id}/download/data-delivery/{djid}/?download=true",
-            stream=True,
-            timeout=timeout_sec,
-        ) as resp:
-            if resp.status_code != 200:
-                raise RuntimeError(f"AIP DD stream {aip_table} HTTP {resp.status_code}: {resp.text[:160]}")
-            with open(tmp_path, "wb") as f:
-                for block in resp.iter_content(chunk_size=65536):
-                    if block:
-                        f.write(block)
-        if not is_valid_parquet(tmp_path):
-            sz = tmp_path.stat().st_size if tmp_path.exists() else 0
-            raise RuntimeError(f"Invalid Parquet received for {aip_table} ({sz} bytes)")
-        tmp_path.replace(dest_path)
-    except Exception:
-        if tmp_path.exists():
-            tmp_path.unlink(missing_ok=True)
-        raise
+    for stream_try in range(2):
+        try:
+            with sess.get(
+                f"{AIP_BASE_URL}/query/api/jobs/{tap_job_id}/download/data-delivery/{djid}/?download=true",
+                stream=True,
+                timeout=timeout_sec,
+            ) as resp:
+                if resp.status_code in (502, 503, 504) and stream_try == 0:
+                    print(f"  [AIP] transient {resp.status_code} on DD stream {aip_table}; backing off 15s once", flush=True)
+                    time.sleep(15.0)
+                    continue
+                if resp.status_code != 200:
+                    raise RuntimeError(f"AIP DD stream {aip_table} HTTP {resp.status_code}: {resp.text[:160]}")
+                with open(tmp_path, "wb") as f:
+                    for block in resp.iter_content(chunk_size=65536):
+                        if block:
+                            f.write(block)
+            if not is_valid_parquet(tmp_path):
+                sz = tmp_path.stat().st_size if tmp_path.exists() else 0
+                raise RuntimeError(f"Invalid Parquet received for {aip_table} ({sz} bytes)")
+            tmp_path.replace(dest_path)
+            break
+        except Exception:
+            if tmp_path.exists():
+                tmp_path.unlink(missing_ok=True)
+            raise
 
     return time.time() - t0
 
