@@ -42,7 +42,7 @@ DATALINK_PRODUCTS: Tuple[str, ...] = (
 DATALINK_DATA_STRUCTURE: str = "DATAMODEL_GAIA"
 DATALINK_FORMAT: str = "fits"
 ANON_DATALINK_CHUNK_SIZE: int = 5            # Measured ~25s/star on ESAC DR4; 5 stars (~125s) stays safely under 300s proxy timeout
-DATALINK_MAX_WORKERS: int = 8                # Concurrent HTTP workers for parallel DataLink retrieval
+DATALINK_MAX_WORKERS: int = 8                # Empirically optimal on ESAC DR4 (125-145s/wave; 12 workers queued to 250s)
 AUTH_DATALINK_CHUNK_SIZE: int = 10           # Safe chunk size under 300s proxy timeout
 MAX_CONSECUTIVE_FAILURES: int = 2            # Hard rule: stop after 2 identical failures
 

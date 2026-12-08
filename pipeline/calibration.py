@@ -95,7 +95,10 @@ def compute_calibration_summary(
         df_sample[["source_id", "phot_g_mean_mag", "bp_rp", "distance_pc", "ruwe", "role"]],
         on="source_id",
         how="left",
+        suffixes=("", "_sample"),
     )
+    if "role" not in m.columns and "role_sample" in m.columns:
+        m["role"] = m["role_sample"]
     ok = m[m["status"] == "ok"].copy()
 
     # Bin by G magnitude (9-10.5, 10.5-12, 12-13, 13-14, 14-15)

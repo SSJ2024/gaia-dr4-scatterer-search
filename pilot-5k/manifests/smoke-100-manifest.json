@@ -1,0 +1,633 @@
+{
+  "batch_id": "smoke-100",
+  "status": "done",
+  "completed_utc": "2026-12-08T14:50:20Z",
+  "n_stars_requested": 100,
+  "n_stars_joined": 100,
+  "n_stars_analyzed_ok": 95,
+  "n_candidates_flagged": 0,
+  "n_candidates_non_control": 0,
+  "throughput": {
+    "batch_name": "smoke-100",
+    "download_mb": 9.236,
+    "kb_per_star": 90.19,
+    "download_sec": 0.05,
+    "throughput_gb_per_hr": 621.4717,
+    "unpack_sec": 14.23,
+    "fit_cpu_sec": 10.42,
+    "ms_per_star_cpu": 104.2,
+    "n_time_slides_per_star": 200,
+    "wall_sec_total": 24.85
+  },
+  "global_calibration": {
+    "median_al_rms_m1_mas": 0.0346,
+    "median_g_mmag_rms": 2.611,
+    "median_rho_wf": -0.0277,
+    "median_intra_pair_corr": -0.1076,
+    "frac_gate_switched": 0.2986003110419907,
+    "frac_gclass_switched": 0.061610240459385096,
+    "n_row4_af8_transits": 1360
+  },
+  "raw_files": [
+    {
+      "file": "EPOCH_ASTROMETRY_c001_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c001",
+      "n_requested": 5,
+      "bytes": 217478,
+      "elapsed_sec": 0.0,
+      "sha256": "26c18f81901fb3b90945a313768a87d9ad488f130478d0e8050193ed01d7af6e",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c001_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c001",
+      "n_requested": 5,
+      "bytes": 27803,
+      "elapsed_sec": 0.0,
+      "sha256": "b5ae8929f352a71eb4e9306ceffd1f0a2c4a7c9b520045f598722ab2df665c5b",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c001_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c001",
+      "n_requested": 5,
+      "bytes": 83117,
+      "elapsed_sec": 0.0,
+      "sha256": "986cc8ba69208605e0251a23993d06360f07391fd604930887ca53a3d59d0568",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c002_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c002",
+      "n_requested": 5,
+      "bytes": 248811,
+      "elapsed_sec": 0.0,
+      "sha256": "c980281b06e392f3aa6210235e9d6b14b6e06d03e0c2da230aa1da1d8fb51719",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c002_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c002",
+      "n_requested": 5,
+      "bytes": 33945,
+      "elapsed_sec": 0.0,
+      "sha256": "1aaac02259104c3b4ed540557f2c52d00f19f36c4deb3791335447670d9f709d",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c002_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c002",
+      "n_requested": 5,
+      "bytes": 97458,
+      "elapsed_sec": 0.0,
+      "sha256": "e1b357af0d3f1505dad3780d1618ee6fdaea6cb6a0bd8fe70e8be73eda8f89fe",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c003_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c003",
+      "n_requested": 5,
+      "bytes": 313536,
+      "elapsed_sec": 0.0,
+      "sha256": "bc1eb407dd75fecdc8ed081cf3942b9b30090afbe3e39be5147ad8b71cb991b9",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c003_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c003",
+      "n_requested": 5,
+      "bytes": 37994,
+      "elapsed_sec": 0.0,
+      "sha256": "ea157916d3cb0589863c963fc312196d4e57e9009b03060cdf8a2594828222e0",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c003_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c003",
+      "n_requested": 5,
+      "bytes": 111318,
+      "elapsed_sec": 0.0,
+      "sha256": "113cb6a795f7fa87c10c48c3738ca3ba1e7d642e10644fe1dabc5943feabb054",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c004_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c004",
+      "n_requested": 5,
+      "bytes": 454265,
+      "elapsed_sec": 0.0,
+      "sha256": "6ba1005f890692ae6523ca1a5dca7eb8350a2f97c7426f170b5ae6db03d89a4e",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c004_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c004",
+      "n_requested": 5,
+      "bytes": 54725,
+      "elapsed_sec": 0.0,
+      "sha256": "68df917e76c4e0c921f33aa8b6d9b2ee477fbb46216abf5b8a6b6c97518ed8fe",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c004_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c004",
+      "n_requested": 5,
+      "bytes": 158704,
+      "elapsed_sec": 0.0,
+      "sha256": "209fb9e99ca185994248e5892b1c570e16e43b91bf969360b2879880d5b183a6",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c005_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c005",
+      "n_requested": 5,
+      "bytes": 331709,
+      "elapsed_sec": 0.0,
+      "sha256": "4789f0eadbc8ab863c7cda2eca98ff7caa7a8479e6fd17ae8a06e56cbfb3b185",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c005_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c005",
+      "n_requested": 5,
+      "bytes": 39577,
+      "elapsed_sec": 0.0,
+      "sha256": "9e40464e06bc50a65502cf0fa7fbc1500e157828e2f30321b71d5c59de472271",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c005_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c005",
+      "n_requested": 5,
+      "bytes": 127483,
+      "elapsed_sec": 0.0,
+      "sha256": "95dff21d108c0861d7ad7e19beb90227ac38fcf2cefb19e169ae8ececb2059a6",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c006_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c006",
+      "n_requested": 5,
+      "bytes": 335831,
+      "elapsed_sec": 0.0,
+      "sha256": "0919127ea0a260343a2ceed3a184e2a20eae5e1e40698a6956db1897faec4000",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c006_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c006",
+      "n_requested": 5,
+      "bytes": 42788,
+      "elapsed_sec": 0.0,
+      "sha256": "a671bb6171c5212d06fbf236b23c761b50ba4c6873c26d58d189bca0953082dc",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c006_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c006",
+      "n_requested": 5,
+      "bytes": 130793,
+      "elapsed_sec": 0.0,
+      "sha256": "0eeab1d17a837fa84de623c0ae83434193a43344272e6eeaafcb984cd6dfa06e",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c007_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c007",
+      "n_requested": 5,
+      "bytes": 349549,
+      "elapsed_sec": 0.0,
+      "sha256": "d9bcab2b54965f10b79b2e6002bd763a0bcbc35999f2687ab9401afdef11f013",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c007_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c007",
+      "n_requested": 5,
+      "bytes": 37952,
+      "elapsed_sec": 0.0,
+      "sha256": "15ef29e8b238a954ff7afa55d452bb22b3221907108e3ebe5426a26e5a23086d",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c007_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c007",
+      "n_requested": 5,
+      "bytes": 121406,
+      "elapsed_sec": 0.0,
+      "sha256": "4ad1e82a3829ed22198784ae4cac7cdd8dd302b1b4e9a9be282d496b09dfab44",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c008_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c008",
+      "n_requested": 5,
+      "bytes": 290075,
+      "elapsed_sec": 0.0,
+      "sha256": "333dc42f7f760296032684c29f815b9f43f2229b04783e81c91f2cda86373490",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c008_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c008",
+      "n_requested": 5,
+      "bytes": 36396,
+      "elapsed_sec": 0.0,
+      "sha256": "46fa3904c0f4077744fa9e092f4b5a5ca3665b08fd9b9fce4316ce621d43a2af",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c008_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c008",
+      "n_requested": 5,
+      "bytes": 108591,
+      "elapsed_sec": 0.0,
+      "sha256": "9092a97605f4f7d159290dc11e90ae9ba95f996674de20bd690e1816f01f8c04",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c009_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c009",
+      "n_requested": 5,
+      "bytes": 391858,
+      "elapsed_sec": 0.0,
+      "sha256": "8abe4a537c90c7e8f0e3f6dffa75b58f9966e99ea0989565686af116dacde232",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c009_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c009",
+      "n_requested": 5,
+      "bytes": 49636,
+      "elapsed_sec": 0.0,
+      "sha256": "f9d753d1ef6846e65ce552a9044c5d76f2b2f7c9699926270b0467f035d5b97b",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c009_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c009",
+      "n_requested": 5,
+      "bytes": 150951,
+      "elapsed_sec": 0.0,
+      "sha256": "31413dd6eb1bb519c13d4509838d52ee03f1735bc5ec1b739fb3bb6dbb808241",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c010_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c010",
+      "n_requested": 5,
+      "bytes": 294625,
+      "elapsed_sec": 0.0,
+      "sha256": "5d75e861b2446febc40f60f5eca41406e8b7e6646e76f7da6c378b63d4385de7",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c010_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c010",
+      "n_requested": 5,
+      "bytes": 35538,
+      "elapsed_sec": 0.0,
+      "sha256": "b150f35d8ea475f0a51ddbe372098561ef30dc41538b801858260b1a26622d40",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c010_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c010",
+      "n_requested": 5,
+      "bytes": 109970,
+      "elapsed_sec": 0.0,
+      "sha256": "3d35607ac039d9a3ccc39b34a6e9bf43948abb7def1719a1a646bdc101f42fbe",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c011_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c011",
+      "n_requested": 5,
+      "bytes": 302382,
+      "elapsed_sec": 0.0,
+      "sha256": "0d09dade30127e7b923a5487e21f7f2ed73aed00a0da8c7c8f4156935fc39c70",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c011_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c011",
+      "n_requested": 5,
+      "bytes": 39322,
+      "elapsed_sec": 0.0,
+      "sha256": "3c0faa46d12caf763ec49e95a7a17f23e081425f1d8a1067b6c81389f72cc2a6",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c011_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c011",
+      "n_requested": 5,
+      "bytes": 114068,
+      "elapsed_sec": 0.0,
+      "sha256": "1a54e38408fbe207804a2c418ab575772e4bbcd285c7021e8d39f3dc6c67b3c5",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c012_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c012",
+      "n_requested": 5,
+      "bytes": 297672,
+      "elapsed_sec": 0.0,
+      "sha256": "44ad7ee9c4ed523cd7a082904282e629c6e6766b100ceaa3bcd62b89bc0be112",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c012_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c012",
+      "n_requested": 5,
+      "bytes": 33729,
+      "elapsed_sec": 0.0,
+      "sha256": "a96ed6856177e3577fb4e234761b35b217055c350f2c0bdc7d215bd7519a7191",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c012_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c012",
+      "n_requested": 5,
+      "bytes": 98852,
+      "elapsed_sec": 0.0,
+      "sha256": "176883a5e3b5276441a0c98dcb05801175cbea9ac75046b7e83f9ee94ee3dcb9",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c013_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c013",
+      "n_requested": 5,
+      "bytes": 233168,
+      "elapsed_sec": 0.0,
+      "sha256": "660bb00996f41fff090efffb8c75fd16bb1625a6e44d8e7f74ab6c1ee5e5f87e",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c013_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c013",
+      "n_requested": 5,
+      "bytes": 29554,
+      "elapsed_sec": 0.0,
+      "sha256": "8d373a566d4a60d1f14d2ca49a767dd3b834b7d57e45d694f5f6903828b73b43",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c013_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c013",
+      "n_requested": 5,
+      "bytes": 90111,
+      "elapsed_sec": 0.0,
+      "sha256": "aa0a611e714aba5a3246b18cade34811afd4b4a2367f7e7e99ee64193a92fb9d",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c014_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c014",
+      "n_requested": 5,
+      "bytes": 272485,
+      "elapsed_sec": 0.0,
+      "sha256": "85514b475367f2291a46c779b0a8ffb935d8762b18fe40bb8e6f03b163d0f6f6",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c014_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c014",
+      "n_requested": 5,
+      "bytes": 31492,
+      "elapsed_sec": 0.0,
+      "sha256": "cbbd9969614d164ce40a272ff6abd6d55d6115ce803ec6de1388c9b6613e3783",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c014_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c014",
+      "n_requested": 5,
+      "bytes": 105352,
+      "elapsed_sec": 0.0,
+      "sha256": "17f9d36c6541934bd78cb3db7380e33edd5ea4e2346b2faa24c9cdce7184750f",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c015_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c015",
+      "n_requested": 5,
+      "bytes": 287695,
+      "elapsed_sec": 0.0,
+      "sha256": "4e07ea3e1435fa57cea6054f03b9cca3f3cae9312d4c230cc4e7a1bdc219d40e",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c015_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c015",
+      "n_requested": 5,
+      "bytes": 38383,
+      "elapsed_sec": 0.0,
+      "sha256": "3dda387e0aac7fda5c1ef174046f5047e23dc758d1af0392a4fcc1f9e2888833",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c015_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c015",
+      "n_requested": 5,
+      "bytes": 115677,
+      "elapsed_sec": 0.0,
+      "sha256": "92a934533ee32ffdb25f376846c1f668577028655a97951b400b4568801bf1c3",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c016_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c016",
+      "n_requested": 5,
+      "bytes": 250307,
+      "elapsed_sec": 0.0,
+      "sha256": "e7adc0c50aa94a745763e634f0a64378d155771e1fc23fb7d3f2961dd04a90bf",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c016_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c016",
+      "n_requested": 5,
+      "bytes": 34702,
+      "elapsed_sec": 0.0,
+      "sha256": "c1351bfa25efe27ff92d01aff8748d3b8ec3b0aecb3269ba56d44490177e97a1",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c016_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c016",
+      "n_requested": 5,
+      "bytes": 101215,
+      "elapsed_sec": 0.0,
+      "sha256": "cb00ae02707c364fecd510403a3d2a58b6e45ed07bb3ab83cc53376388a6e8ff",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c017_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c017",
+      "n_requested": 5,
+      "bytes": 323019,
+      "elapsed_sec": 0.0,
+      "sha256": "cd9aa1898a29180a4b87c1515d1b141128fba612585bb4c120ab384089953404",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c017_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c017",
+      "n_requested": 5,
+      "bytes": 36763,
+      "elapsed_sec": 0.0,
+      "sha256": "b5a3916762dde89c90e24b5d6e0fae5887e5d9c93ecce28865a48fc9b8cabcc4",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c017_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c017",
+      "n_requested": 5,
+      "bytes": 121767,
+      "elapsed_sec": 0.0,
+      "sha256": "6884650be1e0a78010c1ff3266ee8b2c2910a351dbd3f93d64ac3d611617a505",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c018_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c018",
+      "n_requested": 5,
+      "bytes": 331159,
+      "elapsed_sec": 0.0,
+      "sha256": "2464fad4be7095d420946cac4fad999995eeae8d10b54bc3ab89e4889ac9032b",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c018_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c018",
+      "n_requested": 5,
+      "bytes": 42014,
+      "elapsed_sec": 0.0,
+      "sha256": "139250630c867c86ff500168cfd965ac3e6f898a9934f0ad2a40affc1125e9b3",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c018_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c018",
+      "n_requested": 5,
+      "bytes": 132883,
+      "elapsed_sec": 0.0,
+      "sha256": "bad15dbee3bb33b8ffbed9dae4926716e706eda861f3bc4058539602ceee858b",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c019_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c019",
+      "n_requested": 5,
+      "bytes": 401520,
+      "elapsed_sec": 0.0,
+      "sha256": "c3c608f67e0de78cb292ab1d3543306cd680ad1caef3c7fb3af7f22cb39cbf8b",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c019_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c019",
+      "n_requested": 5,
+      "bytes": 52144,
+      "elapsed_sec": 0.0,
+      "sha256": "248055242143fce9809e84a455263809dd964b9ad0ecbbb1b18de3088fadb6d3",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c019_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c019",
+      "n_requested": 5,
+      "bytes": 153161,
+      "elapsed_sec": 0.0,
+      "sha256": "5038e5071563e46c74872671b26ceaaa300b10a7cecb968acbcbd390d872efdd",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_ASTROMETRY_c020_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_ASTROMETRY",
+      "chunk": "c020",
+      "n_requested": 5,
+      "bytes": 224816,
+      "elapsed_sec": 0.0,
+      "sha256": "5b12c71efc2f10486723999b7ad335a25d5a43ac56ff46a251c432390a8fbaf1",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_c020_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY",
+      "chunk": "c020",
+      "n_requested": 5,
+      "bytes": 29460,
+      "elapsed_sec": 0.0,
+      "sha256": "d521009b3a828acee5f0b85bcaed6a6ea91441bf2b48ab4b1e3b704b28d23b90",
+      "cached": true
+    },
+    {
+      "file": "EPOCH_PHOTOMETRY_CCD_c020_DATAMODEL_GAIA.fits.zip",
+      "product": "EPOCH_PHOTOMETRY_CCD",
+      "chunk": "c020",
+      "n_requested": 5,
+      "bytes": 87119,
+      "elapsed_sec": 0.0,
+      "sha256": "72bc2de3bef7a88a511b80dd959d2a7d931a3af8845946d46ba461d40278e2a3",
+      "cached": true
+    }
+  ]
+}

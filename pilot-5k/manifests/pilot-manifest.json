@@ -1,0 +1,16 @@
+{
+  "updated_utc": "2026-12-08T14:50:58Z",
+  "pilot_scope": "pilot-5k (10 x 500 stars)",
+  "smoke_100_done": true,
+  "batches_done": 0,
+  "batches_total": 10,
+  "completed_batch_ids": [],
+  "next_batch": "batch-001",
+  "total_stars_analyzed_ok": 0,
+  "raw_fits_gb_batches": 0.0,
+  "raw_fits_gb_including_smoke": 0.0092,
+  "candidates_flagged_global_fdr": 0,
+  "candidates_flagged_non_control": 0,
+  "mean_ms_per_star_cpu": null,
+  "colab_compute_units_used": 0.0
+}

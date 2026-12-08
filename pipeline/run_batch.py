@@ -280,7 +280,7 @@ def run_single_batch(
         pilot_fid = ensure_folder("pilot-5k", cfg.drive_root_folder_id, cache=cache)
         b_ids = ensure_batch_drive_tree(pilot_fid, batch_name, cache=cache)
         for sub in ("raw", "processed", "analysis", "diagnostics", "logs"):
-            sync_dir_to_drive(batch_dir / sub, b_ids[sub])
+            sync_dir_to_drive(batch_dir / sub, b_ids[sub], skip_existing=(sub == "raw"))
         upload_or_update_file(batch_dir / "manifest.json", b_ids["batch_root"])
         print(f"  [Drive] Synced {batch_name} to Google Drive in {time.time() - t_up:.1f}s")
 

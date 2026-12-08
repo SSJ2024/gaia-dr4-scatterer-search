@@ -91,18 +91,36 @@ def upload_or_update_file(
     return ""
 
 
-def sync_dir_to_drive(local_dir: Path, parent_folder_id: str) -> Dict[str, str]:
+def sync_dir_to_drive(
+    local_dir: Path,
+    parent_folder_id: str,
+    skip_existing: bool = False,
+    max_workers: int = 6,
+) -> Dict[str, str]:
     """Upload or update every file inside local_dir into Drive folder parent_folder_id."""
+    import concurrent.futures
+
     local_dir = Path(local_dir)
     if not local_dir.exists():
         return {}
     items = list_folder(parent_folder_id)
     existing = {it["name"]: it["id"] for it in items if it.get("mimeType") != "application/vnd.google-apps.folder"}
+    files = [p for p in sorted(local_dir.iterdir()) if p.is_file() and not p.name.startswith(".")]
     uploaded: Dict[str, str] = {}
-    for p in sorted(local_dir.iterdir()):
-        if p.is_file() and not p.name.startswith("."):
-            fid = upload_or_update_file(p, parent_folder_id, existing_map=existing)
-            uploaded[p.name] = fid
+
+    def _one(p: Path) -> tuple[str, str]:
+        if skip_existing and p.name in existing:
+            return p.name, existing[p.name]
+        if p.name in existing:
+            fid = existing[p.name]
+            _run_gdrive(["mutate", "update", fid, str(p)])
+            return p.name, fid
+        _run_gdrive(["mutate", "upload", str(p), "--parent", parent_folder_id])
+        return p.name, "uploaded"
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as ex:
+        for name, fid in ex.map(_one, files):
+            uploaded[name] = fid
     return uploaded
 
 

@@ -1,30 +1,30 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-08T13:57:00Z",
+  "updated_utc": "2026-12-08T14:50:58Z",
   "active_agent": "antigravity",
   "repository": "SSJ2024/gaia-dr4-scatterer-search",
   "branch": "main",
+  "last_known_commit": "a310de1",
   "pilot_folder_name": "pilot-5k",
   "pilot_target_stars": 5000,
   "drive_root_folder_id": "1U7tCG70cnBEoGq8UeW4fIMWKxNofylPi",
   "drive_root_folder_name": "Gaia DR4 Scatterer Search",
-  "status": "pipeline_built_starting_step4_tap_selection",
+  "status": "running_pilot_batches",
   "milestones": {
     "step1_read_manuscript": "done",
     "step2_review_refine_instructions": "done",
     "step3_create_github_repo": "done",
-    "step4_tap_selection_and_vim_shortlist": "in_progress",
+    "step4_tap_selection_and_vim_shortlist": "done",
     "step5_one_star_datalink_test": "done",
-    "step6_smoke_test_100": "pending",
+    "step6_smoke_test_100": "done",
     "step7_scale_test_1000": "pending",
-    "step8_pilot_batches_003_to_010": "pending"
+    "step8_pilot_batches_003_to_010": "in_progress (0/10)"
   },
   "batches_completed": 0,
   "batches_total_planned": 10,
-  "next_batch": "00-sample -> smoke-100 -> batch-001..batch-010",
-  "drive_gb_used_pilot": 0.0,
+  "next_batch": "batch-001",
+  "drive_gb_used_pilot": 0.0092,
   "colab_compute_units_used": 0.0,
   "candidates_flagged": 0,
-  "open_blockers": [],
-  "handover_notes": "All 3 operator confirmations approved (pilot-5k, 10x500 batches, cloud-VM + Colab L4 notebook path, private repo, anonymous 50-star DataLink). Pipeline modules and Colab L4 JAX notebook pushed. Running Step 4 TAP selection now."
+  "open_blockers": []
 }
