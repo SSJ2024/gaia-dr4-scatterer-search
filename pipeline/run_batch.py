@@ -298,6 +298,7 @@ def main() -> None:
     parser.add_argument("--target-total", type=int, default=5000)
     parser.add_argument("--n-slides", type=int, default=200)
     parser.add_argument("--max-dl-sec", type=float, default=360.0)
+    parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--work-root", default="/home/antigravity/pilot-5k-work")
     parser.add_argument("--repo-root", default="/home/antigravity/SSJ2024/gaia-dr4-scatterer-search")
     parser.add_argument("--no-drive", action="store_true")
@@ -321,7 +322,7 @@ def main() -> None:
         df_b = df_sample[df_sample["batch_id"] == args.batch_id].copy()
         sids = df_b["source_id"].astype(int).tolist()
         raw_dir = work_root / "batches" / args.batch_id / "raw"
-        dl = fetch_batch_fits(sids, raw_dir, max_wall_sec=args.max_dl_sec)
+        dl = fetch_batch_fits(sids, raw_dir, max_workers=args.workers, max_wall_sec=args.max_dl_sec)
         print(json.dumps({k: v for k, v in dl.items() if k != "files"}, indent=2))
     elif args.mode == "batch":
         df_sample = pd.read_csv(work_root / "00-sample" / "sample-5k.csv")

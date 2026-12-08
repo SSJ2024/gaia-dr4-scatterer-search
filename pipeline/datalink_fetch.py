@@ -78,10 +78,10 @@ def fetch_chunk_product(
         "USE_ZIP_ALWAYS": "true",
     }
 
-    last_err_sig: Optional[str] = None
-    consecutive_same = 0
+    attempts = 0
 
     while True:
+        attempts += 1
         t_try = time.time()
         try:
             with requests.post(
@@ -89,7 +89,7 @@ def fetch_chunk_product(
                 data=payload,
                 stream=True,
                 timeout=timeout_sec,
-                headers={"User-Agent": "gaia-dr4-scatterer-search/0.1 (astroquery-compatible)"},
+                headers={"User-Agent": "gaia-dr4-scatterer-search/0.1.1 (astroquery-compatible)"},
             ) as resp:
                 if resp.status_code != 200:
                     raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:120]}")
@@ -117,19 +117,14 @@ def fetch_chunk_product(
             if tmp_path.exists():
                 tmp_path.unlink(missing_ok=True)
             err_sig = f"{type(e).__name__}: {str(e)[:120]}"
-            if err_sig == last_err_sig:
-                consecutive_same += 1
-            else:
-                last_err_sig = err_sig
-                consecutive_same = 1
             print(
-                f"  [DL:{chunk_label}:{retrieval_type}] error ({consecutive_same}/{MAX_CONSECUTIVE_FAILURES}) "
+                f"  [DL:{chunk_label}:{retrieval_type}] failure ({attempts}/{MAX_CONSECUTIVE_FAILURES}) "
                 f"after {time.time() - t_try:.1f}s: {err_sig}",
                 flush=True,
             )
-            if consecutive_same >= MAX_CONSECUTIVE_FAILURES:
+            if attempts >= MAX_CONSECUTIVE_FAILURES:
                 raise RuntimeError(f"Two-strike stop on {chunk_label}/{retrieval_type}: {err_sig}") from e
-            time.sleep(6.0)
+            time.sleep(10.0)
 
 
 def fetch_batch_fits(
