@@ -1,0 +1,35 @@
+{
+  "n_total": 5000,
+  "n_batches_500": 10,
+  "n_smoke_100": 100,
+  "role_counts": {
+    "pilot_fgk_ms": 3611,
+    "pilot_binary_ridge": 941,
+    "neg_quiet_control": 267,
+    "inst_scanangle": 150,
+    "pos_vim_VIMF": 16,
+    "pos_vim_VIMO": 5,
+    "pos_vim_VIML": 5,
+    "pos_vim_VIMA4": 2,
+    "pos_vim_VIMA2": 2,
+    "pos_microlens": 1
+  },
+  "cmd_band_counts": {
+    "fgk_ms": 3878,
+    "binary_ridge_075": 941,
+    "control": 151,
+    "control_vim": 30
+  },
+  "n_ruwe_gt_1p4": 700,
+  "g_mag_min_med_max": [
+    9.000227928161621,
+    11.293733596801758,
+    14.992046356201172
+  ],
+  "n_vim_shortlist_rows": 30,
+  "n_allwise_matched": 4580,
+  "allwise_match_frac": 0.916,
+  "elapsed_sec": 431.4,
+  "created_utc": "2026-12-08T14:16:45Z",
+  "target_total": 5000
+}

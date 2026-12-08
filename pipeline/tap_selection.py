@@ -120,7 +120,7 @@ def query_positive_and_instrumental_controls(n_flaring: int = 100, n_microlens: 
     """
     frames = []
 
-    # Flaring stars: subquery first 6,000 rows of vari_flaring_star before joining gaia_source
+    # Flaring stars: fast single-table query on gaia_source variable classification
     q_flare = f"""
         SELECT TOP {n_flaring}
                g.source_id, 'pos_flaring' AS control_family,
@@ -128,12 +128,13 @@ def query_positive_and_instrumental_controls(n_flaring: int = 100, n_microlens: 
                g.parallax, g.parallax_over_error, g.ruwe,
                g.radial_velocity, g.rv_assumed_sb2, g.external_apparent_grvs,
                g.ipd_gof_harmonic_amplitude, g.phot_variable_flag, g.phot_variable_best_class
-        FROM (SELECT TOP 6000 source_id FROM gaiadr4.vari_flaring_star) AS vf
-        JOIN gaiadr4.gaia_source AS g ON vf.source_id = g.source_id
-        WHERE g.phot_g_mean_mag BETWEEN 9.0 AND 15.0
+        FROM gaiadr4.gaia_source AS g
+        WHERE g.random_index < 900000000
+          AND g.phot_g_mean_mag BETWEEN 9.0 AND 15.0
           AND g.parallax > 5.0
           AND g.parallax_over_error > 10.0
           AND g.bp_rp BETWEEN 0.50 AND 1.80
+          AND g.phot_variable_best_class = 'FLARE'
     """
     try:
         frames.append(run_tap_async(q_flare, "pos_flaring"))
@@ -339,7 +340,7 @@ def stratify_pilot_sample(
     leftover_idx: List[int] = []
 
     for _, grp in strata_groups:
-        idx = grp.index.to_numpy()
+        idx = grp.index.to_numpy().copy()
         rng.shuffle(idx)
         take = min(base_per_stratum, len(idx))
         picked_idx.extend(idx[:take].tolist())

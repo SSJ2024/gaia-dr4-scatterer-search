@@ -55,12 +55,24 @@ def run_sample_selection(work_root: Path, repo_root: Path, cfg: PilotConfig, tar
         df_vim.to_csv(vim_csv, index=False)
 
     print("=== [Step 4.2] Querying Positive & Instrumental Controls ===")
-    df_ctrl = query_positive_and_instrumental_controls(n_flaring=100, n_microlens=25, n_spurious=150)
+    ctrl_cache = sample_dir / ".cache_controls_raw.parquet"
+    if ctrl_cache.exists():
+        df_ctrl = pd.read_parquet(ctrl_cache)
+        print(f"[TAP:controls] loaded {len(df_ctrl)} cached rows")
+    else:
+        df_ctrl = query_positive_and_instrumental_controls(n_flaring=100, n_microlens=25, n_spurious=150)
+        df_ctrl.to_parquet(ctrl_cache, index=False)
 
     print("=== [Step 4.3] Querying Stratified FGK Pool (no hard RUWE exclusion, retaining +0.75 mag ridge) ===")
     adql = build_fgk_pool_adql(cfg, max_pool=40000)
     (sample_dir / "sample-selection.adql").write_text(adql + "\n", encoding="utf-8")
-    df_pool = run_tap_async(adql, "fgk_pool_40k")
+    pool_cache = sample_dir / ".cache_fgk_pool.parquet"
+    if pool_cache.exists():
+        df_pool = pd.read_parquet(pool_cache)
+        print(f"[TAP:fgk_pool] loaded {len(df_pool):,} cached rows")
+    else:
+        df_pool = run_tap_async(adql, "fgk_pool_40k")
+        df_pool.to_parquet(pool_cache, index=False)
 
     print("=== [Step 4.4] Building Stratified 5,000-Star Pilot Sample + Controls ===")
     df_sample, summary = stratify_pilot_sample(df_pool, df_vim, df_ctrl, target_total=target_total, cfg=cfg)

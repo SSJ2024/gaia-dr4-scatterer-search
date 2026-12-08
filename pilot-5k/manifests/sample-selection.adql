@@ -1,0 +1,19 @@
+SELECT TOP 40000
+               source_id, ra, dec, l, b,
+               phot_g_mean_mag, bp_rp, phot_bp_mean_mag, phot_rp_mean_mag,
+               parallax, parallax_error, parallax_over_error,
+               pmra, pmdec, ruwe, astrometric_params,
+               radial_velocity, radial_velocity_error,
+               rv_assumed_sb2, fraction_double_lined, external_apparent_grvs,
+               ipd_gof_harmonic_amplitude, ipd_frac_multi_peak,
+               phot_variable_flag, phot_variable_best_class,
+               teff, logg, mh, ebpminrp, blended,
+               unreliable_astrometry, unreliable_g_photometry,
+               random_index
+        FROM gaiadr4.gaia_source
+        WHERE random_index < 600000000
+          AND phot_g_mean_mag BETWEEN 9.0 AND 15.0
+          AND parallax > 5.0
+          AND parallax_over_error > 10.0
+          AND bp_rp BETWEEN 0.5 AND 1.65
+          AND (phot_g_mean_mag + 5.0 * LOG10(parallax) - 10.0) BETWEEN 2.2 AND 8.8
