@@ -26,6 +26,7 @@ from .models import analyze_single_star, benjamini_hochberg_fdr
 from .tap_selection import (
     build_fgk_pool_adql,
     crossmatch_allwise_via_dr3,
+    enrich_flags_and_spurious,
     query_positive_and_instrumental_controls,
     query_vim_shortlist,
     run_tap_async,
@@ -45,19 +46,29 @@ def run_sample_selection(work_root: Path, repo_root: Path, cfg: PilotConfig, tar
     t0 = time.time()
 
     print("=== [Step 4.1] Querying DR4 NSS VIM shortlist (server-side) ===")
-    df_vim = query_vim_shortlist()
-    df_vim.to_csv(sample_dir / "vim-shortlist.csv", index=False)
+    vim_csv = sample_dir / "vim-shortlist.csv"
+    if vim_csv.exists() and vim_csv.stat().st_size > 200:
+        df_vim = pd.read_csv(vim_csv)
+        print(f"[TAP:vim-shortlist] loaded {len(df_vim)} cached rows")
+    else:
+        df_vim = query_vim_shortlist()
+        df_vim.to_csv(vim_csv, index=False)
 
     print("=== [Step 4.2] Querying Positive & Instrumental Controls ===")
     df_ctrl = query_positive_and_instrumental_controls(n_flaring=100, n_microlens=25, n_spurious=150)
 
     print("=== [Step 4.3] Querying Stratified FGK Pool (no hard RUWE exclusion, retaining +0.75 mag ridge) ===")
-    adql = build_fgk_pool_adql(cfg, max_pool=60000)
+    adql = build_fgk_pool_adql(cfg, max_pool=40000)
     (sample_dir / "sample-selection.adql").write_text(adql + "\n", encoding="utf-8")
-    df_pool = run_tap_async(adql, "fgk_pool_60k")
+    df_pool = run_tap_async(adql, "fgk_pool_40k")
 
     print("=== [Step 4.4] Building Stratified 5,000-Star Pilot Sample + Controls ===")
     df_sample, summary = stratify_pilot_sample(df_pool, df_vim, df_ctrl, target_total=target_total, cfg=cfg)
+
+    print("=== [Step 4.4b] Enriching with all_source_flags & spurious_signal (PK lookup) ===")
+    df_flags = enrich_flags_and_spurious(df_sample["source_id"].astype(int).tolist(), chunk_size=1000)
+    if len(df_flags) > 0:
+        df_sample = df_sample.merge(df_flags, on="source_id", how="left")
     df_sample.to_csv(sample_dir / "sample-5k.csv", index=False)
 
     # Save dedicated controls table

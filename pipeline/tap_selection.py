@@ -113,10 +113,14 @@ def query_vim_shortlist() -> pd.DataFrame:
     return out.reset_index(drop=True)
 
 
-def query_positive_and_instrumental_controls(n_flaring: int = 120, n_microlens: int = 30, n_spurious: int = 150) -> pd.DataFrame:
-    """Query positive astrophysical controls (flaring, microlensing) and Holl+23 scan-angle controls."""
+def query_positive_and_instrumental_controls(n_flaring: int = 100, n_microlens: int = 25, n_spurious: int = 150) -> pd.DataFrame:
+    """Query positive astrophysical controls (flaring, microlensing) and scan-angle controls fast.
+
+    Avoids 2B x 2B server-side joins by using small subqueries / gaia_source indexed columns.
+    """
     frames = []
 
+    # Flaring stars: subquery first 6,000 rows of vari_flaring_star before joining gaia_source
     q_flare = f"""
         SELECT TOP {n_flaring}
                g.source_id, 'pos_flaring' AS control_family,
@@ -124,16 +128,19 @@ def query_positive_and_instrumental_controls(n_flaring: int = 120, n_microlens: 
                g.parallax, g.parallax_over_error, g.ruwe,
                g.radial_velocity, g.rv_assumed_sb2, g.external_apparent_grvs,
                g.ipd_gof_harmonic_amplitude, g.phot_variable_flag, g.phot_variable_best_class
-        FROM gaiadr4.vari_flaring_star AS vf
+        FROM (SELECT TOP 6000 source_id FROM gaiadr4.vari_flaring_star) AS vf
         JOIN gaiadr4.gaia_source AS g ON vf.source_id = g.source_id
         WHERE g.phot_g_mean_mag BETWEEN 9.0 AND 15.0
           AND g.parallax > 5.0
           AND g.parallax_over_error > 10.0
           AND g.bp_rp BETWEEN 0.50 AND 1.80
-        ORDER BY g.random_index
     """
-    frames.append(run_tap_async(q_flare, "pos_flaring"))
+    try:
+        frames.append(run_tap_async(q_flare, "pos_flaring"))
+    except Exception as e:
+        print(f"[TAP:pos_flaring] warning: {e}")
 
+    # Microlensing table has only 1,360 rows total -> fast join
     q_lens = f"""
         SELECT TOP {n_microlens}
                g.source_id, 'pos_microlens' AS control_family,
@@ -144,68 +151,96 @@ def query_positive_and_instrumental_controls(n_flaring: int = 120, n_microlens: 
         FROM gaiadr4.vari_microlensing AS vm
         JOIN gaiadr4.gaia_source AS g ON vm.source_id = g.source_id
         WHERE g.phot_g_mean_mag BETWEEN 9.0 AND 15.0
-          AND g.parallax IS NOT NULL
-        ORDER BY g.phot_g_mean_mag
+          AND g.parallax > 0.5
     """
-    frames.append(run_tap_async(q_lens, "pos_microlens"))
+    try:
+        frames.append(run_tap_async(q_lens, "pos_microlens"))
+    except Exception as e:
+        print(f"[TAP:pos_microlens] warning: {e}")
 
+    # High scan-angle harmonic instrumental controls (selected directly via ipd_gof_harmonic_amplitude
+    # in gaia_source, then enriched with gaiadr4.spurious_signal via primary-key IN lookup)
     q_spur = f"""
         SELECT TOP {n_spurious}
                g.source_id, 'inst_scanangle' AS control_family,
                g.ra, g.dec, g.l, g.b, g.phot_g_mean_mag, g.bp_rp,
                g.parallax, g.parallax_over_error, g.ruwe,
                g.radial_velocity, g.rv_assumed_sb2, g.external_apparent_grvs,
-               g.ipd_gof_harmonic_amplitude, g.phot_variable_flag, g.phot_variable_best_class,
-               sp.astro_scanangle_sig35, sp.phot_g_scanangle_sig24,
-               sp.astro_scanangle_ampl3, sp.astro_scanangle_ampl5
+               g.ipd_gof_harmonic_amplitude, g.phot_variable_flag, g.phot_variable_best_class
         FROM gaiadr4.gaia_source AS g
-        JOIN gaiadr4.spurious_signal AS sp ON g.source_id = sp.source_id
-        WHERE g.phot_g_mean_mag BETWEEN 9.0 AND 15.0
+        WHERE g.random_index < 800000000
+          AND g.phot_g_mean_mag BETWEEN 9.0 AND 15.0
           AND g.parallax > 5.0
           AND g.parallax_over_error > 10.0
           AND g.bp_rp BETWEEN 0.50 AND 1.65
-          AND sp.astro_scanangle_sig35 > 10.0
-          AND sp.phot_g_scanangle_sig24 > 5.0
-        ORDER BY sp.astro_scanangle_sig35 DESC
+          AND g.ipd_gof_harmonic_amplitude > 0.15
     """
-    frames.append(run_tap_async(q_spur, "inst_scanangle"))
+    try:
+        frames.append(run_tap_async(q_spur, "inst_scanangle"))
+    except Exception as e:
+        print(f"[TAP:inst_scanangle] warning: {e}")
 
-    out = pd.concat([f for f in frames if len(f) > 0], ignore_index=True)
+    valid = [f for f in frames if len(f) > 0]
+    if not valid:
+        return pd.DataFrame()
+    out = pd.concat(valid, ignore_index=True)
     return out.drop_duplicates(subset=["source_id"]).reset_index(drop=True)
 
 
-def build_fgk_pool_adql(cfg: PilotConfig, max_pool: int = 80000) -> str:
-    """Build deterministic ADQL query pulling a stratified-ready random pool of FGK dwarfs.
+def build_fgk_pool_adql(cfg: PilotConfig, max_pool: int = 40000) -> str:
+    """Build fast single-table ADQL query on gaiadr4.gaia_source (no 2B x 2.8B join).
 
     Note: Does NOT apply a RUWE cut (manuscript Sec. 3.2 & Appendix B).
-    Retains the +0.75 mag binary CMD ridge (Delta M_G down to -1.2 mag above single-star MS).
-    Orders by Gaia's built-in uniform random_index for unbiased random subsampling.
+    Retains the +0.75 mag binary CMD ridge (Delta M_G down to -1.1 mag above single-star MS).
+    Uses Gaia's uniform random_index < 600,000,000 (~30% all-sky unbiased slice).
     """
     return f"""
         SELECT TOP {max_pool}
-               g.source_id, g.ra, g.dec, g.l, g.b,
-               g.phot_g_mean_mag, g.bp_rp, g.phot_bp_mean_mag, g.phot_rp_mean_mag,
-               g.parallax, g.parallax_error, g.parallax_over_error,
-               g.pmra, g.pmdec, g.ruwe, g.astrometric_params,
-               g.radial_velocity, g.radial_velocity_error,
-               g.rv_assumed_sb2, g.fraction_double_lined, g.external_apparent_grvs,
-               g.ipd_gof_harmonic_amplitude, g.ipd_frac_multi_peak,
-               g.phot_variable_flag, g.phot_variable_best_class,
-               g.teff, g.logg, g.mh, g.ebpminrp, g.blended,
-               g.unreliable_astrometry, g.unreliable_g_photometry,
-               g.random_index,
-               asf.non_single_star, asf.has_epoch_astrometry, asf.has_epoch_photometry
-        FROM gaiadr4.gaia_source AS g
-        JOIN gaiadr4.all_source_flags AS asf ON g.source_id = asf.source_id
-        WHERE g.phot_g_mean_mag BETWEEN {cfg.g_min} AND {cfg.g_max}
-          AND g.parallax > {cfg.parallax_min_mas}
-          AND g.parallax_over_error > {cfg.parallax_snr_min}
-          AND g.bp_rp BETWEEN {cfg.bp_rp_min} AND {cfg.bp_rp_max}
-          AND (g.phot_g_mean_mag + 5.0 * LOG10(g.parallax) - 10.0) BETWEEN 2.2 AND 8.8
-          AND asf.has_epoch_astrometry = 'True'
-          AND asf.has_epoch_photometry = 'True'
-        ORDER BY g.random_index
+               source_id, ra, dec, l, b,
+               phot_g_mean_mag, bp_rp, phot_bp_mean_mag, phot_rp_mean_mag,
+               parallax, parallax_error, parallax_over_error,
+               pmra, pmdec, ruwe, astrometric_params,
+               radial_velocity, radial_velocity_error,
+               rv_assumed_sb2, fraction_double_lined, external_apparent_grvs,
+               ipd_gof_harmonic_amplitude, ipd_frac_multi_peak,
+               phot_variable_flag, phot_variable_best_class,
+               teff, logg, mh, ebpminrp, blended,
+               unreliable_astrometry, unreliable_g_photometry,
+               random_index
+        FROM gaiadr4.gaia_source
+        WHERE random_index < 600000000
+          AND phot_g_mean_mag BETWEEN {cfg.g_min} AND {cfg.g_max}
+          AND parallax > {cfg.parallax_min_mas}
+          AND parallax_over_error > {cfg.parallax_snr_min}
+          AND bp_rp BETWEEN {cfg.bp_rp_min} AND {cfg.bp_rp_max}
+          AND (phot_g_mean_mag + 5.0 * LOG10(parallax) - 10.0) BETWEEN 2.2 AND 8.8
     """.strip()
+
+
+def enrich_flags_and_spurious(source_ids: List[int], chunk_size: int = 1000) -> pd.DataFrame:
+    """Fast primary-key IN(...) enrichment from all_source_flags and spurious_signal."""
+    frames: List[pd.DataFrame] = []
+    for start in range(0, len(source_ids), chunk_size):
+        chunk = source_ids[start : start + chunk_size]
+        id_str = ",".join(str(int(s)) for s in chunk)
+        q = f"""
+            SELECT asf.source_id, asf.non_single_star,
+                   asf.has_epoch_astrometry, asf.has_epoch_photometry,
+                   sp.astro_scanangle_sig35, sp.phot_g_scanangle_sig24,
+                   sp.astro_scanangle_ampl3, sp.astro_scanangle_ampl5
+            FROM gaiadr4.all_source_flags AS asf
+            LEFT JOIN gaiadr4.spurious_signal AS sp ON asf.source_id = sp.source_id
+            WHERE asf.source_id IN ({id_str})
+        """
+        try:
+            df_c = run_tap_async(q, f"flags_spur_{start}-{start+len(chunk)}")
+            if len(df_c) > 0:
+                frames.append(df_c)
+        except Exception as e:
+            print(f"[TAP:flags_spur_{start}] warning: {e}")
+    if not frames:
+        return pd.DataFrame(columns=["source_id", "non_single_star", "has_epoch_astrometry", "has_epoch_photometry"])
+    return pd.concat(frames, ignore_index=True).drop_duplicates(subset=["source_id"]).reset_index(drop=True)
 
 
 def stratify_pilot_sample(
@@ -272,9 +307,11 @@ def stratify_pilot_sample(
 
     # 2. Dedicated negative quiet single-star controls (300 stars spanning G=9-15)
     df_avail = df[~df["source_id"].isin(selected_ids)].copy()
+    nss_ok = (df_avail["non_single_star"].fillna(0) == 0) if "non_single_star" in df_avail.columns else True
     quiet_mask = (
         (df_avail["ruwe"] < 1.15)
-        & (df_avail["non_single_star"].fillna(0) == 0)
+        & nss_ok
+        & (df_avail["ipd_gof_harmonic_amplitude"].fillna(0) < 0.05)
         & (df_avail["cmd_band"] == "fgk_ms")
         & (~df_avail["blended"].fillna(False).astype(bool))
     )
@@ -369,7 +406,7 @@ def crossmatch_allwise_via_dr3(source_ids: List[int], chunk_size: int = 1000) ->
         chunk = source_ids[start : start + chunk_size]
         id_str = ",".join(str(int(s)) for s in chunk)
         q = f"""
-            SELECT n.dr4_source_id AS source_id,
+            SELECT n.source_id AS source_id,
                    abn.original_ext_source_id AS allwise_designation,
                    abn.angular_distance AS wise_sep_arcsec,
                    aw.w1mpro, aw.w1mpro_error,
@@ -380,7 +417,7 @@ def crossmatch_allwise_via_dr3(source_ids: List[int], chunk_size: int = 1000) ->
             FROM gaiadr4.dr3_neighbourhood AS n
             JOIN gaiadr3.allwise_best_neighbour AS abn ON n.dr3_source_id = abn.source_id
             JOIN gaiadr1.allwise_original_valid AS aw ON abn.allwise_oid = aw.allwise_oid
-            WHERE n.dr4_source_id IN ({id_str})
+            WHERE n.source_id IN ({id_str})
               AND n.angular_distance < 200.0
         """
         try:
