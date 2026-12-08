@@ -41,8 +41,9 @@ DATALINK_PRODUCTS: Tuple[str, ...] = (
 )
 DATALINK_DATA_STRUCTURE: str = "DATAMODEL_GAIA"
 DATALINK_FORMAT: str = "fits"
-ANON_DATALINK_CHUNK_SIZE: int = 50           # ESA anonymous DataLink cap
-AUTH_DATALINK_CHUNK_SIZE: int = 500          # Batch size for authenticated users (cap 5,000)
+ANON_DATALINK_CHUNK_SIZE: int = 5            # Measured ~25s/star on ESAC DR4; 5 stars (~125s) stays safely under 300s proxy timeout
+DATALINK_MAX_WORKERS: int = 8                # Concurrent HTTP workers for parallel DataLink retrieval
+AUTH_DATALINK_CHUNK_SIZE: int = 10           # Safe chunk size under 300s proxy timeout
 MAX_CONSECUTIVE_FAILURES: int = 2            # Hard rule: stop after 2 identical failures
 
 # Physical Constants
