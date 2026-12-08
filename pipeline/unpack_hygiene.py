@@ -387,12 +387,9 @@ def join_and_apply_hygiene(
     else:
         df["hygiene_time_ok"] = True
 
-    df["hygiene_ok"] = (
-        df["hygiene_base_ok"]
-        & df["hygiene_time_ok"]
-        & (~df["gate_switched"])
-        & (~df["gclass_switched"])
-    )
+    # Keep multi-gate transits so models.py can fit gate-specific offsets empirically
+    # (manuscript Sec. 3.2) and enforce same-gate/same-window-class inside Track A pairs.
+    df["hygiene_ok"] = df["hygiene_base_ok"] & df["hygiene_time_ok"]
 
     stats = dict(astro_counters)
     stats.update(

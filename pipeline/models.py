@@ -448,6 +448,25 @@ def analyze_single_star(
     g_flux = df["g_flux"].to_numpy(dtype=np.float64)
     sig_f = df["g_flux_error"].to_numpy(dtype=np.float64)
 
+    # Gate & window-class empirical offset nuisance columns (manuscript Sec. 3.2)
+    gates = df["gate_mode"].to_numpy(dtype=int)
+    gclasses = df["g_class"].to_numpy(dtype=int)
+    gate_dummies = []
+    u_gates = np.unique(gates)
+    if len(u_gates) > 1:
+        # Drop most common gate as reference level
+        ref_gate = u_gates[np.argmax([np.sum(gates == g) for g in u_gates])]
+        for g in u_gates:
+            if g != ref_gate and np.sum(gates == g) >= 2:
+                gate_dummies.append((gates == g).astype(np.float64))
+    u_gc = np.unique(gclasses)
+    if len(u_gc) > 1:
+        ref_gc = u_gc[np.argmax([np.sum(gclasses == c) for c in u_gc])]
+        for c in u_gc:
+            if c != ref_gc and np.sum(gclasses == c) >= 2:
+                gate_dummies.append((gclasses == c).astype(np.float64))
+    X_gate = np.column_stack(gate_dummies) if gate_dummies else None
+
     # --- M0: 5-param astrometry + constant flux ---
     X0 = build_astrometric_design_matrix(dt_yr, psi_deg, pfac, include_harmonics=False)
     th0, res_w0, chi2_w0, _ = wls_fit(X0, w_al, sig_w)
@@ -456,17 +475,23 @@ def analyze_single_star(
     al_scale = float(np.sqrt(max(chi2_w0 / dof0, 1.0)))
     sig_w_eff = sig_w * al_scale
 
-    # --- M1: M0 + odd AL harmonics (3*psi, 5*psi) & even G harmonics (2*psi, 4*psi) ---
-    X1 = build_astrometric_design_matrix(dt_yr, psi_deg, pfac, include_harmonics=True)
+    # --- M1: M0 + odd AL harmonics (3*psi, 5*psi) + empirical gate/window offsets ---
+    X1_base = build_astrometric_design_matrix(dt_yr, psi_deg, pfac, include_harmonics=True)
+    X1 = np.column_stack([X1_base, X_gate]) if X_gate is not None else X1_base
     th1, res_w1, chi2_w1, Q_al = wls_fit(X1, w_al, sig_w_eff)
     # Also compute unscaled harmonic chi2 drop to flag scan-angle dominated / P~1yr aliases
-    _, _, chi2_w1_unscaled, _ = wls_fit(X1, w_al, sig_w)
+    _, _, chi2_w1_unscaled, _ = wls_fit(X1_base, w_al, sig_w)
     harmonic_delta_chi2 = float(max(chi2_w0 - chi2_w1_unscaled, 0.0))
     harm_amp3 = float(np.hypot(th1[5], th1[6]))
     harm_amp5 = float(np.hypot(th1[7], th1[8]))
 
-    # Quiet photometric baseline under M1 (2*psi, 4*psi)
+    # Quiet photometric baseline under M1 (2*psi, 4*psi) + empirical gate/window offsets
     f_model, res_f1, f_ratio, f0 = robust_baseline_flux(g_flux, sig_f, psi_deg)
+    if X_gate is not None:
+        # Remove empirical gate/g_class zero-point offset in flux as well
+        th_fg, res_fg, _, _ = wls_fit(np.column_stack([np.ones(n_ok), X_gate]), res_f1, sig_f)
+        res_f1 = res_fg
+        f_ratio = res_f1 / max(f0, 1e-12)
     sf_rel = sig_f / max(f0, 1e-12)
     # Empirical photometric error inflation (handles DR4 epoch photometry renormalization)
     mad_f = 1.4826 * np.median(np.abs(res_f1 - np.median(res_f1)))
@@ -485,6 +510,9 @@ def analyze_single_star(
 
     for pid in unique_pairs:
         pmask = pair_ids == pid
+        # Enforce constant TDI gate and window class across the 106.5-min pair (Sec. 3.2)
+        if len(np.unique(gates[pmask])) > 1 or len(np.unique(gclasses[pmask])) > 1:
+            continue
         r_pos = joint_errors_in_variables_track_a(res_w1, res_f1, f0, sig_w_eff, sig_f_eff, Q_al, pmask, rho_wf=rho_wf, sign=+1.0)
         # Require positive brightening (>=3 sigma phot) before scoring astrometric significance
         if r_pos["phot_snr"] >= 3.0 and r_pos["astrom_snr"] > best_pos_score:
