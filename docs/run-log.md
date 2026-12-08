@@ -39,3 +39,11 @@
   - Gate-switch rate: `29.15%` (`0.2915`), `g_class` switch: `5.59%`, row-4 AF8 transits: `6,575`.
   - Controls & dimming mirror: 0 false alarms (`>4σ` or `>5σ`) in `neg_quiet_control` (35), `inst_scanangle` (18), or dimming mirror (`ΔF_G < 0`); 0 candidates flagged (`≥5σ` + global BH FDR `q < 0.01`, `r_AL > 10 R_sun`).
 
+## 2026-12-08 16:32–16:41 UTC — Pilot `batch-002` Two-Strike Stop (32/300 FITS cached)
+
+- **Slice 1 (`--max-dl-sec 360`):** Downloaded `32/300` FITS archives (`4.115 MB`, `8.04 KB/star`, `483.84 s`, `268` remaining).
+- **Slice 2 (`--max-dl-sec 360`):** Hit the **Two-Strike Stop Rule** on wave 5 (`c011`–`c014`). All 8 concurrent POST requests to `https://gea.esac.esa.int/data-server/data` failed twice identically after ~10.6 s (`6.0 s` backoff):
+  - `RuntimeError: Two-strike stop on c012/EPOCH_ASTROMETRY: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`
+- **Action:** Stopped `batch-002` immediately per two-strike rule (`32/300` cached in `pilot-5k-work/batches/batch-002/raw/`), updated `docs/handover-state.json`, and escalated to coordinator.
+
+
