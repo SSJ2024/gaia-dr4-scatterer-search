@@ -411,6 +411,43 @@ def thermal_ir_upper_limit(
     return float(excess_flux_ratio_ul * ((t_dust_k / t_star_k) ** 4) * (b_star / b_dust))
 
 
+# Empirically calibrated quiet-star noise floor from Phase II smoke-100 + batch-001
+# (median sigma_AL(M1) ~ 0.034 mas/FoV, median sigma_G ~ 2.6 mmag across G=9-15).
+EMPIRICAL_QUIET_SIGMA_AL_BINS: Tuple[Tuple[float, float, float], ...] = (
+    (0.0, 10.5, 0.0350),
+    (10.5, 12.0, 0.0316),
+    (12.0, 13.0, 0.0281),
+    (13.0, 14.0, 0.0365),
+    (14.0, 99.0, 0.0521),
+)
+EMPIRICAL_QUIET_SIGMA_G_MMAG_BINS: Tuple[Tuple[float, float, float], ...] = (
+    (0.0, 10.5, 1.680),
+    (10.5, 12.0, 3.012),
+    (12.0, 13.0, 2.722),
+    (13.0, 14.0, 3.064),
+    (14.0, 99.0, 2.500),
+)
+DEFAULT_QUIET_SIGMA_AL_MAS: float = 0.034
+DEFAULT_QUIET_SIGMA_G_MMAG: float = 2.6
+
+
+def quiet_star_noise_floor(g_mag: float) -> Tuple[float, float]:
+    """Return empirically calibrated quiet-star (sigma_AL_mas, sigma_G_mmag) for apparent G."""
+    if not np.isfinite(g_mag):
+        return DEFAULT_QUIET_SIGMA_AL_MAS, DEFAULT_QUIET_SIGMA_G_MMAG
+    sig_al = DEFAULT_QUIET_SIGMA_AL_MAS
+    for lo, hi, val in EMPIRICAL_QUIET_SIGMA_AL_BINS:
+        if lo <= g_mag < hi:
+            sig_al = val
+            break
+    sig_g = DEFAULT_QUIET_SIGMA_G_MMAG
+    for lo, hi, val in EMPIRICAL_QUIET_SIGMA_G_MMAG_BINS:
+        if lo <= g_mag < hi:
+            sig_g = val
+            break
+    return sig_al, sig_g
+
+
 def analyze_single_star(
     df_star: pd.DataFrame,
     distance_pc: float = 100.0,
@@ -447,6 +484,8 @@ def analyze_single_star(
     sig_w = df["sigma_al_formal_mas"].to_numpy(dtype=np.float64)
     g_flux = df["g_flux"].to_numpy(dtype=np.float64)
     sig_f = df["g_flux_error"].to_numpy(dtype=np.float64)
+    g_med = float(np.nanmedian(df["g_mag"].to_numpy(dtype=np.float64))) if "g_mag" in df.columns else np.nan
+    sigma_al_floor, sigma_g_floor_mmag = quiet_star_noise_floor(g_med)
 
     # Gate & window-class empirical offset nuisance columns (manuscript Sec. 3.2)
     gates = df["gate_mode"].to_numpy(dtype=int)
@@ -470,10 +509,11 @@ def analyze_single_star(
     # --- M0: 5-param astrometry + constant flux ---
     X0 = build_astrometric_design_matrix(dt_yr, psi_deg, pfac, include_harmonics=False)
     th0, res_w0, chi2_w0, _ = wls_fit(X0, w_al, sig_w)
-    # Inflate formal AL errors empirically if chi2_red > 1 so Q reflects real scatter
+    # Record per-star chi2_red diagnostic, but use the empirically calibrated quiet-star
+    # noise floor (not per-star self-inflation) so real sustained VIM/orbital signals are not suppressed.
     dof0 = max(n_ok - 5, 1)
     al_scale = float(np.sqrt(max(chi2_w0 / dof0, 1.0)))
-    sig_w_eff = sig_w * al_scale
+    sig_w_eff = np.maximum(sig_w, sigma_al_floor)
 
     # --- M1: M0 + odd AL harmonics (3*psi, 5*psi) + empirical gate/window offsets ---
     X1_base = build_astrometric_design_matrix(dt_yr, psi_deg, pfac, include_harmonics=True)
@@ -493,9 +533,10 @@ def analyze_single_star(
         res_f1 = res_fg
         f_ratio = res_f1 / max(f0, 1e-12)
     sf_rel = sig_f / max(f0, 1e-12)
-    # Empirical photometric error inflation (handles DR4 epoch photometry renormalization)
-    mad_f = 1.4826 * np.median(np.abs(res_f1 - np.median(res_f1)))
-    sig_f_eff = np.maximum(sig_f, mad_f)
+    # Use empirically calibrated quiet-star photometric floor (from smoke-100 + batch-001)
+    # instead of per-star MAD self-inflation (which suppressed sustained variable movers like VIMO).
+    sig_f_floor = max(f0, 1e-12) * (sigma_g_floor_mmag / 1085.736)
+    sig_f_eff = np.maximum(sig_f, sig_f_floor)
     sf_rel_eff = sig_f_eff / max(f0, 1e-12)
 
     # --- Track A (Stage 3a): scan all 106.5-min two-FoV pairs for positive brightenings ---

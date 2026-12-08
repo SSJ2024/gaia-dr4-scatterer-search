@@ -58,3 +58,21 @@
   - Top Track B score: `5596489416318812160` (`pilot_fgk_ms`, Track B S/N `4.82`, `mirror = 0.0`).
   - Top Track A score: `244267541887632896` (`pilot_fgk_ms`, Track A S/N `4.07`, `m2_fixed Δχ² = 24.9`, `mirror = 0.0`).
 - **Handover state:** Cleanly paused for morning / ESAC recovery. Next step when ESAC DataLink recovers (and outside Wed 9 Dec 08:00–18:00 CET / 17:30–03:30 ACDT maintenance): resume `batch-002` from its 32 cached FITS files (`--mode download-slice --batch-id batch-002`), then continue `batch-003`..`batch-010`.
+
+## 2026-12-08 19:32 UTC (2026-12-09 06:02 ACDT) — Noise-Floor Fix Verified & `batch-002` Resumed
+
+- **Pipeline fix (`v0.1.1-pilot-noisefloor` in `pipeline/models.py` & `pipeline/gpu_batch_fit.py`):**
+  - Replaced per-star `chi2_w0`/MAD self-inflation of `sig_w_eff` and `sig_f_eff` with the empirically calibrated quiet-star noise floor from `smoke-100` + `batch-001` (`sigma_AL(G)` ∈ `[0.0281, 0.0521]` mas/FoV, median `0.034` mas; `sigma_G(G)` ∈ `[1.68, 3.06]` mmag, median `2.6` mmag).
+  - **Verification on known DR4 orbital VIM `3636046921120692992` (`pos_vim_VIMO`):**
+    - Track A S/N: `0.0` → **`223.69σ`** (`emp_p = 0.00498`, `f_ev = 1.28%`).
+    - Track B S/N: `0.0` → **`123.93σ`** (`22` illuminated visits, `Δχ²_moving_vs_static = 9,495.6`).
+    - `M2,fixed Δχ²`: `0.74` → **`5,862.6`**.
+  - **Control audit (`batch-001`):**
+    - `neg_quiet_control` (N=35): **0** `≥5σ` in Track A, Track B, or Mirror (max Track A `1.75σ`, Track B `1.80σ`).
+    - `inst_scanangle` (N=18): **0** passing Track A `≥5σ` + `emp_p < 0.01` (empirical time-slide null rejected 5/5 raw harmonic outliers while retaining VIMO). Note for Phase III/IV: adding an empirical time-slide `emp_p` for Track B as well will similarly filter scan-angle controls in Track B.
+  - **Injection–recovery on 25 real quiet `smoke-100` stars:**
+    - `null_f0`: **0.0%** FPR (`≥4σ` and `≥5σ`).
+    - `1 AU, f=8%`: **64.0%** at `≥5σ` (median S/N `9.02`); `2 AU, f=5%`: **60.0%** (median S/N `10.84`); `5 AU, f=3%`: **76.0%** (median S/N `20.98`).
+  - Per hard rules, finished `batch-001` is preserved unchanged (`v0.1.0-dev`); `batch-002`..`010` run with `v0.1.1-pilot-noisefloor`.
+- **ESAC DataLink status:** Confirmed `<available>true</available>` at 19:30 UTC (06:00 ACDT), ~11.5 hr ahead of the Wed 9 Dec 17:30 ACDT maintenance window.
+- **Resuming:** `batch-002` from its 32/300 cached FITS files on `flash` subagent (`pilot_batch_runner`).

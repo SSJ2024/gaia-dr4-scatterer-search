@@ -127,18 +127,14 @@ def run_jax_batched_track_a_and_nulls(
             [s, c, pfac, dt_yr * s, dt_yr * c, jnp.cos(3 * psi), jnp.sin(3 * psi), jnp.cos(5 * psi), jnp.sin(5 * psi)],
             axis=-1,
         ) * valid[:, None]
-        inv_v = valid / jnp.maximum(sig_w ** 2, 1e-8)
-        XtW = X1.T * inv_v[None, :]
-        M = XtW @ X1 + 1e-6 * jnp.eye(9)
-        M_inv = jnp.linalg.pinv(M)
-        th1 = M_inv @ (XtW @ (w_al * valid))
-        res_w = (w_al - X1 @ th1) * valid
-        n_ok = jnp.maximum(jnp.sum(valid), 10.0)
-        chi2_red = jnp.sum(inv_v * (res_w ** 2)) / jnp.maximum(n_ok - 9.0, 1.0)
-        al_scale = jnp.sqrt(jnp.maximum(chi2_red, 1.0))
-        inv_v_eff = inv_v / (al_scale ** 2)
+        # Use empirically calibrated quiet-star AL floor (~0.034 mas/FoV) instead of per-star chi2 self-inflation
+        sig_w_eff = jnp.maximum(sig_w, 0.034)
+        inv_v_eff = valid / jnp.maximum(sig_w_eff ** 2, 1e-8)
         XtW_e = X1.T * inv_v_eff[None, :]
         M_e_inv = jnp.linalg.pinv(XtW_e @ X1 + 1e-6 * jnp.eye(9))
+        th1 = M_e_inv @ (XtW_e @ (w_al * valid))
+        res_w = (w_al - X1 @ th1) * valid
+        n_ok = jnp.maximum(jnp.sum(valid), 10.0)
         # Projected precision Q (eq. 35)
         Q = jnp.diag(inv_v_eff) - (XtW_e.T @ M_e_inv @ XtW_e)
 
@@ -149,11 +145,9 @@ def run_jax_batched_track_a_and_nulls(
         thg = jnp.linalg.pinv(XgtW @ Xg + 1e-6 * jnp.eye(5)) @ (XgtW @ (g_flux * valid))
         f0 = jnp.maximum(thg[0], 1e-6)
         res_f = (g_flux - Xg @ thg) * valid
-        # Robust photometric scale inflation
-        abs_rf = jnp.abs(res_f) + (1.0 - valid) * 1e9
-        mad_f = 1.4826 * jnp.median(jnp.where(valid > 0.5, jnp.abs(res_f), jnp.nan))
-        mad_f = jnp.where(jnp.isfinite(mad_f), mad_f, 0.0)
-        sig_f_eff = jnp.maximum(sig_f, mad_f)
+        # Use empirically calibrated quiet-star photometric floor (~2.6 mmag) instead of per-star MAD self-inflation
+        sig_f_floor = f0 * (2.6 / 1085.736)
+        sig_f_eff = jnp.maximum(sig_f, sig_f_floor)
         inv_f_eff = valid / jnp.maximum(sig_f_eff ** 2, 1e-8)
 
         # Pair astrometric S/N vector across all max_pairs: z_a[j] = |h_j^T Q res_w| / sqrt(h_j^T Q h_j)
