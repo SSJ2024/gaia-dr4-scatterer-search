@@ -24,6 +24,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq
 from astropy.io import fits
 
 from .config import (
@@ -39,13 +40,59 @@ from .config import (
 )
 
 
+class _ParquetTableAdapter:
+    """Minimal FITS-like adapter over a PyArrow Table for unified row/column access."""
+
+    def __init__(self, pa_table):
+        self._cols = pa_table.to_pydict()
+        self.names = list(pa_table.column_names)
+        self._n = pa_table.num_rows
+
+    def __len__(self) -> int:
+        return self._n
+
+    def __getitem__(self, key):
+        if isinstance(key, str):
+            return self._cols[key]
+        # integer row index
+        return {c: self._cols[c][key] for c in self.names}
+
+
+def _to_float_array(val) -> np.ndarray:
+    if isinstance(val, np.ndarray):
+        return np.asarray(val, dtype=np.float64)
+    if val is None:
+        return np.array([], dtype=np.float64)
+    return np.array([np.nan if v is None else float(v) for v in val], dtype=np.float64)
+
+
+def _to_int_array(val, default: int = -1, dtype=np.int32) -> np.ndarray:
+    if isinstance(val, np.ndarray):
+        return np.asarray(val, dtype=dtype)
+    if val is None:
+        return np.array([], dtype=dtype)
+    return np.array([default if v is None else int(v) for v in val], dtype=dtype)
+
+
+def _to_bool_array(val) -> np.ndarray:
+    if isinstance(val, np.ndarray):
+        return np.asarray(val, dtype=bool)
+    if val is None:
+        return np.array([], dtype=bool)
+    return np.array([False if v is None else bool(v) for v in val], dtype=bool)
+
+
 def _iter_fits_tables(paths: Iterable[Path]):
-    """Yield HDU[1].data while fits.open() remains open (required for FITS VLA heap columns)."""
+    """Yield FITS HDU[1].data or Parquet table adapters while underlying files remain open."""
     for p in paths:
         p = Path(p)
         if not p.exists():
             continue
-        if p.suffix == ".zip":
+        if p.suffix == ".parquet":
+            pa_tbl = pq.read_table(p, use_threads=False)
+            if pa_tbl.num_rows > 0:
+                yield _ParquetTableAdapter(pa_tbl)
+        elif p.suffix == ".zip":
             with zipfile.ZipFile(p) as zf:
                 for member in zf.namelist():
                     if not member.endswith((".fits", ".fits.gz", ".fit")):
@@ -70,7 +117,7 @@ def _mode_int(vals: np.ndarray) -> int:
 
 
 def unpack_epoch_astrometry(paths: Iterable[Path]) -> Tuple[pd.DataFrame, Dict[str, float]]:
-    """Unpack EPOCH_ASTROMETRY FITS files into FoV-transit-level DataFrame.
+    """Unpack EPOCH_ASTROMETRY FITS/Parquet files into FoV-transit-level DataFrame.
 
     Returns (df_astro, hygiene_counters).
     """
@@ -94,14 +141,14 @@ def unpack_epoch_astrometry(paths: Iterable[Path]) -> Tuple[pd.DataFrame, Dict[s
         counters["n_raw_transits"] += n_rows
         for i in range(n_rows):
             row = tbl[i]
-            w_arr = np.asarray(row["centroid_pos_al"], dtype=np.float64)
-            e_arr = np.asarray(row["centroid_pos_error_al"], dtype=np.float64)
-            t_arr = np.asarray(row["obs_time_tcb"], dtype=np.float64)
-            psi_arr = np.asarray(row["scan_pos_angle"], dtype=np.float64)
-            used_arr = np.asarray(row["used_by_agis_al"], dtype=bool)
-            cflag_arr = np.asarray(row["ccd_proc_flags"], dtype=np.int32)
-            gate_arr = np.asarray(row["gates"], dtype=np.int32)
-            ipd_arr = np.asarray(row["ipd_error_al"], dtype=np.float64)
+            w_arr = _to_float_array(row["centroid_pos_al"])
+            e_arr = _to_float_array(row["centroid_pos_error_al"])
+            t_arr = _to_float_array(row["obs_time_tcb"])
+            psi_arr = _to_float_array(row["scan_pos_angle"])
+            used_arr = _to_bool_array(row["used_by_agis_al"])
+            cflag_arr = _to_int_array(row["ccd_proc_flags"], default=-1, dtype=np.int32)
+            gate_arr = _to_int_array(row["gates"], default=-1, dtype=np.int32)
+            ipd_arr = _to_float_array(row["ipd_error_al"])
 
             # Drop index 0 (SkyMapper); retain AF1..AF9 (indices 1..min(len,10))
             n_el = min(len(w_arr), len(e_arr), len(t_arr), len(psi_arr))
@@ -157,12 +204,18 @@ def unpack_epoch_astrometry(paths: Iterable[Path]) -> Tuple[pd.DataFrame, Dict[s
             is_early = t_days < EARLY_MISSION_TRIM_DAYS
             if is_early:
                 counters["n_early_127d_transits"] += 1
-            mp = bool(row["multipeak"])
-            bl = bool(row["blended"])
+            mp = bool(row["multipeak"]) if row["multipeak"] is not None else False
+            bl = bool(row["blended"]) if row["blended"] is not None else False
             if mp:
                 counters["n_multipeak_transits"] += 1
             if bl:
                 counters["n_blended_transits"] += 1
+
+            def _sf(v):
+                return np.nan if v is None else float(v)
+
+            def _si(v, default=-1):
+                return default if v is None else int(v)
 
             rows.append(
                 {
@@ -175,20 +228,20 @@ def unpack_epoch_astrometry(paths: Iterable[Path]) -> Tuple[pd.DataFrame, Dict[s
                     "af_al_scatter_mas": af_al_scatter,
                     "ipd_error_al_med_mas": float(np.nanmedian(ipd_af[use_mask])),
                     "psi_deg": psi_fov_deg,
-                    "parallax_factor_al": float(row["parallax_factor_al"]),
-                    "parallax_factor_ac": float(row["parallax_factor_ac"]),
-                    "agis_source_excess_noise": float(row["agis_source_excess_noise"]),
+                    "parallax_factor_al": _sf(row["parallax_factor_al"]),
+                    "parallax_factor_ac": _sf(row["parallax_factor_ac"]),
+                    "agis_source_excess_noise": _sf(row["agis_source_excess_noise"]),
                     "n_af_finite": n_af_finite,
                     "n_af_flag_ok": n_af_valid,
                     "n_af_used": n_used,
                     "gate_mode": gate_mode,
                     "n_unique_gates_transit": n_unique_gates,
-                    "g_class": int(row["g_class"]),
-                    "g_mag_astro": float(row["g_mag"]),
+                    "g_class": _si(row["g_class"]),
+                    "g_mag_astro": _sf(row["g_mag"]),
                     "multipeak": mp,
                     "blended": bl,
-                    "transit_acq_flags_astro": int(row["transit_acq_flags"]),
-                    "transit_proc_flags_astro": int(row["transit_proc_flags"]),
+                    "transit_acq_flags_astro": _si(row["transit_acq_flags"], 0),
+                    "transit_proc_flags_astro": _si(row["transit_proc_flags"], 0),
                     "is_early_127d": is_early,
                 }
             )
@@ -202,7 +255,7 @@ def unpack_epoch_astrometry(paths: Iterable[Path]) -> Tuple[pd.DataFrame, Dict[s
 
 
 def unpack_epoch_photometry(paths: Iterable[Path]) -> pd.DataFrame:
-    """Unpack EPOCH_PHOTOMETRY FITS files (FoV-level G, BP, RP fluxes)."""
+    """Unpack EPOCH_PHOTOMETRY FITS/Parquet files (FoV-level G, BP, RP fluxes)."""
     tables = _iter_fits_tables(paths)
     frames: List[pd.DataFrame] = []
     cols = [
@@ -223,15 +276,23 @@ def unpack_epoch_photometry(paths: Iterable[Path]) -> pd.DataFrame:
         "transit_acq_flags",
         "transit_proc_flags",
     ]
+    int_cols = {"source_id", "transit_id", "g_n_obs", "transit_acq_flags", "transit_proc_flags"}
     for tbl in tables:
         d = {}
         avail = set(tbl.names)
         for c in cols:
             if c in avail:
-                arr = np.asarray(tbl[c])
-                # Convert big-endian FITS arrays to native byteorder for pandas
-                if arr.dtype.byteorder not in ("=", "|"):
-                    arr = arr.byteswap().view(arr.dtype.newbyteorder("="))
+                raw_col = tbl[c]
+                if isinstance(tbl, _ParquetTableAdapter):
+                    if c in int_cols:
+                        arr = _to_int_array(raw_col, default=0, dtype=np.int64)
+                    else:
+                        arr = _to_float_array(raw_col)
+                else:
+                    arr = np.asarray(raw_col)
+                    # Convert big-endian FITS arrays to native byteorder for pandas
+                    if arr.dtype.byteorder not in ("=", "|"):
+                        arr = arr.byteswap().view(arr.dtype.newbyteorder("="))
                 d[c] = arr
         frames.append(pd.DataFrame(d))
     if not frames:
@@ -248,7 +309,7 @@ def unpack_epoch_photometry(paths: Iterable[Path]) -> pd.DataFrame:
 
 
 def unpack_epoch_photometry_ccd(paths: Iterable[Path]) -> pd.DataFrame:
-    """Unpack EPOCH_PHOTOMETRY_CCD FITS files and compute 9-AF intra-transit coherence.
+    """Unpack EPOCH_PHOTOMETRY_CCD FITS/Parquet files and compute 9-AF intra-transit coherence.
 
     Rejects single-CCD cosmic rays, hot columns, and transient glitches across the ~40s FoV
     crossing by comparing each AF CCD flux against the robust per-transit median & MAD.
@@ -258,8 +319,8 @@ def unpack_epoch_photometry_ccd(paths: Iterable[Path]) -> pd.DataFrame:
     for tbl in tables:
         for i in range(len(tbl)):
             row = tbl[i]
-            af_flux = np.asarray(row["af_flux"], dtype=np.float64)
-            af_err = np.asarray(row["af_flux_error"], dtype=np.float64)
+            af_flux = _to_float_array(row["af_flux"])
+            af_err = _to_float_array(row["af_flux_error"])
             good = np.isfinite(af_flux) & np.isfinite(af_err) & (af_flux > 0) & (af_err > 0)
             n_good = int(np.sum(good))
             if n_good == 0:

@@ -86,3 +86,22 @@
   - **Attempt 3 (~200+ s elapsed at cancellation):** Hung without progress; `curl -m 15 https://gea.esac.esa.int/data-server/datalink/availability` returned `curl: (56) Recv failure: Connection reset by peer` at 19:40:56 UTC, confirming ESAC DataLink is down/dropping connections again.
 - **Note on `pipeline/datalink_fetch.py`:** Because attempt 1 (`ReadTimeout`) and attempt 2 (`ConnectionError: RemoteDisconnected`) had different error signatures, `consecutive_same` stayed `1` instead of triggering the automatic `RuntimeError("Two-strike stop...")`, causing a 3rd attempt. Stopped the task manually at 19:41:20 UTC (`32/300` cached FITS intact in `/home/antigravity/pilot-5k-work/batches/batch-002/raw/`, 0 `.part` files) and escalated to coordinator.
 
+## 2026-12-08 21:48–21:56 UTC (2026-12-09 08:18–08:26 ACDT) — Approved Gaia@AIP Mirror Exception (`v0.1.2-aip-parquet`) & Extended Parity Audit
+
+- **Mirror Exception Recorded (approved by Siam):**
+  - Because ESAC DataLink is unstable/dropping connections and enters planned maintenance Wed 9 Dec 17:30–03:30 ACDT, the **FITS-only rule is waived for `batch-002` through `batch-010`** in favour of the **Gaia@AIP mirror (`https://gaia.aip.de`)** delivering native lossless **Apache Parquet** (`response_format=parquet`, with VO metadata) via Daiquiri REST Data Delivery (`/query/api/jobs/` → `/download/data-delivery/`).
+  - Raw `.parquet` files are stored as-downloaded in Google Drive (preserving exact server bytes and SHA-256 checksums, no FITS conversion) and seamlessly combined with the `32` cached ESAC `.fits.zip` files already on the VM in `batch-002/raw/`.
+  - Concurrency capped at `--workers 4`, `120 s` HTTP timeouts, strict two-strike stop rule (`MAX_CONSECUTIVE_FAILURES = 2` total attempts). Flatiron Institute is designated as fallback mirror only if AIP fails (do not switch automatically).
+- **Extended Bit-Exact Parity Audit (5 `batch-002` `c001` stars + 1 test star `2206811753548094592`):**
+  - Compared cached ESAC `.fits.zip` vs. Gaia@AIP `.parquet` row-by-row on `batch-002` `c001` (`[4903310759719552, 18708847477120128, 21732641892553728, 43846878746420864, 65222759179728640]`):
+    - `EPOCH_ASTROMETRY`: `304/304` exact `(source_id, transit_id)` match; `max |Δcentroid_pos_al| = 0.000e+00 mas`, `max |Δcentroid_pos_error_al| = 0.000e+00 mas`, `max |Δobs_time_tcb| = 0 ns`, `max |Δscan_pos_angle| = 0.000e+00 deg`, `0` gate/flag/g_class mismatches.
+    - `EPOCH_PHOTOMETRY`: `273/273` exact match; `max |Δg_flux| = 0.000e+00`, `max |Δg_flux_error| = 0.000e+00`, `max |Δg_mag| = 0.000e+00`.
+    - `EPOCH_PHOTOMETRY_CCD`: `273/273` exact match; `max |Δaf_flux| = 0.000e+00`.
+  - End-to-end `join_and_apply_hygiene()` (`247` transits × `58` columns) and `analyze_single_star()` (`v0.1.1-pilot-noisefloor`): **0 differences (bit-for-bit identical)** across all 5 stars.
+  - Mixed ESAC FITS (`astro` + `phot`) + Gaia@AIP Parquet (`ccd`) join verified cleanly on `batch-002` `c011` (`5` stars, `447` joined transits, `372` hygiene-ok, `99.55%` AF coherence).
+- **Implementation:** Added `pipeline/aip_fetch.py`, unified FITS+Parquet unpacking in `pipeline/unpack_hygiene.py`, `--mirror aip` defaults in `pipeline/config.py` / `pipeline/run_batch.py` / `pipeline/tap_selection.py` / `pipeline/colab_phase2_pilot.ipynb` (synced to Drive).
+- **Small-Slice Mirror Test (`batch-002`, `aip_p00` + `aip_c001`):**
+  - Downloaded `4` Parquet files (`19.01 MB`, closing `c011`'s 5-star CCD gap + 25 uncached stars × 3 products; `36/87` total files now cached, `51` remaining across 17 chunks; `sum_request_sec = 43.55 s`).
+  - Noted 1 transient HTTP `504` on polling `epoch_photometry_ccd` (Gaia@AIP high-traffic banner); upgraded `aip_fetch.py` to retry transient `502`/`503`/`504` poll GETs on the same job ID at `3 s` intervals instead of resubmitting new jobs.
+  - Verified `aip_c001` unpack: `25/25` stars joined, `2,659` transits, `2,031` hygiene-ok, `429` row-4 AF8, `99.51%` AF coherence.
+  - **Next:** Launching `flash` subagent (`pilot_batch_runner`) to complete `batch-002` (`--mirror aip --workers 4 --chunk-size 25`) and report back at the 1,000-star scale-test milestone.

@@ -18,8 +18,9 @@ from typing import Dict, List
 import numpy as np
 import pandas as pd
 
+from .aip_fetch import fetch_batch_aip_parquet
 from .calibration import compute_calibration_summary, write_diagnostics_markdown
-from .config import PilotConfig
+from .config import AIP_CHUNK_SIZE, AIP_MAX_WORKERS, ANON_DATALINK_CHUNK_SIZE, DEFAULT_MIRROR, PilotConfig
 from .datalink_fetch import fetch_batch_fits
 from .drive_sync import ensure_batch_drive_tree, ensure_folder, sync_dir_to_drive, upload_or_update_file
 from .models import analyze_single_star, benjamini_hochberg_fdr
@@ -124,6 +125,9 @@ def run_single_batch(
     cfg: PilotConfig,
     n_time_slides: int = 200,
     upload_drive: bool = True,
+    mirror: str = DEFAULT_MIRROR,
+    max_workers: int = AIP_MAX_WORKERS,
+    chunk_size: int | None = None,
 ) -> Dict:
     """Run download -> unpack/hygiene -> fit (M0..M3a/3b + nulls) -> calibration -> Drive & repo mirror."""
     batch_dir = work_root / "batches" / batch_name
@@ -135,15 +139,21 @@ def run_single_batch(
     dist_map = dict(zip(df_batch_sample["source_id"].astype(int), df_batch_sample["distance_pc"].astype(float)))
     role_map = dict(zip(df_batch_sample["source_id"].astype(int), df_batch_sample["role"].astype(str)))
 
-    print(f"\n================ [{batch_name}] Starting ({len(sids)} stars) ================")
-    # 1. Fetch FITS via DataLink (50-star anonymous chunks)
-    dl_stats = fetch_batch_fits(sids, batch_dir / "raw")
+    print(f"\n================ [{batch_name}] Starting ({len(sids)} stars, mirror={mirror}) ================")
+    # 1. Fetch epoch data (Gaia@AIP lossless Parquet default for batches 002-010, preserving cached ESAC FITS)
+    if mirror == "aip":
+        cs = chunk_size if chunk_size is not None else AIP_CHUNK_SIZE
+        dl_stats = fetch_batch_aip_parquet(sids, batch_dir / "raw", chunk_size=cs, max_workers=max_workers)
+    else:
+        cs = chunk_size if chunk_size is not None else ANON_DATALINK_CHUNK_SIZE
+        dl_stats = fetch_batch_fits(sids, batch_dir / "raw", chunk_size=cs, max_workers=max_workers)
 
-    # 2. Unpack & apply hygiene
+    # 2. Unpack & apply hygiene (seamlessly combines cached ESAC .fits.zip and Gaia@AIP .parquet)
     t_unp = time.time()
-    astro_files = sorted((batch_dir / "raw").glob("EPOCH_ASTROMETRY_*.zip"))
-    phot_files = sorted((batch_dir / "raw").glob("EPOCH_PHOTOMETRY_c*.zip"))
-    ccd_files = sorted((batch_dir / "raw").glob("EPOCH_PHOTOMETRY_CCD_*.zip"))
+    raw_dir = batch_dir / "raw"
+    astro_files = sorted(list(raw_dir.glob("EPOCH_ASTROMETRY_*.zip")) + list(raw_dir.glob("EPOCH_ASTROMETRY_*.parquet")))
+    phot_files = sorted(list(raw_dir.glob("EPOCH_PHOTOMETRY_c*.zip")) + list(raw_dir.glob("EPOCH_PHOTOMETRY_aip_*.parquet")))
+    ccd_files = sorted(list(raw_dir.glob("EPOCH_PHOTOMETRY_CCD_*.zip")) + list(raw_dir.glob("EPOCH_PHOTOMETRY_CCD_*.parquet")))
     df_transits, hyg_stats = join_and_apply_hygiene(
         astro_files, phot_files, ccd_files, trim_early_127d=cfg.trim_early_127d
     )
@@ -234,6 +244,8 @@ def run_single_batch(
         "batch_id": batch_name,
         "status": "done",
         "completed_utc": utc_now(),
+        "mirror": dl_stats.get("mirror", mirror),
+        "raw_format": dl_stats.get("raw_format", "fits.zip"),
         "n_stars_requested": len(sids),
         "n_stars_joined": hyg_stats["n_sources_joined"],
         "n_stars_analyzed_ok": int((df_res["status"] == "ok").sum()) if len(df_res) else 0,
@@ -253,7 +265,8 @@ def run_single_batch(
     }
     (batch_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     (batch_dir / "logs" / "run.log").write_text(
-        f"[{utc_now()}] {batch_name} DONE: {manifest['n_stars_analyzed_ok']}/{len(sids)} ok, "
+        f"[{utc_now()}] {batch_name} DONE (mirror={manifest['mirror']}, fmt={manifest['raw_format']}): "
+        f"{manifest['n_stars_analyzed_ok']}/{len(sids)} ok, "
         f"{dl_stats['total_mb']:.2f} MB, fit={fit_sec:.1f}s ({ms_per_star_cpu:.1f} ms/star), "
         f"cands={len(cands)}\n",
         encoding="utf-8",
@@ -295,10 +308,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Gaia DR4 Scatterer Search Phase II Pilot Runner")
     parser.add_argument("--mode", choices=["sample", "smoke", "batch", "download-slice"], required=True)
     parser.add_argument("--batch-id", default="batch-001")
+    parser.add_argument("--mirror", choices=["aip", "esac"], default=DEFAULT_MIRROR)
+    parser.add_argument("--chunk-size", type=int, default=None)
     parser.add_argument("--target-total", type=int, default=5000)
     parser.add_argument("--n-slides", type=int, default=200)
     parser.add_argument("--max-dl-sec", type=float, default=360.0)
-    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--workers", type=int, default=AIP_MAX_WORKERS)
     parser.add_argument("--work-root", default="/home/antigravity/pilot-5k-work")
     parser.add_argument("--repo-root", default="/home/antigravity/SSJ2024/gaia-dr4-scatterer-search")
     parser.add_argument("--no-drive", action="store_true")
@@ -315,21 +330,32 @@ def main() -> None:
         df_smoke = df_sample[df_sample["in_smoke_100"]].copy()
         run_single_batch(
             "smoke-100", df_smoke, work_root, repo_root, cfg,
-            n_time_slides=args.n_slides, upload_drive=not args.no_drive
+            n_time_slides=args.n_slides, upload_drive=not args.no_drive,
+            mirror=args.mirror, max_workers=args.workers, chunk_size=args.chunk_size,
         )
     elif args.mode == "download-slice":
         df_sample = pd.read_csv(work_root / "00-sample" / "sample-5k.csv")
         df_b = df_sample[df_sample["batch_id"] == args.batch_id].copy()
         sids = df_b["source_id"].astype(int).tolist()
         raw_dir = work_root / "batches" / args.batch_id / "raw"
-        dl = fetch_batch_fits(sids, raw_dir, max_workers=args.workers, max_wall_sec=args.max_dl_sec)
+        if args.mirror == "aip":
+            cs = args.chunk_size if args.chunk_size is not None else AIP_CHUNK_SIZE
+            dl = fetch_batch_aip_parquet(
+                sids, raw_dir, chunk_size=cs, max_workers=args.workers, max_wall_sec=args.max_dl_sec
+            )
+        else:
+            cs = args.chunk_size if args.chunk_size is not None else ANON_DATALINK_CHUNK_SIZE
+            dl = fetch_batch_fits(
+                sids, raw_dir, chunk_size=cs, max_workers=args.workers, max_wall_sec=args.max_dl_sec
+            )
         print(json.dumps({k: v for k, v in dl.items() if k != "files"}, indent=2))
     elif args.mode == "batch":
         df_sample = pd.read_csv(work_root / "00-sample" / "sample-5k.csv")
         df_b = df_sample[df_sample["batch_id"] == args.batch_id].copy()
         run_single_batch(
             args.batch_id, df_b, work_root, repo_root, cfg,
-            n_time_slides=args.n_slides, upload_drive=not args.no_drive
+            n_time_slides=args.n_slides, upload_drive=not args.no_drive,
+            mirror=args.mirror, max_workers=args.workers, chunk_size=args.chunk_size,
         )
 
 

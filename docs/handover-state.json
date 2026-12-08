@@ -1,15 +1,17 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-08T19:41:25Z",
+  "updated_utc": "2026-12-08T21:56:00Z",
   "active_agent": "antigravity",
-  "pipeline_version": "0.1.1-pilot-noisefloor",
+  "pipeline_version": "0.1.2-aip-parquet",
+  "mirror": "gaia.aip.de",
+  "mirror_exception": "FITS-only rule waived by Siam (9 Dec 2026 ACDT) for batches 002-010 because ESAC DataLink is down and under maintenance. Gaia@AIP native lossless Parquet stored as-downloaded in Drive with SHA-256 checksums; bit-exact parity (0.000e+00 max diff across 58 unpacked columns & model outputs) verified across 5 batch-002 stars against ESAC FITS. Flatiron Institute is fallback mirror only if AIP fails (requires explicit approval).",
   "repository": "SSJ2024/gaia-dr4-scatterer-search",
   "branch": "main",
   "pilot_folder_name": "pilot-5k",
   "pilot_target_stars": 5000,
   "drive_root_folder_id": "1U7tCG70cnBEoGq8UeW4fIMWKxNofylPi",
   "drive_root_folder_name": "Gaia DR4 Scatterer Search",
-  "status": "paused_batch_002_esac_datalink_outage",
+  "status": "running_batch_002_aip_mirror",
   "milestones": {
     "step1_read_manuscript": "done",
     "step2_review_refine_instructions": "done",
@@ -17,7 +19,7 @@
     "step4_tap_selection_and_vim_shortlist": "done",
     "step5_one_star_datalink_test": "done",
     "step6_smoke_test_100": "done",
-    "step7_scale_test_1000": "paused (batch-001 done; batch-002 paused at 32/300 FITS due to ESAC DataLink outage)",
+    "step7_scale_test_1000": "in_progress (batch-001 done; batch-002 at 36/87 raw files = 32 ESAC FITS + 4 AIP Parquet, 51 Parquet files remaining)",
     "step8_pilot_batches_003_to_010": "pending"
   },
   "batches_completed": 1,
@@ -26,8 +28,6 @@
   "drive_gb_used_pilot": 0.0539,
   "colab_compute_units_used": 0.0,
   "candidates_flagged": 0,
-  "open_blockers": [
-    "ESAC Gaia DR4 DataLink outage/hang at 19:33-19:41 UTC: all 8 concurrent requests (c011-c014) failed twice (ReadTimeout at 270.6s, then ConnectionError RemoteDisconnected at 10.7s), and datalink/availability returned curl (56) Recv failure: Connection reset by peer. Note: datalink_fetch.py resets consecutive_same when error types alternate (ReadTimeout vs RemoteDisconnected), so total_errors cap or non-alternating stop may also be warranted."
-  ],
-  "handover_notes": "Resumed batch-002 from 32/300 cached FITS at 19:32:57 UTC, but ESAC DataLink failed all 8 workers twice (270.6s ReadTimeout then 10.7s RemoteDisconnected) and datalink/availability returned Connection reset by peer at 19:40:56 UTC. Stopped task cleanly; 32/300 FITS remain cached in /home/antigravity/pilot-5k-work/batches/batch-002/raw/."
+  "open_blockers": [],
+  "handover_notes": "Switched batches 002-010 to Gaia@AIP mirror (lossless Parquet, workers=4, 120s timeout, strict two-strike rule). Bit-exact parity verified on 5 batch-002 c001 stars vs ESAC FITS (0.000e+00 diff), mixed ESAC+AIP join verified on c011, and small-slice test (aip_p00 + aip_c001, 25/25 stars) passed cleanly. Running full batch-002 via flash subagent."
 }

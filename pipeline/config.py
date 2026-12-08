@@ -42,9 +42,13 @@ DATALINK_PRODUCTS: Tuple[str, ...] = (
 DATALINK_DATA_STRUCTURE: str = "DATAMODEL_GAIA"
 DATALINK_FORMAT: str = "fits"
 ANON_DATALINK_CHUNK_SIZE: int = 5            # Measured ~25s/star on ESAC DR4; 5 stars (~125s) stays safely under 300s proxy timeout
-DATALINK_MAX_WORKERS: int = 8                # Empirically optimal on ESAC DR4 (125-145s/wave; 12 workers queued to 250s)
+DATALINK_MAX_WORKERS: int = 4                # Gentle concurrency default
 AUTH_DATALINK_CHUNK_SIZE: int = 10           # Safe chunk size under 300s proxy timeout
-MAX_CONSECUTIVE_FAILURES: int = 2            # Hard rule: stop after 2 identical failures
+AIP_CHUNK_SIZE: int = 25                     # Gaia@AIP Data Delivery supports up to 1,000 IDs/job; 25 stars balances throughput & timeout margin
+AIP_MAX_WORKERS: int = 4                     # Stay safely under Gaia@AIP's 10-active-job anonymous cap
+AIP_TIMEOUT_SEC: int = 120                   # Generous HTTP timeout for Gaia@AIP high-traffic periods
+DEFAULT_MIRROR: str = "aip"                  # Approved mirror exception for batches 002-010 (lossless Parquet)
+MAX_CONSECUTIVE_FAILURES: int = 2            # Hard rule: stop after 2 failures (two-strike rule)
 
 # Physical Constants
 R_SUN_AU: float = 0.00465047                 # Solar radius in AU (alpha_star at 1 AU = 0.2665 deg)

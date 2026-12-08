@@ -34,16 +34,46 @@ def main_sequence_mg(bp_rp: np.ndarray) -> np.ndarray:
     return 1.05 + 4.95 * c - 0.55 * (c ** 2)
 
 
-def run_tap_async(adql: str, label: str = "query") -> pd.DataFrame:
+import io
+import requests
+from astropy.io.votable import parse_single_table
+
+AIP_TAP_ASYNC_URL = "https://gaia.aip.de/tap/async"
+
+
+def run_tap_async(adql: str, label: str = "query", mirror: str = "aip") -> pd.DataFrame:
     t0 = time.time()
-    job = Gaia.launch_job_async(adql, verbose=False)
-    tbl = job.get_results()
-    df = tbl.to_pandas()
+    if mirror == "aip":
+        sess = requests.Session()
+        sess.headers["User-Agent"] = "gaia-dr4-scatterer-search/0.1.2-aip"
+        r = sess.post(
+            AIP_TAP_ASYNC_URL,
+            data={"REQUEST": "doQuery", "LANG": "ADQL", "QUERY": adql, "PHASE": "RUN"},
+            timeout=120,
+            allow_redirects=True,
+        )
+        r.raise_for_status()
+        job_url = r.url.rstrip("/")
+        while True:
+            ph = sess.get(f"{job_url}/phase", timeout=120).text.strip()
+            if ph == "COMPLETED":
+                break
+            if ph in ("ERROR", "ABORTED"):
+                raise RuntimeError(f"AIP TAP job {job_url} ended in {ph}")
+            time.sleep(1.5)
+        res = sess.get(f"{job_url}/results/result", timeout=120)
+        res.raise_for_status()
+        tbl = parse_single_table(io.BytesIO(res.content)).to_table()
+        df = tbl.to_pandas()
+    else:
+        job = Gaia.launch_job_async(adql, verbose=False)
+        tbl = job.get_results()
+        df = tbl.to_pandas()
     # Decode bytes columns cleanly
     for col in df.columns:
         if df[col].dtype == object and len(df) > 0 and isinstance(df[col].iloc[0], (bytes, bytearray)):
             df[col] = df[col].apply(lambda x: x.decode("utf-8", errors="replace") if isinstance(x, (bytes, bytearray)) else x)
-    print(f"[TAP:{label}] {len(df):,} rows in {time.time() - t0:.1f}s")
+    print(f"[TAP:{mirror}:{label}] {len(df):,} rows in {time.time() - t0:.1f}s")
     return df
 
 

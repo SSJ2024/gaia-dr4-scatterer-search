@@ -88,8 +88,10 @@ Verified live DR4 schema & ESA Known Issues (8 Dec 2026) encoded into queries:
 
 - **Products:** `EPOCH_ASTROMETRY`, `EPOCH_PHOTOMETRY`, `EPOCH_PHOTOMETRY_CCD`.
 - **Deferred until Phase VI candidate vetting:** `EPOCH_IMAGE`, `RESIDUAL_IMAGE` (new DR4 2D PSF-subtracted image for $G < 13$), `EPOCH_SPECTRUM_XP`, `EPOCH_SPECTRUM_RVS` (note exact DR4 name, not `RVS_EPOCH_SPECTRUM`).
-- **Format & Structure:** `format='fits'`, `data_structure='DATAMODEL_GAIA'` (single combined `.fits.gz` table per product per chunk — never CSV or VOTable).
-- **ESA Quota Chunking:** Anonymous DataLink is capped at **50 `source_id`s per call** (registered Gaia Archive users: **5,000 per call**). Each logical 500-star batch fetches 10 sequential 50-star chunks (or 1 chunk if authenticated) into `batches/batch-NNN/raw/`, verifies non-empty FITS + SHA-256 checksums, and records exact MB and elapsed seconds in `manifest.json`.
+- **Format & Structure:**
+  - **ESAC primary (`smoke-100`, `batch-001`, and `batch-002` first 32 cached chunks):** `format='fits'`, `data_structure='DATAMODEL_GAIA'` (`.fits.zip`, never CSV or VOTable).
+  - **Approved Mirror Exception (`batch-002` remainder through `batch-010`, approved 9 Dec 2026 ACDT):** Because ESAC DataLink suffered sustained outages (`ReadTimeout` / `RemoteDisconnected`) and enters planned maintenance Wed 9 Dec 17:30–03:30 ACDT, Siam approved switching `batch-002`–`batch-010` to the **Gaia@AIP mirror (`https://gaia.aip.de`)** using native lossless **Apache Parquet** (`response_format=parquet`, with VO metadata) stored as-downloaded in Drive with SHA-256 checksums (`--workers 4`, `120 s` timeouts, strict two-strike stop rule). Bit-exact parity (`0.000e+00` max difference across all 58 unpacked columns and `analyze_single_star` outputs) was verified across 5 `batch-002` stars (`c001`, 304 astrometry / 273 photometry / 273 CCD-photometry transits) against ESAC `.fits.zip`. Flatiron Institute is designated as fallback mirror only if AIP fails (requires explicit approval before switching).
+- **Quota & Chunking:** ESAC anonymous DataLink is capped at 50 `source_id`s/call (`chunk_size=5` due to 300 s proxy timeout); Gaia@AIP Data Delivery allows up to 1,000 `source_id`s/job (`chunk_size=25`, `max_workers=4` to stay safely under AIP's 10-active-job anonymous cap). Every chunk is verified for archive/Parquet integrity + SHA-256 checksum and logged in `manifest.json`.
 - **Test on 1 star first**, then 100-star smoke test to measure real GB/star and GB/hr before scaling.
 
 ---
@@ -145,6 +147,6 @@ Verified live DR4 schema & ESA Known Issues (8 Dec 2026) encoded into queries:
 - **Nothing runs on Siam's PC.**
 - **No credentials, API keys, or passwords** in any file, notebook, or log.
 - **Bulk data stays in Google Drive** — never commit FITS/raw data to GitHub.
-- **FITS only** for epoch downloads (`DATAMODEL_GAIA`).
+- **FITS only** for ESAC epoch downloads (`DATAMODEL_GAIA`); **waived by Siam (9 Dec 2026 ACDT) for `batch-002`–`batch-010` on Gaia@AIP mirror** (native lossless Apache Parquet with VO metadata, verified bit-identical to ESAC FITS, stored as-downloaded in Drive with SHA-256 checksums).
 - **Two-strike stop rule:** if any step fails twice the same way, stop that step, record diagnostics, and flag for morning review.
 - **Manuscript precedence:** any manuscript vs. instruction conflict is flagged, never silently overridden.
