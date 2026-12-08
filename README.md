@@ -17,9 +17,6 @@ gaia-dr4-scatterer-search/
 ```
 
 ## Hard Rules
-
-1. **Free tiers only** — zero paid cloud services or paid APIs.
-2. **No credentials** in any file, notebook, or log.
-3. **FITS only** (`DATAMODEL_GAIA`, compressed `.fits.gz`) for Gaia DR4 epoch downloads; bulk data stays in Google Drive and is never committed to GitHub.
-4. **Blinding & Preregistration** — Phase II calibrates empirical noise, covariance, LSF attenuation, and throughput. No threshold tuning on science stars; no public claims until Phase VI validation.
-5. **Clean Handover** — `docs/handover-state.json` and `docs/run-log.md` always reflect the latest pushed commit, completed batches, and next action.
+1. **FITS only** (`DATAMODEL_GAIA`, compressed `.fits.gz`) for Gaia DR4 epoch downloads; bulk data stays in Google Drive and is never committed to GitHub.
+2. **Blinding & Preregistration** — Phase II calibrates empirical noise, covariance, LSF attenuation, and throughput. No threshold tuning on science stars; no public claims until Phase VI validation.
+3. **Clean Handover** — `docs/handover-state.json` and `docs/run-log.md` always reflect the latest pushed commit, completed batches, and next action.
