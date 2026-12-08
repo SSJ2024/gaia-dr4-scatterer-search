@@ -76,3 +76,13 @@
   - Per hard rules, finished `batch-001` is preserved unchanged (`v0.1.0-dev`); `batch-002`..`010` run with `v0.1.1-pilot-noisefloor`.
 - **ESAC DataLink status:** Confirmed `<available>true</available>` at 19:30 UTC (06:00 ACDT), ~11.5 hr ahead of the Wed 9 Dec 17:30 ACDT maintenance window.
 - **Resuming:** `batch-002` from its 32/300 cached FITS files on `flash` subagent (`pilot_batch_runner`).
+
+## 2026-12-08 19:32–19:41 UTC — Pilot `batch-002` Stopped (ESAC DataLink Outage; 32/300 FITS cached)
+
+- **Resume attempt (`--mode download-slice --batch-id batch-002 --max-dl-sec 360`):**
+  - Started with `32/300` cached FITS (`268` remaining, wave 1 = `c011`–`c014`, 8 concurrent POSTs).
+  - **Attempt 1 (~270.6 s):** All 8 requests failed with `ReadTimeout: HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read timeout=270)`.
+  - **Attempt 2 (~10.7 s after 6 s backoff):** All 8 requests failed with `ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`.
+  - **Attempt 3 (~200+ s elapsed at cancellation):** Hung without progress; `curl -m 15 https://gea.esac.esa.int/data-server/datalink/availability` returned `curl: (56) Recv failure: Connection reset by peer` at 19:40:56 UTC, confirming ESAC DataLink is down/dropping connections again.
+- **Note on `pipeline/datalink_fetch.py`:** Because attempt 1 (`ReadTimeout`) and attempt 2 (`ConnectionError: RemoteDisconnected`) had different error signatures, `consecutive_same` stayed `1` instead of triggering the automatic `RuntimeError("Two-strike stop...")`, causing a 3rd attempt. Stopped the task manually at 19:41:20 UTC (`32/300` cached FITS intact in `/home/antigravity/pilot-5k-work/batches/batch-002/raw/`, 0 `.part` files) and escalated to coordinator.
+
