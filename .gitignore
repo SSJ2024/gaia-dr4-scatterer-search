@@ -1,0 +1,37 @@
+# Bulk data (NEVER commit to GitHub — stays in Google Drive only)
+*.fits
+*.fits.gz
+*.fit
+*.vot
+*.xml
+*.parquet
+*.feather
+*.hdf5
+*.h5
+*.npy
+*.npz
+*.tar
+*.tar.gz
+*.zip
+raw/
+processed/
+data/
+downloads/
+
+# Credentials & secrets (NEVER commit)
+.env
+*.key
+*.pem
+*token*
+*secret*
+*cookie*
+cookies.txt
+credentials.json
+
+# Python / Jupyter artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+*.log

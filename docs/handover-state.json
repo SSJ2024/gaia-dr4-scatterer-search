@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "updated_utc": "2026-12-08T13:47:00Z",
+  "active_agent": "antigravity",
+  "repository": "SSJ2024/gaia-dr4-scatterer-search",
+  "branch": "main",
+  "drive_root_folder_id": "1U7tCG70cnBEoGq8UeW4fIMWKxNofylPi",
+  "drive_root_folder_name": "Gaia DR4 Scatterer Search",
+  "status": "repo_initialized_awaiting_operator_confirmation_and_running_tap_prep",
+  "milestones": {
+    "step1_read_manuscript": "done",
+    "step2_review_refine_instructions": "done",
+    "step3_create_github_repo": "done",
+    "step4_tap_selection_and_vim_shortlist": "pending",
+    "step5_one_star_datalink_test": "pending",
+    "step6_smoke_test_100": "pending",
+    "step7_scale_test_1000": "pending",
+    "step8_pilot_batches": "pending"
+  },
+  "batches_completed": 0,
+  "batches_total_planned": null,
+  "next_batch": "smoke-100",
+  "drive_gb_used_pilot": 0.0,
+  "colab_compute_units_used": 0.0,
+  "candidates_flagged": 0,
+  "open_blockers": [
+    "No Colab MCP connected in this remote Antigravity environment (only gdrive and github plugins active).",
+    "Conflict C1: manuscript specifies 1,000-5,000 stars for Phase II pilot vs. 50,000 stars in original brief (needs Siam's decision before >5,000 stars).",
+    "ESA Gaia DR4 DataLink anonymous limit is 50 source_ids/call (5,000/call with registered account) and direct HTTP requests timed out at 20-25s; testing astroquery.gaia with longer timeout."
+  ],
+  "handover_notes": "Clean repo skeleton and refined manuscript-aligned instructions pushed. Bulk data directory in Drive not yet created pending confirmation of folder nesting (inside 1U7tCG70cnBEoGq8UeW4fIMWKxNofylPi vs. sibling)."
+}
