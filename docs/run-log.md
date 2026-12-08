@@ -29,3 +29,13 @@
     - `2 AU, f = 5%`: **52.0%** recovery at `≥5σ` (median S/N 5.47, `r_AL/a_true = 0.512`).
     - `5 AU, f = 3%`: **64.0%** recovery at `≥5σ` (median S/N 6.00, `r_AL/a_true = 0.664`).
 - **Next:** Launching **1,000-star Scale Test (`batch-001` & `batch-002`)** via `flash` subagent (`pilot_batch_runner`) using clean 6-minute resumable download slices (`--mode download-slice --max-dl-sec 360`) to conserve Neon.
+
+## 2026-12-08 14:52–16:32 UTC — Pilot `batch-001` Complete (500 stars; 1/10 batches)
+
+- **Download & Throughput:** `44.675 MB` compressed FITS across 300/300 files (`87.26 KB/star`), unpacked in `69.17 s` (`40,281` joined transits across `499` stars; `33,952` hygiene-ok), synced to Google Drive in `64.7 s`.
+- **Compute:** `51.15 s` CPU fit (`102.51 ms/star`, `n_slides = 200`); `476 / 499` analyzed `ok`.
+- **Calibration (`batch-001`):**
+  - Quiet median `σ_AL(M1) = 0.0336 mas/FoV`, `σ_G = 2.586 mmag`, `ρ_wF = -0.0005`, intra-pair AL corr `-0.1589`.
+  - Gate-switch rate: `29.15%` (`0.2915`), `g_class` switch: `5.59%`, row-4 AF8 transits: `6,575`.
+  - Controls & dimming mirror: 0 false alarms (`>4σ` or `>5σ`) in `neg_quiet_control` (35), `inst_scanangle` (18), or dimming mirror (`ΔF_G < 0`); 0 candidates flagged (`≥5σ` + global BH FDR `q < 0.01`, `r_AL > 10 R_sun`).
+

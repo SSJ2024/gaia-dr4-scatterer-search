@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-08T14:50:58Z",
+  "updated_utc": "2026-12-08T16:32:00Z",
   "active_agent": "antigravity",
   "repository": "SSJ2024/gaia-dr4-scatterer-search",
   "branch": "main",
-  "last_known_commit": "a310de1",
+  "last_known_commit": "4f09690",
   "pilot_folder_name": "pilot-5k",
   "pilot_target_stars": 5000,
   "drive_root_folder_id": "1U7tCG70cnBEoGq8UeW4fIMWKxNofylPi",
@@ -18,12 +18,12 @@
     "step5_one_star_datalink_test": "done",
     "step6_smoke_test_100": "done",
     "step7_scale_test_1000": "pending",
-    "step8_pilot_batches_003_to_010": "in_progress (0/10)"
+    "step8_pilot_batches_003_to_010": "in_progress (1/10)"
   },
-  "batches_completed": 0,
+  "batches_completed": 1,
   "batches_total_planned": 10,
-  "next_batch": "batch-001",
-  "drive_gb_used_pilot": 0.0092,
+  "next_batch": "batch-002",
+  "drive_gb_used_pilot": 0.0539,
   "colab_compute_units_used": 0.0,
   "candidates_flagged": 0,
   "open_blockers": []
