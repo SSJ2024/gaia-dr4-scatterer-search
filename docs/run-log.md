@@ -137,3 +137,20 @@
   - Global BH FDR (`q < 0.01`) + `Track A ≥ 5σ`: **0** candidates (`min global_bh_q = 0.4319` at `n_slides = 200`). Flagged in `candidates.csv` via `track_b_snr ≥ 5` & `r_AL > 10 R_sun`: **26** total (`24` non-control: `17 pilot_fgk_ms`, `6 pilot_binary_ridge`, `1 inst_scanangle`, plus `2` positive controls; `8/26` also show `mirror_dim_astrom_snr ≥ 5`).
 - **Cumulative Pilot Totals (`pilot-manifest.json`):** `2/10` batches done (`batch-001`, `batch-002`; `955` stars `ok`), `0.3105 GB` in Drive (incl. `smoke-100`), `0.0` Colab compute units, `26` candidates in `candidates.csv` (`0` at `Track A ≥ 5σ` + BH `q < 0.01`). Next: `batch-003`.
 
+## 2026-12-08 22:41–22:59 UTC — Pilot `batch-003` Complete (`500` stars; `3/10` batches)
+
+- **Download (`--mirror aip --workers 2 --chunk-size 25 --max-dl-sec 360`):**
+  - Completed `60/60` Parquet files across `20` chunks in 3 clean slices (`384.04 s` + `380.01 s` + `128.29 s` = `892.34 s` download wall) with **0 HTTP errors**.
+  - Total raw cache: **`273.766 MB`** (`534.70 KB/star`).
+- **Unpack, Fit & Drive Sync (`--mode batch`, `v0.1.1-pilot-noisefloor`):**
+  - Unpack: `29.04 s` (`39,749` joined transits across `500` stars; `32,916` hygiene-ok; `6,857` row-4 AF8 transits; `28.83%` gate-switch; `6.23%` `g_class` switch; `99.35%` AF coherence; `64.61%` two-FoV pair fraction).
+  - CPU fit: `48.43 s` (`96.86 ms/star`, `n_slides = 200`); `464 / 500` analyzed `ok` (`36` `insufficient_transits`).
+  - Google Drive sync: `20.4 s` (`wall_sec_total = 79.40 s` for cached batch run).
+- **Calibration (`batch-003`):**
+  - Quiet median `σ_AL(M1) = 0.0331 mas/FoV`, `σ_G = 2.323 mmag`, `ρ_wF = -0.0182`, intra-pair AL corr `-0.1469`.
+- **Controls & Candidates (`batch-003`, `v0.1.1-pilot-noisefloor`):**
+  - `neg_quiet_control` (`N = 20` ok): **0** `>4σ` or `>5σ` in Track A, Track B, or Dimming Mirror (`max TA = 1.91`, `max TB = 2.07`, `max Mir = 2.04`).
+  - `inst_scanangle` (`N = 12` ok): **0** passing Track A `≥5σ` + `emp_p < 0.01` (`min emp_p = 0.3035`); `2` flagged via Track B (`≥5σ`).
+  - Positive controls: `3 pos_vim_VIMF` + `1 pos_vim_VIMO` (all `4/4` flagged via Track B `18.74σ–86.93σ`).
+  - Track A `≥5σ` + BH FDR (`q < 0.01`): **0** batch or global candidates (`min global_bh_q = 0.5883`). Batch `candidates.csv`: `33` (`29` non-control: `15 pilot_fgk_ms`, `12 pilot_binary_ridge`, `2 inst_scanangle`, plus `4` VIM controls; `24/33` show `mirror_dim_astrom_snr ≥ 5`).
+- **Cumulative Pilot Totals (`pilot-manifest.json`):** `3/10` batches done (`1,419` stars `ok`), `0.5843 GB` in Drive (incl. `smoke-100`), `0.0` Colab compute units, `59` candidates in `candidates.csv` (`0` at `Track A ≥ 5σ` + BH `q < 0.01`). Next: `batch-004`.
