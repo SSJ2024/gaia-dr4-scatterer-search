@@ -10,7 +10,7 @@ Population-scale search for positive-only ($\Delta F_G > 0$), off-axis circumste
 gaia-dr4-scatterer-search/
 ├── pipeline/          # Modular Python pipeline & Colab GPU notebooks (.py, .ipynb)
 ├── docs/              # Refined instructions, manuscript audit, DR4 schema notes, run log, handover state
-└── pilot-50k/         # Pilot calibration outputs, blinded candidate scores, and mirrored batch manifests
+└── pilot-5k/         # Pilot calibration outputs, blinded candidate scores, and mirrored batch manifests
     ├── calibration/   # noise-model.json, diagnostics-summary.md
     ├── candidates/    # candidates.csv (scores only; blinded until Phase VI)
     └── manifests/     # Per-batch manifest.json mirrors (authoritative bulk data stays in Google Drive)

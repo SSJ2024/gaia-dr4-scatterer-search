@@ -9,7 +9,7 @@
 ## 0. Precedence & Blinding
 
 - `manuscript.pdf` is the source of truth. Any conflict between operational instructions and the manuscript must be flagged explicitly and never silently resolved.
-- **OPEN CONFLICT C1 (Pending Siam's decision):** `manuscript.pdf` specifies **1,000–5,000 stratified FGK stars** for Phase II (reserving the ~2.5×10⁵-star science sample for Phase V after Phase III injection–recovery and Phase IV preregistration freeze), whereas the original pilot brief specified **50,000 stars** (100 batches of 500). The **100-star smoke test** and **1,000-star scale test** (and up to 5,000 stars) are compliant with both; do not proceed past 5,000 stars without explicit sign-off.
+- **CONFLICT C1 RESOLVED (9 Dec 2026 ACDT):** Pilot scope updated by Siam to **5,000 stratified FGK stars** (`pilot-5k/`, 10 batches of 500 stars, ~0.5–1.5 GB compressed FITS), matching `manuscript.pdf` Phase II (1,000–5,000 stars). Do **not** go past 5,000 stars tonight; 50,000-star scaling remains a later step after Phase III/IV.
 - The pilot calibrates the empirical noise model, covariance matrix $\mathbf{C}$, LSF attenuation $\gamma(\Delta\theta_{\mathrm{AL}})$, gate-switch and row-4 rates, and DataLink/compute throughput. Do not tune detection thresholds on science stars to manufacture candidates.
 
 ---
@@ -27,9 +27,9 @@
 
 ## 2. Architecture & Handover
 
-- **Storage:** Google Drive (5 TB quota). Bulk raw FITS, unpacked tables, and per-batch diagnostics stay in Drive only.
-- **Code & Metadata:** GitHub repo `SSJ2024/gaia-dr4-scatterer-search` (private during Phase II pilot). After every milestone/batch, commit and push changed code, docs, calibration summaries, candidate scores (blinded), and batch manifests.
-- **Compute:** GPU-batched fitting (JAX / CuPy) in Google Colab (L4 GPU, high RAM) for large batches; TAP queries, DataLink FITS retrieval, unpacking, and smoke/scale verification may run in cloud VM or Colab (never on Siam's PC).
+- **Storage:** Google Drive (5 TB quota), inside `Gaia DR4 Scatterer Search/pilot-5k/` (parent folder ID `1U7tCG70cnBEoGq8UeW4fIMWKxNofylPi`). Bulk raw FITS, unpacked tables, and per-batch diagnostics stay in Drive only.
+- **Code & Metadata:** GitHub repo `SSJ2024/gaia-dr4-scatterer-search` (private until Phase IV preregistration). After every milestone/batch, commit and push changed code, docs, calibration summaries, candidate scores (blinded), and batch manifests.
+- **Compute:** Cloud VM runs TAP selection, DataLink FITS retrieval directly to Drive (anonymous 50 stars/call), unpacking/hygiene, and smoke/scale/pilot calibration; GPU-batched JAX Colab L4 notebook (`pipeline/colab_phase2_pilot.ipynb`) is pushed to GitHub and Drive for one-click L4 GPU runs by Dally/Siam. Nothing runs on Siam's PC.
 - **Handover Protocol:** Maintain `docs/handover-state.json` and `docs/run-log.md` after every milestone so Antigravity and Dally/Colab can resume cleanly without data loss.
 
 ---
@@ -38,29 +38,30 @@
 
 **GitHub (`SSJ2024/gaia-dr4-scatterer-search`):**
 ```text
-pipeline/          # Versioned .py modules and Colab .ipynb notebooks
+pipeline/          # Versioned .py modules and Colab L4 .ipynb notebook
 docs/              # Instructions, manuscript-audit.md, run-log.md, handover-state.json
-pilot-50k/
+pilot-5k/
   calibration/     # noise-model.json, diagnostics-summary.md
   candidates/      # candidates.csv (scores only; blinded until Phase VI)
-  manifests/       # Mirror of batch-NNN-manifest.json + pilot-manifest.json
+  manifests/       # Mirror of batch-NNN-manifest.json + sample-manifest.json + pilot-manifest.json
 ```
 
-**Google Drive (`Gaia DR4 Scatterer Search/pilot-50k/` — or confirmed root folder):**
+**Google Drive (`Gaia DR4 Scatterer Search/pilot-5k/`):**
 ```text
 00-sample/
   sample-selection.adql
-  sample-pilot.csv           # source_id, G, bp_rp, parallax, D_pc, l, b, ruwe, stratum, role, cmd_ridge
+  sample-5k.csv              # source_id, G, bp_rp, parallax, D_pc, l, b, ruwe, stratum, role, cmd_band
   vim-shortlist.csv          # Server-side DR4 NSS VIM + supplementary shortlist
   controls.csv               # Dedicated negative, positive, and instrumental control IDs
-  wise-crossmatch.csv        # AllWISE W1-W4 (+ NEOWISE W1/W2 where matched)
+  wise-crossmatch.csv        # AllWISE W1-W4
   sample-manifest.json
 batches/
-  batch-NNN/
-    raw/                     # FITS (.fits.gz) only, DATAMODEL_GAIA
-    processed/               # Unpacked hygiene-filtered transit tables
-    analysis/                # Per-star model fit outputs (M0..M3a/3b/3c)
-    diagnostics/             # Per-batch empirical noise, rho_wF, gate-switch, mirror/time-slide stats
+  smoke-100/                 # 100-star end-to-end smoke test
+  batch-001/ .. batch-010/   # 10 x 500 stars = 5,000 stars total
+    raw/                     # FITS (.fits.zip) only, DATAMODEL_GAIA
+    processed/               # Unpacked hygiene-filtered transit tables (.parquet)
+    analysis/                # Per-star model fit outputs (M0..M3a/3b) + candidates.csv
+    diagnostics/             # Per-batch empirical noise-model.json + diagnostics-summary.md
     logs/                    # Execution logs
     manifest.json            # Authoritative batch manifest (status, timings, sizes, sha256)
 ```
@@ -134,7 +135,7 @@ Verified live DR4 schema & ESA Known Issues (8 Dec 2026) encoded into queries:
 3. Server-side TAP sample selection + VIM shortlist + 3 control families + AllWISE cross-match + 1-star DataLink FITS verification.
 4. **100-star smoke test** end-to-end: report exact MB/star, download rate, unpacking/fitting runtime, GPU check, empirical $\sigma_{\mathrm{AL}}, \sigma_G, \rho_{wF}$, gate-switch rate, and control recovery.
 5. **1,000-star scale test**: re-estimate full runtime/storage and calibrate $\gamma(\Delta\theta_{\mathrm{AL}})$ + empirical null tails.
-6. **Phase II pilot completion** (1,000–5,000 stars per manuscript; up to 50,000 stars only if explicitly approved by Siam), reporting every 10 batches: batches done, GB in Drive, compute units used, candidates flagged (blinded scores), per-star time, repo commit, blockers.
+6. **Phase II pilot completion (5,000 stars, 10 batches of 500):** Report at smoke (100), scale (1,000 = batches 001–002), and batches 003–010: batches done, GB in Drive, compute units used, candidates flagged (blinded scores), per-star time, repo commit, blockers. Do not exceed 5,000 stars until Phase III/IV freeze.
 
 ---
 
