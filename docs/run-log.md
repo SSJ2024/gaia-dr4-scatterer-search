@@ -118,3 +118,22 @@
     - `c012` strike 1 (`83.8 s`): `RuntimeError: AIP DD stream epoch_photometry HTTP 504`; strike 2 (`132.3 s`): `RuntimeError: AIP DD create epoch_photometry_ccd HTTP 504`.
     - Raised `RuntimeError: Two-strike stop on Gaia@AIP c010: RuntimeError: AIP DD create epoch_photometry_ccd HTTP 504: <!DOCTYPE html>...` (note: `aip_fetch.py` currently retries HTTP `502`/`503`/`504` only on poll GETs, not on `DD create` POST or `DD stream` GET).
 - **Action:** Stopped `batch-002` immediately per strict two-strike rule (no unauthorized fallback to ESAC or Flatiron), updated `docs/handover-state.json`, and escalated to coordinator.
+
+## 2026-12-08 22:32–22:40 UTC — Pilot `batch-002` Complete (`500` stars; `2/10` batches)
+
+- **Download (`--mirror aip --workers 2 --chunk-size 25 --max-dl-sec 360`):**
+  - Completed remaining `17/87` Parquet files across `7` chunks (`c010` CCD, `c012` CCD, `c014`–`c018`) in a single `248.97 s` wall slice (`sum_request_sec = 374.41 s`, `3.71 GB/hr` slice throughput) with **0 HTTP `502`/`503`/`504` errors** at `--workers 2`.
+  - Final raw cache: **`87/87` files** (`32` ESAC `.fits.zip` + `55` AIP `.parquet`), **`256.631 MB`** (`501.23 KB/star`).
+- **Unpack, Fit & Drive Sync (`--mode batch`, `v0.1.1-pilot-noisefloor`):**
+  - Unpack: `34.53 s` (`41,204` joined transits across `499` joined stars; `34,437` hygiene-ok; `6,803` row-4 AF8 transits; `29.28%` gate-switch; `6.29%` `g_class` switch; `99.34%` AF coherence; `65.92%` two-FoV pair fraction).
+  - CPU fit: `53.31 s` (`106.83 ms/star`, `n_slides = 200`); `479 / 499` analyzed `ok` (`20` `insufficient_transits`).
+  - Google Drive sync: `26.8 s` (`wall_sec_total = 90.09 s` for cached batch run).
+- **Calibration (`batch-002`):**
+  - Quiet median `σ_AL(M1) = 0.0346 mas/FoV`, `σ_G = 2.073 mmag`, `ρ_wF = -0.0044`, intra-pair AL corr `-0.1215`.
+- **Controls & Candidates (`batch-002`, `v0.1.1-pilot-noisefloor`):**
+  - `neg_quiet_control` (`N = 25` ok): **0** `>4σ` or `>5σ` in Track A, Track B, or Dimming Mirror (`max TA = 2.41`, `max TB = 2.77`, `max Mir = 2.83`).
+  - `inst_scanangle` (`N = 13` ok): **0** passing Track A `≥5σ` + `emp_p < 0.01` (`min emp_p = 0.0995`); **1** (`2201943219139769728`) flagged via `track_b_snr = 14.41` (Track B lacks empirical time-slide `emp_p` / mirror veto in `v0.1.1`).
+  - Positive controls: `2054551245900212096` (`pos_microlens`, `TA = 9.37σ`, `phot = 42.28σ`, `TB = 16.18σ`, `Mir = 0.00σ`) and `5661733233706488832` (`pos_vim_VIMO`, `TA = 5.86σ`, `TB = 38.08σ`, `Mir = 102.20σ`).
+  - Global BH FDR (`q < 0.01`) + `Track A ≥ 5σ`: **0** candidates (`min global_bh_q = 0.4319` at `n_slides = 200`). Flagged in `candidates.csv` via `track_b_snr ≥ 5` & `r_AL > 10 R_sun`: **26** total (`24` non-control: `17 pilot_fgk_ms`, `6 pilot_binary_ridge`, `1 inst_scanangle`, plus `2` positive controls; `8/26` also show `mirror_dim_astrom_snr ≥ 5`).
+- **Cumulative Pilot Totals (`pilot-manifest.json`):** `2/10` batches done (`batch-001`, `batch-002`; `955` stars `ok`), `0.3105 GB` in Drive (incl. `smoke-100`), `0.0` Colab compute units, `26` candidates in `candidates.csv` (`0` at `Track A ≥ 5σ` + BH `q < 0.01`). Next: `batch-003`.
+

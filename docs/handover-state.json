@@ -1,17 +1,18 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-08T22:06:00Z",
+  "updated_utc": "2026-12-08T22:39:23Z",
   "active_agent": "antigravity",
   "pipeline_version": "0.1.2-aip-parquet",
   "mirror": "gaia.aip.de",
-  "mirror_exception": "FITS-only rule waived by Siam (9 Dec 2026 ACDT) for batches 002-010 because ESAC DataLink is down and under maintenance. Gaia@AIP native lossless Parquet stored as-downloaded in Drive with SHA-256 checksums; bit-exact parity (0.000e+00 max diff across 58 unpacked columns & model outputs) verified across 5 batch-002 stars against ESAC FITS. Flatiron Institute is fallback mirror only if AIP fails (requires explicit approval).",
+  "mirror_exception": "FITS-only rule waived by Siam (9 Dec 2026 ACDT) for batches 002-010: Gaia@AIP lossless Parquet stored as-downloaded in Drive (ESAC DataLink down/maintenance; bit-exact parity verified across 5 stars).",
   "repository": "SSJ2024/gaia-dr4-scatterer-search",
   "branch": "main",
+  "last_known_commit": "515f866",
   "pilot_folder_name": "pilot-5k",
   "pilot_target_stars": 5000,
   "drive_root_folder_id": "1U7tCG70cnBEoGq8UeW4fIMWKxNofylPi",
   "drive_root_folder_name": "Gaia DR4 Scatterer Search",
-  "status": "paused_batch_002_aip_two_strike",
+  "status": "running_pilot_batches",
   "milestones": {
     "step1_read_manuscript": "done",
     "step2_review_refine_instructions": "done",
@@ -19,17 +20,14 @@
     "step4_tap_selection_and_vim_shortlist": "done",
     "step5_one_star_datalink_test": "done",
     "step6_smoke_test_100": "done",
-    "step7_scale_test_1000": "paused (batch-001 done; batch-002 at 70/87 raw files = 32 ESAC FITS + 38 AIP Parquet, 17 Parquet files remaining across 7 chunks)",
-    "step8_pilot_batches_003_to_010": "pending"
+    "step7_scale_test_1000": "done",
+    "step8_pilot_batches_003_to_010": "in_progress (2/10)"
   },
-  "batches_completed": 1,
+  "batches_completed": 2,
   "batches_total_planned": 10,
-  "next_batch": "batch-002",
-  "drive_gb_used_pilot": 0.0539,
+  "next_batch": "batch-003",
+  "drive_gb_used_pilot": 0.3105,
   "colab_compute_units_used": 0.0,
-  "candidates_flagged": 0,
-  "open_blockers": [
-    "Gaia@AIP HTTP 504 two-strike stop on batch-002 wave 3 (c010 & c012): RuntimeError: Two-strike stop on Gaia@AIP c010: RuntimeError: AIP DD create epoch_photometry_ccd HTTP 504 (after strike 1 AIP DD stream epoch_photometry HTTP 504). 70/87 raw files cached (175.72 MiB; 17 Parquet files remaining). Awaiting coordinator guidance."
-  ],
-  "handover_notes": "batch-002 download-slice progressed from 36/87 to 70/87 cached raw files (32 ESAC .fits.zip = 4.11 MB + 38 AIP .parquet = 180.15 MB; 0 .part files). Wave 1 (c002-c005) and Wave 2 (c006-c009) completed 24/24 Parquet files; Wave 3 completed c011, c013, and astrometry+photometry for c010/c012 (+10 files) before both c010 and c012 hit the strict 2-strike cap with HTTP 504 on Data Delivery stream/create. Stopped immediately per rule without unauthorized fallback."
+  "candidates_flagged": 26,
+  "open_blockers": []
 }
