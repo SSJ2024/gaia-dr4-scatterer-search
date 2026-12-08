@@ -21,6 +21,7 @@ import concurrent.futures
 import hashlib
 import threading
 import time
+import uuid
 import zipfile
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
@@ -245,9 +246,11 @@ def _fetch_one_delivery_parquet(
             break
         if phase in ("ERROR", "ABORTED"):
             raise RuntimeError(f"AIP DD {aip_table} ended in {phase}: {ddata.get('error_summary', '')[:200]}")
-        if (time.time() - t0) > max(timeout_sec * 2, 240):
-            raise TimeoutError(f"AIP DD {aip_table} stayed {phase} > {max(timeout_sec * 2, 240)}s")
-        time.sleep(3.0)
+        poll_cap = max(timeout_sec * 4, 480)
+        elapsed_dd = time.time() - t0
+        if elapsed_dd > poll_cap:
+            raise TimeoutError(f"AIP DD {aip_table} stayed {phase} > {poll_cap}s")
+        time.sleep(6.0 if elapsed_dd > 60.0 else 3.0)
 
     tmp_path = dest_path.with_suffix(dest_path.suffix + ".part")
     for stream_try in range(2):
@@ -324,7 +327,7 @@ def fetch_aip_chunk(
         t_try = time.time()
         try:
             sess, hdrs = _get_aip_session(timeout_sec=timeout_sec)
-            t_label = f"pilot_{chunk_label}_{int(time.time()) % 100000}"
+            t_label = f"pilot_{chunk_label}_{uuid.uuid4().hex[:8]}"
             tap_jid = _submit_and_wait_tap_job(sess, hdrs, source_ids, t_label, timeout_sec=timeout_sec)
             still_pending = list(pending_prods)
             for prod in still_pending:
