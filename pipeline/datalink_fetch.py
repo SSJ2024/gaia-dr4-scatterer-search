@@ -138,8 +138,13 @@ def fetch_batch_fits(
     chunk_size: int = ANON_DATALINK_CHUNK_SIZE,
     products: Tuple[str, ...] = DATALINK_PRODUCTS,
     max_workers: int = DATALINK_MAX_WORKERS,
+    max_wall_sec: Optional[float] = None,
 ) -> Dict:
-    """Download all required FITS DataLink products concurrently in timeout-safe chunks."""
+    """Download all required FITS DataLink products concurrently in timeout-safe chunks.
+
+    If max_wall_sec is set, stops launching new requests once elapsed wall time exceeds
+    max_wall_sec and returns partial=True with n_remaining > 0 for clean resumption.
+    """
     raw_dir = Path(raw_dir)
     raw_dir.mkdir(parents=True, exist_ok=True)
     # Sort source_ids ascending (HEALPix order) to improve archive locality
@@ -156,44 +161,73 @@ def fetch_batch_fits(
 
     t_batch0 = time.time()
     records: List[Dict] = []
-    done_count = 0
-    total_jobs = len(jobs)
+    pending_jobs: List[Tuple[List[int], str, Path, str]] = []
+    for cids, prod, dest, clabel in jobs:
+        if dest.exists() and dest.stat().st_size > 100 and zipfile.is_zipfile(dest):
+            records.append(
+                {
+                    "file": dest.name,
+                    "product": prod,
+                    "chunk": clabel,
+                    "n_requested": len(cids),
+                    "bytes": dest.stat().st_size,
+                    "elapsed_sec": 0.0,
+                    "sha256": sha256_file(dest),
+                    "cached": True,
+                }
+            )
+        else:
+            pending_jobs.append((cids, prod, dest, clabel))
 
+    total_jobs = len(jobs)
+    done_count = len(records)
     print(
-        f"  [DL] Starting {total_jobs} FITS requests ({n_chunks} chunks x {len(products)} products, "
-        f"chunk_size={chunk_size}, workers={max_workers})",
+        f"  [DL] {done_count}/{total_jobs} cached; {len(pending_jobs)} to fetch "
+        f"(chunk_size={chunk_size}, workers={max_workers}, max_wall_sec={max_wall_sec})",
         flush=True,
     )
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as ex:
-        fut_map = {
-            ex.submit(fetch_chunk_product, cids, prod, dest, clabel): (clabel, prod)
-            for (cids, prod, dest, clabel) in jobs
-        }
-        for fut in concurrent.futures.as_completed(fut_map):
-            rec = fut.result()
-            records.append(rec)
-            done_count += 1
-            if done_count <= 6 or done_count % 10 == 0 or done_count == total_jobs:
-                elapsed_wall = time.time() - t_batch0
-                mb_so_far = sum(r["bytes"] for r in records) / 1e6
-                print(
-                    f"  [DL {done_count:3d}/{total_jobs}] {rec['chunk']} {rec['product']:21s} | "
-                    f"{rec['bytes']/1e6:5.2f} MB | {rec['elapsed_sec']:5.1f}s | "
-                    f"cum={mb_so_far:6.2f} MB wall={elapsed_wall:6.1f}s",
-                    flush=True,
-                )
+    # Process pending jobs in bounded waves of max_workers so time-boxing exits cleanly
+    idx = 0
+    stopped_early = False
+    while idx < len(pending_jobs):
+        if max_wall_sec is not None and (time.time() - t_batch0) >= max_wall_sec:
+            stopped_early = True
+            break
+        wave = pending_jobs[idx : idx + max_workers]
+        idx += len(wave)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(wave)) as ex:
+            fut_map = {
+                ex.submit(fetch_chunk_product, cids, prod, dest, clabel): (clabel, prod)
+                for (cids, prod, dest, clabel) in wave
+            }
+            for fut in concurrent.futures.as_completed(fut_map):
+                rec = fut.result()
+                records.append(rec)
+                done_count += 1
+        elapsed_wall = time.time() - t_batch0
+        mb_so_far = sum(r["bytes"] for r in records) / 1e6
+        print(
+            f"  [DL wave] {done_count:3d}/{total_jobs} complete | "
+            f"cum={mb_so_far:6.2f} MB | wall={elapsed_wall:6.1f}s",
+            flush=True,
+        )
 
     records.sort(key=lambda r: (r["chunk"], r["product"]))
     total_bytes = sum(r["bytes"] for r in records)
     wall_sec = time.time() - t_batch0
     sum_req_sec = sum(r["elapsed_sec"] for r in records)
     gb_per_hr = (total_bytes / 1e9) / max(wall_sec / 3600.0, 1e-6) if wall_sec > 0 else 0.0
+    n_remaining = total_jobs - done_count
     return {
         "n_sources_requested": len(sorted_ids),
         "chunk_size": chunk_size,
         "max_workers": max_workers,
         "n_chunks": n_chunks,
+        "total_jobs": total_jobs,
+        "done_jobs": done_count,
+        "n_remaining": n_remaining,
+        "partial": stopped_early or (n_remaining > 0),
         "total_bytes": int(total_bytes),
         "total_mb": round(total_bytes / 1e6, 3),
         "kb_per_star": round((total_bytes / 1024.0) / max(len(sorted_ids), 1), 2),

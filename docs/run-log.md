@@ -9,3 +9,23 @@
   - Identified infrastructure blocker: **Colab MCP is not connected** in this remote Antigravity environment (only `gdrive` and `github` plugins are active).
 - **Step 3 (GitHub Repo):** Created private repository `SSJ2024/gaia-dr4-scatterer-search` and initialized folder skeleton, `.gitignore`, `README.md`, refined `docs/antigravity-instructions.md`, `docs/manuscript-audit.md`, `docs/handover-state.json`, and `docs/run-log.md`.
 - **Next:** Complete server-side TAP verification & VIM shortlist, verify 1-star DataLink FITS retrieval, and await operator/Siam confirmations on Colab execution path & pilot scale (1k–5k vs. 50k) while proceeding with smoke/scale prep.
+
+## 2026-12-08 14:15–14:52 UTC (2026-12-09 00:45–01:22 ACDT) — Step 4 Sample & Smoke-100 Complete
+
+- **Step 4 (`00-sample/`, commit `e3b7887`, synced to Drive):**
+  - 5,000 stratified FGK dwarfs (`G = 9.00–14.99`, med `11.29`, `D < 200 pc`, `ϖ/σ_ϖ > 10`): 3,611 `pilot_fgk_ms`, 941 `pilot_binary_ridge` (+0.75 mag), 267 `neg_quiet_control`, 150 `inst_scanangle`, 30 DR4 NSS VIMs (`16 VIMF`, `5 VIML`, `5 VIMO`, `2 VIMA4`, `2 VIMA2` from `_supp`), 1 `pos_microlens`. 700 stars (14.0%) have `RUWE > 1.4` (retained).
+  - AllWISE (W1–W4) matched: 4,580 / 5,000 (91.6%).
+- **Smoke-100 (`batches/smoke-100/`, commit `92617a5`, synced to Drive in 23.4 s):**
+  - **Size & throughput:** 9.24 MB compressed FITS (`90.2 KB/star`) across 60 chunks (`chunk_size = 5`, `max_workers = 8`); ~18 min live uncached download wall time → est. ~45 MB & ~85–90 min per 500-star batch (~0.45 GB & ~15 hr for full 5,000 stars).
+  - **Compute:** Unpack 14.2 s (0.14 s/star), CPU fit (`M0..M3a/3b` + 200 time-slides + dimming mirror) 10.42 s (`104.2 ms/star` → ~8.7 min CPU for all 5,000 stars).
+  - **Empirical calibration (95/100 `status == ok`, 6,904 hygiene-ok transits):**
+    - Quiet median `σ_AL(M1) = 0.0346 mas/FoV` (down to `0.0252 mas` at `G ∈ (12, 13]` — 2.3× better than manuscript's 0.08 mas forecast!).
+    - Quiet median `σ_G = 2.611 mmag`, `ρ_wF = -0.0277`, intra-pair (106.5 min) AL corr `-0.1076`.
+    - Row-4 AF8 rate: 1,360 / 9,852 (13.8%); TDI gate-switch rate: 29.9%; `g_class` switch: 6.2%; 9-AF coherence: 99.4%; two-FoV pair fraction: 64.7%.
+    - Controls & dimming mirror: 0 false alarms (`>4σ` or `>5σ`) in `neg_quiet_control`, `inst_scanangle`, and dimming-side mirror (`ΔF_G < 0`). 0 candidates flagged at `≥5σ` + FDR `q < 0.01`.
+  - **Injection–recovery on 25 real quiet stars:**
+    - Null (`f = 0%`): **0.0%** FPR (`≥4σ` and `≥5σ`).
+    - `1 AU, f = 8%`: **64.0%** recovery at `≥5σ` (median S/N 5.54, `r_AL/a_true = 0.799`).
+    - `2 AU, f = 5%`: **52.0%** recovery at `≥5σ` (median S/N 5.47, `r_AL/a_true = 0.512`).
+    - `5 AU, f = 3%`: **64.0%** recovery at `≥5σ` (median S/N 6.00, `r_AL/a_true = 0.664`).
+- **Next:** Launching **1,000-star Scale Test (`batch-001` & `batch-002`)** via `flash` subagent (`pilot_batch_runner`) using clean 6-minute resumable download slices (`--mode download-slice --max-dl-sec 360`) to conserve Neon.
