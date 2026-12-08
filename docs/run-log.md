@@ -190,3 +190,13 @@
   - Positive controls: `2 pos_vim_VIMF`, `2 pos_vim_VIML`, `1 pos_vim_VIMA4` (all `5/5` flagged via Track B `13.33σ–81.22σ`).
   - Track A `≥5σ` + BH FDR (`q < 0.01`): **0** batch or global candidates (`min global_bh_q = 0.5129`). Batch `candidates.csv`: `32` (`27` non-control: `18 pilot_fgk_ms`, `8 pilot_binary_ridge`, `1 inst_scanangle`, plus `5` VIM controls; `18/32` show `mirror_dim_astrom_snr ≥ 5`).
 - **Cumulative Pilot Totals (`pilot-manifest.json`):** `5/10` batches done (`2,371` stars `ok`), `1.1307 GB` in Drive (incl. `smoke-100`), `0.0` Colab compute units, `123` candidates in `candidates.csv` (`0` at `Track A ≥ 5σ` + BH `q < 0.01`). Next: `batch-006`.
+
+## 2026-12-08 23:31–23:41 UTC — Pilot `batch-006` Stopped (`4/60` Parquet cached; Gaia@AIP CCD Queue Timeout)
+
+- **Slice 1 (`--mode download-slice --batch-id batch-006 --mirror aip --workers 2 --chunk-size 25 --max-dl-sec 360`):**
+  - `c001` and `c002` completed `EPOCH_ASTROMETRY` (`6.69 MB`, `7.71 MB`) and `EPOCH_PHOTOMETRY` (`1.02 MB`, `1.22 MB`) = **`4/60` Parquet files (`16.65 MB`)**, `0` `.part` files.
+  - **Attempt 1/2 failures:** Both chunks failed on `EPOCH_PHOTOMETRY_CCD`:
+    - `[AIP:c001] failure (1/2) after 347.2s: TimeoutError: AIP DD epoch_photometry_ccd stayed QUEUED > 240s`
+    - `[AIP:c002] failure (1/2) after 405.6s: TimeoutError: AIP DD epoch_photometry_ccd stayed QUEUED > 240s`
+  - **Attempt 2/2 stall:** Both chunks remained queued on `epoch_photometry_ccd` through ~593s wall time (command killed by runner timeout with `exit code -1` at `23:40:59 UTC`, ~240s into `c001` attempt 2).
+- **Action:** Per Rule 4 (strict two-strike stop & no unauthorized fallback), stopped `batch-006` immediately without a 3rd retry or switching mirrors, updated `docs/handover-state.json` and `docs/run-log.md`, and escalated to coordinator.
