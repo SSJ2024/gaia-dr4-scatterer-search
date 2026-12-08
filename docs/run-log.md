@@ -47,3 +47,14 @@
 - **Action:** Stopped `batch-002` immediately per two-strike rule (`32/300` cached in `pilot-5k-work/batches/batch-002/raw/`), updated `docs/handover-state.json`, and escalated to coordinator.
 
 
+
+## 2026-12-08 16:43 UTC (2026-12-09 03:13 ACDT) — Coordinator Audit of `batch-001` & `batch-002` ESAC Outage
+
+- **Confirmed ESAC DataLink outage:** `curl https://gea.esac.esa.int/data-server/datalink/availability` returned empty/timed out at 16:42 UTC, confirming `batch-002` slice 2's two-strike `RemoteDisconnected` errors were caused by ESAC's server dropping connections (not a pipeline bug). Per the two-strike hard rule, `batch-002` remains cleanly paused at `32/300` cached FITS files on disk (`/home/antigravity/pilot-5k-work/batches/batch-002/raw/`).
+- **Important Phase II Pipeline Calibration Finding (from `batch-001` positive VIM control):**
+  - Positive control `source_id = 3636046921120692992` (`pos_vim_VIMO`) exhibited massive real signal (`al_rms_m1 = 2.451 mas`, `g_mmag_rms = 125.78 mmag`), yet scored `0.0` in Track A/B because `models.py` currently self-inflates per-star `sig_f_eff` via the star's own global MAD and `sig_w_eff` via its own `chi2_w0`.
+  - **Fix for Phase III/IV freeze:** Replace per-star self-inflation with the empirically calibrated quiet-star noise floor `sigma_AL(G, gate)` (~0.028–0.052 mas) and `sigma_G(G)` (~1.7–3.1 mmag) now measured from `smoke-100` + `batch-001`! This directly fulfills Phase II's core calibration purpose (Table 5).
+- **Blinded `batch-001` sub-threshold notes (no 5-sigma FDR candidates yet):**
+  - Top Track B score: `5596489416318812160` (`pilot_fgk_ms`, Track B S/N `4.82`, `mirror = 0.0`).
+  - Top Track A score: `244267541887632896` (`pilot_fgk_ms`, Track A S/N `4.07`, `m2_fixed Δχ² = 24.9`, `mirror = 0.0`).
+- **Handover state:** Cleanly paused for morning / ESAC recovery. Next step when ESAC DataLink recovers (and outside Wed 9 Dec 08:00–18:00 CET / 17:30–03:30 ACDT maintenance): resume `batch-002` from its 32 cached FITS files (`--mode download-slice --batch-id batch-002`), then continue `batch-003`..`batch-010`.
