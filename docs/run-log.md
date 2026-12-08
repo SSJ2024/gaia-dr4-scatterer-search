@@ -105,3 +105,16 @@
   - Noted 1 transient HTTP `504` on polling `epoch_photometry_ccd` (Gaia@AIP high-traffic banner); upgraded `aip_fetch.py` to retry transient `502`/`503`/`504` poll GETs on the same job ID at `3 s` intervals instead of resubmitting new jobs.
   - Verified `aip_c001` unpack: `25/25` stars joined, `2,659` transits, `2,031` hygiene-ok, `429` row-4 AF8, `99.51%` AF coherence.
   - **Next:** Launching `flash` subagent (`pilot_batch_runner`) to complete `batch-002` (`--mirror aip --workers 4 --chunk-size 25`) and report back at the 1,000-star scale-test milestone.
+
+## 2026-12-08 21:57–22:05 UTC — Pilot `batch-002` Gaia@AIP Two-Strike Stop (`70/87` raw files cached)
+
+- **Slice (`--mode download-slice --batch-id batch-002 --mirror aip --workers 4 --chunk-size 25 --max-dl-sec 360`):**
+  - Started from `36/87` cached files (`32` ESAC `.fits.zip` + `4` AIP `.parquet`, `51` remaining across `17` chunks).
+  - **Wave 1 (`c002`–`c005`, `wall = 100.5 s`):** Completed all `12/12` Parquet files (`48/87` total, `81.61 MB` AIP cumulative). Note: `c005` had 1 transient `AIP TAP submit HTTP 504` (`61.2 s`) before succeeding on attempt 2.
+  - **Wave 2 (`c006`–`c009`, `wall = 241.0 s`):** Completed all `12/12` Parquet files (`60/87` total, `141.33 MB` AIP cumulative).
+  - **Wave 3 (`c010`–`c013`):** Completed `c011` (`3/3`), `c013` (`3/3`), and `EPOCH_ASTROMETRY` + `EPOCH_PHOTOMETRY` for both `c010` and `c012` (`+10` files total in wave 3), bringing cache to **`70/87` raw files** (`32` ESAC `.fits.zip` = `4,114,560` bytes + `38` AIP `.parquet` = `180,145,717` bytes = `175.72 MiB`; `0` `.part` files; `17` Parquet files remaining across `c010` CCD, `c012` CCD, and `c014`–`c018`).
+  - **Two-Strike Stop (`c010` & `c012`):**
+    - `c010` strike 1 (`84.8 s`): `RuntimeError: AIP DD stream epoch_photometry HTTP 504`; strike 2 (`70.0 s`): `RuntimeError: AIP DD create epoch_photometry_ccd HTTP 504`.
+    - `c012` strike 1 (`83.8 s`): `RuntimeError: AIP DD stream epoch_photometry HTTP 504`; strike 2 (`132.3 s`): `RuntimeError: AIP DD create epoch_photometry_ccd HTTP 504`.
+    - Raised `RuntimeError: Two-strike stop on Gaia@AIP c010: RuntimeError: AIP DD create epoch_photometry_ccd HTTP 504: <!DOCTYPE html>...` (note: `aip_fetch.py` currently retries HTTP `502`/`503`/`504` only on poll GETs, not on `DD create` POST or `DD stream` GET).
+- **Action:** Stopped `batch-002` immediately per strict two-strike rule (no unauthorized fallback to ESAC or Flatiron), updated `docs/handover-state.json`, and escalated to coordinator.
