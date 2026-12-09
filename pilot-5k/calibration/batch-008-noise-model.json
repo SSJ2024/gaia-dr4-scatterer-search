@@ -1,0 +1,348 @@
+{
+  "n_stars_analyzed": 471,
+  "n_stars_total_in_batch": 500,
+  "global_median_al_rms_m1_mas": 0.0337,
+  "global_median_g_mmag_rms": 2.269,
+  "global_median_rho_wf": 0.0068,
+  "global_median_intra_pair_corr": -0.1629,
+  "sigma_al_by_g": {
+    "(10.5, 12.0]": {
+      "n_stars": 141,
+      "median_al_rms_m0_mas": 0.0348,
+      "median_al_rms_m1_mas": 0.0323,
+      "p90_al_rms_m1_mas": 0.0487
+    },
+    "(12.0, 13.0]": {
+      "n_stars": 70,
+      "median_al_rms_m0_mas": 0.0292,
+      "median_al_rms_m1_mas": 0.0282,
+      "p90_al_rms_m1_mas": 0.0348
+    },
+    "(13.0, 14.0]": {
+      "n_stars": 45,
+      "median_al_rms_m0_mas": 0.0383,
+      "median_al_rms_m1_mas": 0.0361,
+      "p90_al_rms_m1_mas": 0.0443
+    },
+    "(14.0, 15.0]": {
+      "n_stars": 11,
+      "median_al_rms_m0_mas": 0.0581,
+      "median_al_rms_m1_mas": 0.0561,
+      "p90_al_rms_m1_mas": 0.099
+    },
+    "(8.999, 10.5]": {
+      "n_stars": 101,
+      "median_al_rms_m0_mas": 0.0375,
+      "median_al_rms_m1_mas": 0.0355,
+      "p90_al_rms_m1_mas": 0.0418
+    }
+  },
+  "sigma_g_by_g": {
+    "(10.5, 12.0]": {
+      "n_stars": 141,
+      "median_g_mmag_rms": 2.414,
+      "p90_g_mmag_rms": 8.572
+    },
+    "(12.0, 13.0]": {
+      "n_stars": 70,
+      "median_g_mmag_rms": 2.322,
+      "p90_g_mmag_rms": 7.232
+    },
+    "(13.0, 14.0]": {
+      "n_stars": 45,
+      "median_g_mmag_rms": 3.036,
+      "p90_g_mmag_rms": 6.825
+    },
+    "(14.0, 15.0]": {
+      "n_stars": 11,
+      "median_g_mmag_rms": 4.981,
+      "p90_g_mmag_rms": 39.77
+    },
+    "(8.999, 10.5]": {
+      "n_stars": 101,
+      "median_g_mmag_rms": 1.372,
+      "p90_g_mmag_rms": 6.645
+    }
+  },
+  "rho_wf_by_g": {
+    "(10.5, 12.0]": {
+      "n_stars": 141,
+      "median_rho_wf": 0.0086,
+      "mean_rho_wf": 0.0113,
+      "iqr_rho_wf": [
+        -0.0916,
+        0.097
+      ]
+    },
+    "(12.0, 13.0]": {
+      "n_stars": 70,
+      "median_rho_wf": -0.011,
+      "mean_rho_wf": -0.0031,
+      "iqr_rho_wf": [
+        -0.067,
+        0.0647
+      ]
+    },
+    "(13.0, 14.0]": {
+      "n_stars": 45,
+      "median_rho_wf": 0.0321,
+      "mean_rho_wf": 0.0262,
+      "iqr_rho_wf": [
+        -0.0416,
+        0.1013
+      ]
+    },
+    "(14.0, 15.0]": {
+      "n_stars": 11,
+      "median_rho_wf": 0.0092,
+      "mean_rho_wf": -0.0306,
+      "iqr_rho_wf": [
+        -0.1274,
+        0.0553
+      ]
+    },
+    "(8.999, 10.5]": {
+      "n_stars": 101,
+      "median_rho_wf": 0.0024,
+      "mean_rho_wf": 0.0056,
+      "iqr_rho_wf": [
+        -0.0796,
+        0.099
+      ]
+    }
+  },
+  "intra_pair_corr_by_g": {
+    "(10.5, 12.0]": {
+      "n_stars": 141,
+      "median_intra_pair_corr": -0.1572
+    },
+    "(12.0, 13.0]": {
+      "n_stars": 70,
+      "median_intra_pair_corr": -0.177
+    },
+    "(13.0, 14.0]": {
+      "n_stars": 45,
+      "median_intra_pair_corr": -0.2078
+    },
+    "(14.0, 15.0]": {
+      "n_stars": 11,
+      "median_intra_pair_corr": -0.2317
+    },
+    "(8.999, 10.5]": {
+      "n_stars": 101,
+      "median_intra_pair_corr": -0.0851
+    }
+  },
+  "gate_stats": {
+    "0": {
+      "n_transits": 14980,
+      "median_sigma_al_formal_mas": 0.0314,
+      "median_af_al_scatter_mas": 0.0923
+    },
+    "4": {
+      "n_transits": 57,
+      "median_sigma_al_formal_mas": 0.0983,
+      "median_af_al_scatter_mas": 0.3778
+    },
+    "7": {
+      "n_transits": 767,
+      "median_sigma_al_formal_mas": 0.039,
+      "median_af_al_scatter_mas": 0.126
+    },
+    "8": {
+      "n_transits": 4983,
+      "median_sigma_al_formal_mas": 0.0366,
+      "median_af_al_scatter_mas": 0.1098
+    },
+    "9": {
+      "n_transits": 5841,
+      "median_sigma_al_formal_mas": 0.0352,
+      "median_af_al_scatter_mas": 0.1
+    },
+    "10": {
+      "n_transits": 7710,
+      "median_sigma_al_formal_mas": 0.0328,
+      "median_af_al_scatter_mas": 0.0962
+    },
+    "11": {
+      "n_transits": 2826,
+      "median_sigma_al_formal_mas": 0.0296,
+      "median_af_al_scatter_mas": 0.0916
+    },
+    "12": {
+      "n_transits": 3445,
+      "median_sigma_al_formal_mas": 0.0284,
+      "median_af_al_scatter_mas": 0.0897
+    }
+  },
+  "early_127d_comparison": {
+    "pre_29Nov2014_127d": {
+      "n_transits": 932,
+      "median_sigma_al_formal_mas": 0.036,
+      "median_af_al_scatter_mas": 0.0994
+    },
+    "post_29Nov2014": {
+      "n_transits": 39677,
+      "median_sigma_al_formal_mas": 0.0329,
+      "median_af_al_scatter_mas": 0.0963
+    }
+  },
+  "hygiene_stats": {
+    "n_raw_transits": 48603,
+    "n_row4_af8_transits": 6893,
+    "n_early_127d_transits": 958,
+    "n_multipeak_transits": 2440,
+    "n_blended_transits": 516,
+    "n_intra_transit_gate_mixed": 20313,
+    "n_ccd_af_total": 393115,
+    "n_ccd_af_flag_ok": 312645,
+    "n_joined_transits": 40609,
+    "n_sources_joined": 500,
+    "n_hygiene_ok": 33695,
+    "frac_gate_switched": 0.3115319264202517,
+    "frac_gclass_switched": 0.0708217390233692,
+    "frac_af_coherent_ok": 0.9925139747346647,
+    "frac_in_two_fov_pair": 0.6520722007436776
+  },
+  "control_summary": {
+    "inst_scanangle": {
+      "n_stars": 10,
+      "median_al_rms_m1_mas": 0.2461,
+      "n_track_a_snr_gt_4": 2,
+      "n_track_a_snr_gt_5": 2,
+      "n_mirror_dim_snr_gt_4": 4,
+      "n_mirror_dim_snr_gt_5": 4,
+      "n_m2_fixed_gain_gt_25": 8,
+      "n_track_b_eligible": 5
+    },
+    "neg_quiet_control": {
+      "n_stars": 24,
+      "median_al_rms_m1_mas": 0.0368,
+      "n_track_a_snr_gt_4": 0,
+      "n_track_a_snr_gt_5": 0,
+      "n_mirror_dim_snr_gt_4": 0,
+      "n_mirror_dim_snr_gt_5": 0,
+      "n_m2_fixed_gain_gt_25": 0,
+      "n_track_b_eligible": 6
+    },
+    "pilot_binary_ridge": {
+      "n_stars": 87,
+      "median_al_rms_m1_mas": 0.0878,
+      "n_track_a_snr_gt_4": 9,
+      "n_track_a_snr_gt_5": 9,
+      "n_mirror_dim_snr_gt_4": 11,
+      "n_mirror_dim_snr_gt_5": 11,
+      "n_m2_fixed_gain_gt_25": 40,
+      "n_track_b_eligible": 24
+    },
+    "pilot_fgk_ms": {
+      "n_stars": 349,
+      "median_al_rms_m1_mas": 0.0342,
+      "n_track_a_snr_gt_4": 15,
+      "n_track_a_snr_gt_5": 13,
+      "n_mirror_dim_snr_gt_4": 15,
+      "n_mirror_dim_snr_gt_5": 13,
+      "n_m2_fixed_gain_gt_25": 44,
+      "n_track_b_eligible": 85
+    },
+    "pos_vim_VIMF": {
+      "n_stars": 1,
+      "median_al_rms_m1_mas": 0.4138,
+      "n_track_a_snr_gt_4": 1,
+      "n_track_a_snr_gt_5": 1,
+      "n_mirror_dim_snr_gt_4": 1,
+      "n_mirror_dim_snr_gt_5": 1,
+      "n_m2_fixed_gain_gt_25": 1,
+      "n_track_b_eligible": 1
+    }
+  },
+  "throughput_stats": {
+    "batch_name": "batch-008",
+    "download_mb": 275.381,
+    "kb_per_star": 537.85,
+    "download_sec": 1.57,
+    "throughput_gb_per_hr": 630.0214,
+    "unpack_sec": 30.5,
+    "fit_cpu_sec": 50.96,
+    "ms_per_star_cpu": 101.92,
+    "n_time_slides_per_star": 200,
+    "wall_sec_total": 83.32
+  },
+  "lsf_attenuation_gamma": {
+    "fwhm_mas": 110.0,
+    "pixel_mas": 58.9,
+    "window_pix": 12,
+    "offsets_mas": [
+      5.0,
+      10.0,
+      20.0,
+      35.0,
+      50.0,
+      75.0,
+      100.0,
+      125.0,
+      150.0,
+      200.0,
+      300.0,
+      400.0
+    ],
+    "gamma_by_flux_ratio": {
+      "f_0.01": [
+        0.9972,
+        0.9871,
+        0.9501,
+        0.8575,
+        0.7351,
+        0.514,
+        0.32,
+        0.1781,
+        0.0892,
+        0.0194,
+        0.0028,
+        0.0028
+      ],
+      "f_0.05": [
+        0.9971,
+        0.9882,
+        0.9539,
+        0.8672,
+        0.7514,
+        0.5351,
+        0.3372,
+        0.188,
+        0.0938,
+        0.0202,
+        0.0029,
+        0.0029
+      ],
+      "f_0.10": [
+        0.9973,
+        0.9892,
+        0.9581,
+        0.8785,
+        0.7706,
+        0.5618,
+        0.3597,
+        0.2011,
+        0.0998,
+        0.0212,
+        0.003,
+        0.0031
+      ],
+      "f_0.25": [
+        0.998,
+        0.9918,
+        0.9678,
+        0.9069,
+        0.8231,
+        0.6453,
+        0.4363,
+        0.2456,
+        0.1193,
+        0.0245,
+        0.0034,
+        0.0035
+      ]
+    }
+  }
+}
