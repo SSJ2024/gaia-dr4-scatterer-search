@@ -7,35 +7,35 @@
       "method": "transit_dimming",
       "n_stars_total": 4794,
       "n_stars_ok": 4743,
-      "n_candidates_fdr": 913,
-      "n_periodic_bls_cands": 524,
-      "n_aperiodic_cands": 389,
-      "elapsed_sec": 247.75,
+      "n_candidates_fdr": 123,
+      "n_periodic_bls_cands": 100,
+      "n_aperiodic_cands": 23,
+      "elapsed_sec": 424.92,
       "by_role": {
         "pilot_fgk_ms": {
           "n_total": 3495,
           "n_ok": 3457,
-          "n_candidates": 664
+          "n_candidates": 90
         },
         "pilot_binary_ridge": {
           "n_total": 874,
           "n_ok": 865,
-          "n_candidates": 165
+          "n_candidates": 19
         },
         "neg_quiet_control": {
           "n_total": 267,
           "n_ok": 267,
-          "n_candidates": 34
+          "n_candidates": 7
         },
         "inst_scanangle": {
           "n_total": 127,
           "n_ok": 123,
-          "n_candidates": 40
+          "n_candidates": 4
         },
         "pos_vim_VIMF": {
           "n_total": 16,
           "n_ok": 16,
-          "n_candidates": 3
+          "n_candidates": 0
         },
         "pos_vim_VIMO": {
           "n_total": 5,
@@ -45,7 +45,7 @@
         "pos_vim_VIML": {
           "n_total": 5,
           "n_ok": 5,
-          "n_candidates": 4
+          "n_candidates": 2
         },
         "pos_vim_VIMA4": {
           "n_total": 2,
@@ -55,31 +55,31 @@
         "pos_vim_VIMA2": {
           "n_total": 2,
           "n_ok": 2,
-          "n_candidates": 1
+          "n_candidates": 0
         },
         "pos_microlens": {
           "n_total": 1,
           "n_ok": 1,
-          "n_candidates": 1
+          "n_candidates": 0
         }
       }
     },
     "astrometric_orbit": {
       "method": "astrometric_orbit",
       "n_stars_total": 4794,
-      "n_stars_ok": 4719,
-      "n_candidates_fdr": 940,
-      "elapsed_sec": 331.57,
+      "n_stars_ok": 4703,
+      "n_candidates_fdr": 679,
+      "elapsed_sec": 521.78,
       "by_role": {
         "pilot_fgk_ms": {
           "n_total": 3495,
-          "n_ok": 3443,
-          "n_candidates": 557
+          "n_ok": 3433,
+          "n_candidates": 385
         },
         "pilot_binary_ridge": {
           "n_total": 874,
-          "n_ok": 858,
-          "n_candidates": 329
+          "n_ok": 852,
+          "n_candidates": 258
         },
         "neg_quiet_control": {
           "n_total": 267,
@@ -89,12 +89,14 @@
         "inst_scanangle": {
           "n_total": 127,
           "n_ok": 120,
-          "n_candidates": 41
+          "n_candidates": 25,
+          "note_nss_nonzero": 15,
+          "note_nss_zero": 10
         },
         "pos_vim_VIMF": {
           "n_total": 16,
           "n_ok": 16,
-          "n_candidates": 4
+          "n_candidates": 2
         },
         "pos_vim_VIMO": {
           "n_total": 5,

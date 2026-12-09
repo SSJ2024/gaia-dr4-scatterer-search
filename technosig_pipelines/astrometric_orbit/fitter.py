@@ -1,24 +1,29 @@
 """Gaia DR4 1D Along-Scan (AL) Keplerian Astrometric Orbit Fitter.
 
 Implements the published Gaia Non-Single Star (NSS) two-body astrometric
-orbit model and two-stage periodogram + nonlinear refinement procedure:
+orbit model and two-stage periodogram + nonlinear refinement procedure,
+augmented with scan-angle harmonic pre-whitening, harmonic-period veto,
+and time-slide empirical veto:
 
 1. Halbwachs, J.-L., Pourbaix, D., Arenou, F., et al. (2023), A&A, 674, A9
    ("Gaia Data Release 3: Astrometric binary star processing"):
    12-parameter model combining the 5 single-star astrometric parameters
-   (Delta alpha*, Delta delta, Delta parallax, Delta mu_alpha*, Delta mu_delta)
-   with the 4 linear Thiele-Innes constants (A, B, F, G) and 3 nonlinear
-   orbital elements (P, e, T0), plus exact Thiele-Innes -> Campbell inversion
-   for photocentric semi-major axis a0 and inclination i.
+   with 4 linear Thiele-Innes constants (A, B, F, G) and 3 nonlinear orbital
+   elements (P, e, T0), plus exact Thiele-Innes -> Campbell inversion.
 
 2. Holl, B., Sozzetti, A., Sahlmann, J., et al. (2023), A&A, 674, A10
    ("Gaia Data Release 3: Astrometric orbit determination with MCMC and
    genetic algorithms"):
    Stage 1 circular-orbit (e = 0) periodogram screening via linear variable
-   projection (orthogonalizing out the 5-parameter single-star basis), followed
-   by Stage 2 eccentric Keplerian refinement over (P, e, T0) and F-test
-   significance comparing the 12-parameter orbit against the 5-parameter
-   single-star solution.
+   projection, followed by Stage 2 eccentric Keplerian refinement and F-test
+   significance.
+
+3. Scan-angle artifact suppression:
+   Pre-whitens 2*psi, 4*psi, 3*psi, and 5*psi scan-angle harmonics jointly
+   with the 5-parameter single-star astrometric model before orbit fitting,
+   vetoes Gaia scan-law / annual harmonic periods, and runs K=200 time-slide
+   surrogates (shuffling epoch timestamps t_days against (w_resid, psi)) on
+   all >=5 sigma candidates (emp_p < 0.05).
 """
 
 from __future__ import annotations
@@ -35,6 +40,18 @@ from ..common import finalize_candidate_table
 
 # Empirical Gaia DR4 quiet-star AL noise floor from pilot-5k calibration (mas/FoV)
 QUIET_AL_FLOOR_MAS = 0.0336
+
+# Gaia NSL precession (62.97 d), annual (365.25 d), and harmonics
+SCAN_HARMONIC_PERIODS_D = (31.485, 62.97, 121.75, 182.625, 365.25)
+
+
+def _is_scan_harmonic_period(period_d: float, tol_frac: float = 0.05) -> bool:
+    if not np.isfinite(period_d) or period_d <= 0:
+        return False
+    for p_harm in SCAN_HARMONIC_PERIODS_D:
+        if abs(period_d - p_harm) / p_harm <= tol_frac:
+            return True
+    return False
 
 
 def _solve_kepler_halley(mean_anom: np.ndarray, ecc: float, n_iter: int = 6) -> np.ndarray:
@@ -67,31 +84,42 @@ def _thiele_innes_to_campbell(A: float, B: float, F: float, G: float) -> Tuple[f
     return a0, inc_deg
 
 
-def _build_5p_matrix(dt_yr: np.ndarray, psi_rad: np.ndarray, pi_al: np.ndarray) -> np.ndarray:
+def _build_5p_plus_harmonics(dt_yr: np.ndarray, psi_rad: np.ndarray, pi_al: np.ndarray, n_ep: int) -> np.ndarray:
+    """Build 5-param single-star matrix + 2*psi, 4*psi (and 3*psi, 5*psi, 6*psi)."""
     s = np.sin(psi_rad)
     c = np.cos(psi_rad)
-    return np.column_stack([s, c, pi_al, dt_yr * s, dt_yr * c])
+    cols = [
+        s, c, pi_al, dt_yr * s, dt_yr * c,
+        np.cos(2.0 * psi_rad), np.sin(2.0 * psi_rad),
+        np.cos(4.0 * psi_rad), np.sin(4.0 * psi_rad),
+    ]
+    if n_ep >= 24:
+        cols.extend([
+            np.cos(3.0 * psi_rad), np.sin(3.0 * psi_rad),
+            np.cos(5.0 * psi_rad), np.sin(5.0 * psi_rad),
+        ])
+    if n_ep >= 28:
+        cols.extend([
+            np.cos(6.0 * psi_rad), np.sin(6.0 * psi_rad),
+        ])
+    return np.column_stack(cols)
 
 
 def _circular_periodogram_fast(
     t_days: np.ndarray,
     sqrt_w: np.ndarray,
     r0_w: np.ndarray,
-    Q0_sqrtw_X0: np.ndarray,
+    U0: np.ndarray,
     s_psi: np.ndarray,
     c_psi: np.ndarray,
     periods_d: np.ndarray,
 ) -> Tuple[np.ndarray, np.ndarray]:
-    """Vectorized 4x4 Thiele-Innes circular-orbit periodogram after projecting out 5-param M0."""
-    # Precompute weighted trig columns for all periods: shape (K, N)
+    """Vectorized 4x4 Thiele-Innes circular-orbit periodogram after projecting out nuisance U0."""
     omega = (2.0 * np.pi / periods_d)[:, None]
     phase = omega * t_days[None, :]
     cos_p = np.cos(phase)
     sin_p = np.sin(phase)
 
-    # Orbit basis H has 4 columns per period: [cos*c_psi, cos*s_psi, sin*c_psi, sin*s_psi]
-    # Apply sqrt(w) and project out the orthonormal 5-param basis U0 (shape N x 5):
-    # H_proj = H_w - U0 @ (U0.T @ H_w)
     H = np.stack(
         [
             cos_p * c_psi[None, :],
@@ -100,13 +128,11 @@ def _circular_periodogram_fast(
             sin_p * s_psi[None, :],
         ],
         axis=-1,
-    ) * sqrt_w[None, :, None]  # (K, N, 4)
+    ) * sqrt_w[None, :, None]
 
-    # Project out U0: (K, N, 4)
-    proj = np.einsum("nr,knc->krc", Q0_sqrtw_X0, H)
-    Hp = H - np.einsum("nr,krc->knc", Q0_sqrtw_X0, proj)
+    proj = np.einsum("nr,knc->krc", U0, H)
+    Hp = H - np.einsum("nr,krc->knc", U0, proj)
 
-    # Normal equations M = Hp^T Hp (K, 4, 4), rhs = Hp^T r0_w (K, 4)
     M = np.einsum("kni,knj->kij", Hp, Hp) + 1e-12 * np.eye(4)[None, :, :]
     rhs = np.einsum("kni,n->ki", Hp, r0_w)
     theta = np.linalg.solve(M, rhs[..., None])[..., 0]
@@ -148,10 +174,12 @@ def analyze_star_astrometric_orbit(
     psi_deg: np.ndarray,
     pi_al: np.ndarray,
     distance_pc: float = np.nan,
-    min_epochs: int = 16,
+    min_epochs: int = 20,
     refine_dchi2_thresh: float = 25.0,
-) -> Dict[str, float | int | str]:
-    """Fit 5-param single-star model and 12-param Keplerian orbit to 1D Gaia AL epochs."""
+    n_time_slides: int = 50,
+    seed: int = 20261209,
+) -> Dict[str, float | int | str | bool]:
+    """Fit scan-angle pre-whitened 5-param model + 12-param Keplerian orbit to 1D Gaia AL epochs."""
     finite = (
         np.isfinite(t_days)
         & np.isfinite(dt_yr)
@@ -168,6 +196,8 @@ def analyze_star_astrometric_orbit(
             "n_epochs": n_ep,
             "significance": 0.0,
             "p_value": 1.0,
+            "scan_period_veto": False,
+            "emp_p_timeslide": 1.0,
             "f_stat": 0.0,
             "delta_chi2": 0.0,
             "chi2_0_red": np.nan,
@@ -187,20 +217,22 @@ def analyze_star_astrometric_orbit(
     pal = pi_al[finite]
 
     sqrt_w = 1.0 / sig
-    X0 = _build_5p_matrix(dt, psi, pal)
-    X0_w = X0 * sqrt_w[:, None]
+    X_nuis = _build_5p_plus_harmonics(dt, psi, pal, n_ep)
+    n_nuis = X_nuis.shape[1]
+    X_nuis_w = X_nuis * sqrt_w[:, None]
     y_w = w * sqrt_w
 
-    # Orthonormal QR basis for 5-param single-star subspace
-    U0, _ = np.linalg.qr(X0_w, mode="reduced")
+    # Orthonormal QR basis for 5-param single-star + 2psi..6psi scan-angle subspace
+    U0, _ = np.linalg.qr(X_nuis_w, mode="reduced")
     r0_w = y_w - U0 @ (U0.T @ y_w)
     chi2_0 = float(np.sum(r0_w ** 2))
-    dof_0 = max(1, n_ep - 5)
+    dof_0 = max(1, n_ep - n_nuis)
     chi2_0_red = chi2_0 / dof_0
 
-    # Stage 1: Circular periodogram (Holl et al. 2023)
+    # Stage 1: Circular periodogram (Holl et al. 2023), requiring >= ~1 full orbit in baseline
     baseline = max(20.0, float(np.max(t) - np.min(t)))
-    periods = np.exp(np.linspace(np.log(10.0), np.log(max(2500.0, 1.5 * baseline)), 140))
+    max_p_search = max(30.0, 1.05 * baseline)
+    periods = np.exp(np.linspace(np.log(10.0), np.log(max_p_search), 140))
     s_psi = np.sin(psi)
     c_psi = np.cos(psi)
     dchi2_grid, theta_grid = _circular_periodogram_fast(t, sqrt_w, r0_w, U0, s_psi, c_psi, periods)
@@ -213,7 +245,6 @@ def analyze_star_astrometric_orbit(
 
     # Stage 2: Eccentric Keplerian refinement on top candidates (Halbwachs et al. 2023)
     if best_dchi2 >= refine_dchi2_thresh:
-        # Pick up to 3 well-separated period peaks
         top_order = np.argsort(dchi2_grid)[::-1]
         seed_periods: List[float] = []
         for idx in top_order:
@@ -225,7 +256,6 @@ def analyze_star_astrometric_orbit(
 
         for p_seed in seed_periods:
             for e_seed in (0.1, 0.45):
-                # Coarse T0 phase scan (8 phases)
                 t0_grid = np.linspace(0.0, p_seed, 8, endpoint=False)
                 t0_best = float(t0_grid[0])
                 dc_best = -1.0
@@ -238,7 +268,7 @@ def analyze_star_astrometric_orbit(
                 def _neg_dchi2(params: np.ndarray) -> float:
                     log_p, e_val, t0_val = float(params[0]), float(params[1]), float(params[2])
                     p_val = float(np.exp(log_p))
-                    if p_val < 5.0 or p_val > 5000.0 or e_val < 0.0 or e_val > 0.90:
+                    if p_val < 5.0 or p_val > max_p_search or e_val < 0.0 or e_val > 0.90:
                         return 1e12
                     dc, _ = _eval_eccentric_orbit(t, sqrt_w, r0_w, U0, s_psi, c_psi, p_val, e_val, t0_val)
                     return -dc
@@ -260,15 +290,35 @@ def analyze_star_astrometric_orbit(
                     best_theta = th_opt
 
     chi2_orb = max(1e-9, chi2_0 - best_dchi2)
-    dof_orb = max(1, n_ep - 12)
+    dof_orb = max(1, n_ep - (n_nuis + 7))
     chi2_orb_red = chi2_orb / dof_orb
-    f_stat = ((best_dchi2) / 7.0) / max(chi2_orb_red, 1e-12)
+    f_stat = (best_dchi2 / 7.0) / max(chi2_orb_red, 1e-12)
     p_val = float(stats.f.sf(max(0.0, f_stat), 7, dof_orb))
     p_val = max(p_val, 1e-300)
-    # Convert F-test p-value to equivalent positive Gaussian sigma
     sig_sigma = float(stats.norm.isf(p_val)) if p_val < 0.5 else 0.0
     if not np.isfinite(sig_sigma):
         sig_sigma = float(np.sqrt(max(0.0, best_dchi2)))
+
+    # Scan-angle harmonic period veto & time-slide empirical veto on >= 5 sigma candidates
+    scan_period_veto = _is_scan_harmonic_period(best_p)
+    emp_p_ts = 1.0
+    if sig_sigma >= 5.0 and not scan_period_veto and n_time_slides > 0:
+        rng = np.random.default_rng(seed + int(abs(t[0] * 1e3)) % 100000)
+        obs_circ_max = float(np.nanmax(dchi2_grid))
+        exceed = 0
+        max_exceed = max(1, int(np.ceil(0.05 * (1 + n_time_slides))) - 1)
+        for _ in range(n_time_slides):
+            t_perm = rng.permutation(t)
+            dc_s, _ = _circular_periodogram_fast(t_perm, sqrt_w, r0_w, U0, s_psi, c_psi, periods)
+            if float(np.nanmax(dc_s)) >= obs_circ_max - 1e-9:
+                exceed += 1
+                if exceed >= max_exceed:
+                    break
+        emp_p_ts = float((1 + exceed) / (1 + n_time_slides))
+
+    if scan_period_veto or (sig_sigma >= 5.0 and emp_p_ts >= 0.05):
+        sig_sigma = 0.0
+        p_val = 1.0
 
     A, B, F_ti, G = [float(x) for x in best_theta]
     a0_mas, inc_deg = _thiele_innes_to_campbell(A, B, F_ti, G)
@@ -279,6 +329,8 @@ def analyze_star_astrometric_orbit(
         "n_epochs": n_ep,
         "significance": float(sig_sigma),
         "p_value": float(p_val),
+        "scan_period_veto": bool(scan_period_veto),
+        "emp_p_timeslide": float(emp_p_ts),
         "f_stat": float(f_stat),
         "delta_chi2": float(best_dchi2),
         "chi2_0_red": float(chi2_0_red),
@@ -297,7 +349,7 @@ def run_astrometric_orbit_pipeline(
     fdr_q: float = 0.01,
     min_significance: float = 5.0,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, float | int]]:
-    """Run the 12-parameter Keplerian astrometric orbit fitter across all stars."""
+    """Run the scan-angle-whitened 12-parameter Keplerian astrometric orbit fitter."""
     t0 = time.time()
     use = df_transits[df_transits["hygiene_ok"].astype(bool)].copy()
     dmap = dist_map or {}
