@@ -34,20 +34,36 @@ Cross-matched all 4 methods (`scatterer`, `transit_dimming`, `astrometric_orbit`
 - **Pairwise overlaps:** `scatterer ∩ astrometric_orbit = 72`, `scatterer ∩ transit_dimming = 21`, `transit_dimming ∩ astrometric_orbit = 13`, `scatterer ∩ dyson_ir_excess = 8`, `transit_dimming ∩ dyson_ir_excess = 1`, `astrometric_orbit ∩ dyson_ir_excess = 1`.
 
 ## 4. Literature & Database Vetting (`vetting.py`)
-Ran [vetting.py](../../technosig_pipelines/vetting.py) (`--cross-match-only --vetting`, `3.0"` proper-motion-propagated match radius, `16.1 s`) on all **740** unique candidates in [cross_method_candidates.csv](cross_method_candidates.csv), emitting [vetted_candidates.csv](vetted_candidates.csv), [unexplained_priority_candidates.csv](unexplained_priority_candidates.csv), and [vetting_summary.json](vetting_summary.json).
+Ran [vetting.py](../../technosig_pipelines/vetting.py) (`--cross-match-only --vetting`, `3.0"` proper-motion-propagated match radius, `57.24 s`) on all **740** unique candidates in [cross_method_candidates.csv](cross_method_candidates.csv), emitting [vetted_candidates.csv](vetted_candidates.csv), [unexplained_priority_candidates.csv](unexplained_priority_candidates.csv), and [vetting_summary.json](vetting_summary.json).
 
-- **Overall:** **680 / 740 (91.9%) explained**, **60 / 740 (8.1%) unexplained** (priority shortlist).
-- **Database Reachability:**
-  - **Reachable & queried:** Gaia DR4 local variability/NSS (`740` rows), NASA Exoplanet Archive `pscomppars` (`6,476` rows, `1` match: `TOI-1823 b`), TESS `toi` (`8,175` rows, `3` matches), Kepler `cumulative` (`9,564` rows, `2` matches), K2 `k2pandc` (`4,086` rows, `0` matches).
-  - **Gracefully skipped in sandbox:** Gaia DR4 TAP (`HTTP 400`), SIMBAD (`HTTP 404`), VizieR VSX/ZTF/ASAS-SN/Pan-STARRS/OGLE (`timeout`), NASA ADS (`ADS_API_TOKEN` not set).
+- **Overall:** **681 / 740 (92.0%) explained**, **59 / 740 (8.0%) unexplained** (priority shortlist).
+
+### Database Reachability (Actually Queried vs. Implemented Only)
+
+| Database | Status in Pilot Run | Details / Unblock Requirement |
+|---|---|---|
+| **`gaia_dr4_sample`** | **Queried (local)** | `740` rows (`phot_variable_flag`, `non_single_star`, `solution_type`, `nss_table`). |
+| **`gaia_dr4_tap`** | **Queried (live)** | `6/6` ESA Gaia DR4 TAP tables (`vari_classifier_result`, `nss_vim_fl`, `vari_microlensing`, `vari_planetary_transit`, `vari_eclipsing_binary`, `vari_yso`), **`332` matched**. |
+| **`nasa_exoplanet_archive`** | **Queried (live/cached)** | `pscomppars` (`6,476` rows), `1` match (`TOI-1823 b`). |
+| **`tess_toi`** | **Queried (live/cached)** | `toi` (`8,175` rows), `3` matches (`TOI-1823.01`, `TOI-4807.01`, `TOI-3790.01`). |
+| **`kepler_koi`** | **Queried (live/cached)** | `cumulative` (`9,564` rows), `2` matches (`K07457.01`, `K07458.01`). |
+| **`k2_planets`** | **Queried (live/cached)** | `k2pandc` (`4,086` rows), `0` matches. |
+| **`simbad`** | **Not exercised (skipped)** | `simbad.cds.unistra.fr` returned `HTTP 404` static Apache error page from this VM; requires CDS endpoint/egress access. |
+| **`vizier` (`vsx`, `ztf`, `asassn`, `panstarrs`, `ogle`)** | **Not exercised (skipped)** | `tapvizier.cds.unistra.fr` timed out (`25 s`) and `vizier.cds.unistra.fr/viz-bin/asu-tsv` returned `HTTP 404`; requires CDS VizieR egress access. |
+| **`ads`** | **Not exercised (skipped)** | `api.adsabs.harvard.edu` returned `HTTP 401 UNAUTHORIZED`; requires user-supplied `ADS_API_TOKEN` env var. |
 
 ### Vetting Breakdown by Method & Role
 
 | Method | Total | Explained | Unexplained |
 |---|---:|---:|---:|
-| **`scatterer`** | 274 | 257 | **17** |
+| **`scatterer`** | 274 | 258 | **16** |
 | **`transit_dimming`** | 123 | 105 | **18** |
 | **`astrometric_orbit`** | 424 | 406 | **18** |
 | **`dyson_ir_excess`** | 26 | 17 | **9** |
 
-- **Controls:** `pos_vim_VIMF` **15/15 explained**, `pos_vim_VIML` **5/5 explained**, `pos_vim_VIMO` **5/5 explained**, `pos_vim_VIMA4` **2/2 explained**, `pos_microlens` **1/1 explained**, `pos_vim_VIMA2` `0/1 explained` (`non_single_star == 0` in sample table), `pilot_binary_ridge` **240/254 (94.5%) explained**, `pilot_fgk_ms` **380/421 (90.3%) explained**, `inst_scanangle` **23/26 explained**, `neg_quiet_control` **9/10 explained** (note: `8/10` carry `phot_variable_flag = VARIABLE` including `TOI-1823 b`, and `1/10` is `unexplained`).
+- **Positive & Science Controls:** `pos_vim_VIMF` **15/15 explained**, `pos_vim_VIML` **5/5 explained**, `pos_vim_VIMO` **5/5 explained**, `pos_vim_VIMA4` **2/2 explained**, `pos_vim_VIMA2` **1/1 explained** (fixed by checking `solution_type` / `nss_table` for supplementary NSS tables where `non_single_star == 0`), `pos_microlens` **1/1 explained** (**29/29 = 100%** across all positive controls); `pilot_binary_ridge` **240/254 (94.5%) explained**, `pilot_fgk_ms` **380/421 (90.3%) explained**, `inst_scanangle` **23/26 explained**.
+
+### Reconciliation of `neg_quiet_control` (9/10 Explained, 1 Unexplained)
+- **Observation:** Of the 10 `neg_quiet_control` stars flagged by `transit_dimming` (7), `dyson_ir_excess` (2), or `scatterer` (1), **9/10** come back `explained` (`8` carry `phot_variable_flag = VARIABLE`, including `1676299557803904000` = confirmed transiting exoplanet **`TOI-1823 b`** in Gaia `VARI:EP`, NASA Exoplanet Archive, and TESS; `2` carry `non_single_star != 0`), and **1/10** (`2066466133709268480`, `dyson_ir_excess`) is `unexplained`.
+- **Root Cause in Sample Selection ([tap_selection.py](../../pipeline/tap_selection.py)):** `neg_quiet_control` was defined solely as an **astrometrically quiet** single-star control (`ruwe < 1.15`, `non_single_star == 0`, `ipd_gof_harmonic_amplitude < 0.05`, `cmd_band == "fgk_ms"`, `not blended`), with **no `phot_variable_flag` cut**. Across all 267 `neg_quiet_control` stars in `sample-5k.csv`, **132 / 267 (49.4%)** have `phot_variable_flag = VARIABLE` (`126 SOLARLIKE`, `1 S`, `1 EP = TOI-1823 b`).
+- **Conclusion:** `TOI-1823 b` is genuinely an astrometrically quiet single star hosting a known transiting exoplanet — `transit_dimming` and `vetting` both behaved correctly. The `9/10` rate is **not** a vetting false flag; rather, `neg_quiet_control` is an *astrometric* quiet control (where `astrometric_orbit` scores **0/267**), and photometric/IR benchmarking requires adding `phot_variable_flag == 'NON_VARIABLE'` if a photometrically quiet negative control is desired.

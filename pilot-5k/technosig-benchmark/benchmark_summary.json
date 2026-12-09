@@ -235,17 +235,17 @@
   },
   "vetting": {
     "n_candidates_vetted": 740,
-    "n_explained": 680,
-    "n_unexplained": 60,
+    "n_explained": 681,
+    "n_unexplained": 59,
     "match_radius_arcsec": 3.0,
-    "elapsed_sec": 16.1,
+    "elapsed_sec": 57.24,
     "databases": {
       "gaia_dr4_sample": "ok (local sample metadata, 740 rows)",
-      "gaia_dr4_tap": "skipped (HTTPError: HTTP Error 400: 400)",
-      "nasa_exoplanet_archive": "ok (live, 6476 rows)",
-      "tess_toi": "ok (live, 8175 rows)",
-      "kepler_koi": "ok (live, 9564 rows)",
-      "k2_planets": "ok (live, 4086 rows)",
+      "gaia_dr4_tap": "ok (live, 6/6 tables, 332 matched)",
+      "nasa_exoplanet_archive": "ok (cached, 6476 rows)",
+      "tess_toi": "ok (cached, 8175 rows)",
+      "kepler_koi": "ok (cached, 9564 rows)",
+      "k2_planets": "ok (cached, 4086 rows)",
       "simbad": "skipped (HTTPError: HTTP Error 404: Not Found)",
       "vsx": "skipped (URLError: <urlopen error timed out>)",
       "ztf": "skipped (URLError: <urlopen error timed out>)",
@@ -282,8 +282,8 @@
       },
       "pos_vim_VIMA2": {
         "total": 1,
-        "explained": 0,
-        "unexplained": 1
+        "explained": 1,
+        "unexplained": 0
       },
       "pos_vim_VIMA4": {
         "total": 2,
@@ -309,8 +309,8 @@
     "by_method": {
       "scatterer": {
         "total": 274,
-        "explained": 257,
-        "unexplained": 17
+        "explained": 258,
+        "unexplained": 16
       },
       "transit_dimming": {
         "total": 123,

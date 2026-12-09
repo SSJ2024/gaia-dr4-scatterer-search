@@ -118,40 +118,48 @@ def _query_gaia_dr4_live(
             pass
 
     queries = [
-        ("vari_cls", "SELECT source_id, best_class_name FROM gaiadr4.vari_classifier_result WHERE source_id IN ({ids})"),
-        ("nss_2body", "SELECT source_id, nss_solution_type FROM gaiadr4.nss_two_body_orbit WHERE source_id IN ({ids})"),
-        ("nss_accel", "SELECT source_id, nss_solution_type FROM gaiadr4.nss_acceleration_astro WHERE source_id IN ({ids})"),
-        ("nss_vim", "SELECT source_id, nss_solution_type FROM gaiadr4.nss_vim_fl WHERE source_id IN ({ids})"),
+        ("vari_cls", "SELECT source_id, classifier_best_class_name FROM gaiadr4.vari_classifier_result WHERE source_id IN ({ids})"),
+        ("nss_vim", "SELECT source_id, solution_type FROM gaiadr4.nss_vim_fl WHERE source_id IN ({ids})"),
         ("vari_ml", "SELECT source_id FROM gaiadr4.vari_microlensing WHERE source_id IN ({ids})"),
         ("vari_tr", "SELECT source_id FROM gaiadr4.vari_planetary_transit WHERE source_id IN ({ids})"),
+        ("vari_eb", "SELECT source_id FROM gaiadr4.vari_eclipsing_binary WHERE source_id IN ({ids})"),
+        ("vari_yso", "SELECT source_id FROM gaiadr4.vari_yso WHERE source_id IN ({ids})"),
     ]
 
-    try:
-        chunk_size = 250
-        for i in range(0, len(source_ids), chunk_size):
-            id_str = ",".join(str(s) for s in source_ids[i : i + chunk_size])
-            for tag, q_tmpl in queries:
+    ok_tables = 0
+    failed_tables: List[str] = []
+    chunk_size = 250
+    for tag, q_tmpl in queries:
+        try:
+            for i in range(0, len(source_ids), chunk_size):
+                id_str = ",".join(str(s) for s in source_ids[i : i + chunk_size])
                 q = q_tmpl.format(ids=id_str)
                 txt = _http_post_text(
                     GAIA_TAP_URL,
                     {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q},
-                    timeout=20.0,
+                    timeout=15.0,
                 )
                 df = pd.read_csv(io.StringIO(txt))
                 for _, row in df.iterrows():
                     sid = int(row["source_id"])
-                    if "best_class_name" in df.columns:
-                        label = f"DR4_VARI:{row['best_class_name']}"
-                    elif "nss_solution_type" in df.columns:
-                        label = f"DR4_NSS:{row['nss_solution_type']}"
+                    if "classifier_best_class_name" in df.columns:
+                        label = f"DR4_VARI:{row['classifier_best_class_name']}"
+                    elif "solution_type" in df.columns:
+                        label = f"DR4_NSS:{row['solution_type']}"
                     else:
                         label = f"DR4_{tag.upper()}"
                     matches.setdefault(sid, []).append(label)
+            ok_tables += 1
+        except Exception as exc:
+            failed_tables.append(f"{tag}:{type(exc).__name__}")
+
+    if ok_tables > 0:
         cache_dir.mkdir(parents=True, exist_ok=True)
         cache_path.write_text(json.dumps({str(k): v for k, v in matches.items()}, indent=2), encoding="utf-8")
-        db_status["gaia_dr4_tap"] = f"ok (live, {len(matches)} matched)"
-    except Exception as exc:
-        db_status["gaia_dr4_tap"] = f"skipped ({type(exc).__name__}: {str(exc)[:80]})"
+        note = f" ({len(failed_tables)} sub-tables skipped)" if failed_tables else ""
+        db_status["gaia_dr4_tap"] = f"ok (live, {ok_tables}/{len(queries)} tables, {len(matches)} matched){note}"
+    else:
+        db_status["gaia_dr4_tap"] = f"skipped ({', '.join(failed_tables)})"
     return matches
 
 
@@ -322,11 +330,14 @@ def run_vetting(
             vcls = str(row.get("phot_variable_best_class", "VARIABLE"))
             cls_notes.append(f"VARI:{vcls}")
 
-        # Local Gaia DR4 NSS
+        # Local Gaia DR4 NSS (includes supplementary NSS tables where non_single_star == 0)
         nss_val = row.get("non_single_star", 0)
-        if pd.notna(nss_val) and int(nss_val) != 0:
+        sol_val = row.get("solution_type", np.nan)
+        tbl_val = row.get("nss_table", np.nan)
+        has_nss = (pd.notna(nss_val) and int(nss_val) != 0) or pd.notna(sol_val) or pd.notna(tbl_val)
+        if has_nss:
             dbs.append("gaia_dr4_nss")
-            sol = str(row.get("solution_type", f"NSS_{int(nss_val)}"))
+            sol = str(sol_val) if pd.notna(sol_val) else f"NSS_{int(nss_val)}"
             cls_notes.append(f"NSS:{sol}")
 
         # Live Gaia DR4 TAP matches
