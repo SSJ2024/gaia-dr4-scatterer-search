@@ -88,14 +88,24 @@ def aggregate_pilot(work_root: Path, repo_root: Path, cfg: PilotConfig) -> Dict:
         df_tr_all = pd.concat(tr_frames, ignore_index=True) if tr_frames else pd.DataFrame()
         ok_mask = df_all["status"] == "ok"
         if ok_mask.any():
-            passed, adj_q = benjamini_hochberg_fdr(df_all.loc[ok_mask, "track_a_emp_p"].to_numpy(), q=cfg.fdr_q)
-            df_all.loc[ok_mask, "global_bh_q"] = adj_q
-            df_all.loc[ok_mask, "global_fdr_pass"] = passed
+            passed_a, adj_q_a = benjamini_hochberg_fdr(df_all.loc[ok_mask, "track_a_emp_p"].to_numpy(), q=cfg.fdr_q)
+            df_all.loc[ok_mask, "global_bh_q"] = adj_q_a
+            df_all.loc[ok_mask, "global_fdr_pass"] = passed_a
+            if "track_b_emp_p" in df_all.columns:
+                passed_b, adj_q_b = benjamini_hochberg_fdr(df_all.loc[ok_mask, "track_b_emp_p"].to_numpy(), q=cfg.fdr_q)
+                df_all.loc[ok_mask, "global_tb_bh_q"] = adj_q_b
+                df_all.loc[ok_mask, "global_tb_fdr_pass"] = passed_b
+            else:
+                df_all["global_tb_bh_q"] = np.nan
+                df_all["global_tb_fdr_pass"] = False
+            ta_mir_ok = df_all["mirror_dim_astrom_snr"] < 5.0
+            tb_mir_col = df_all["mirror_track_b_snr"] if "mirror_track_b_snr" in df_all.columns else 0.0
+            tb_mir_ok = (tb_mir_col < 5.0) & ta_mir_ok
             df_all["global_candidate_flag"] = (
                 ok_mask
                 & (
-                    ((df_all["track_a_astrom_snr"] >= 5.0) & df_all["global_fdr_pass"].fillna(False))
-                    | (df_all["track_b_snr"] >= 5.0)
+                    ((df_all["track_a_astrom_snr"] >= 5.0) & df_all["global_fdr_pass"].fillna(False) & ta_mir_ok)
+                    | ((df_all["track_b_snr"] >= 5.0) & df_all["global_tb_fdr_pass"].fillna(False) & tb_mir_ok)
                 )
                 & (df_all["r_al_over_rsun"] > 10.0)
             )
@@ -106,7 +116,8 @@ def aggregate_pilot(work_root: Path, repo_root: Path, cfg: PilotConfig) -> Dict:
             "source_id", "batch_id", "role", "track_a_astrom_snr", "track_a_phot_snr",
             "track_a_f_ev", "track_a_delta_al_mas", "track_a_emp_p", "global_bh_q",
             "r_al_au", "min_cross_section_au2", "m2_fixed_chi2_gain", "m2_lens_chi2_gain",
-            "track_b_snr", "polarity_flip_score", "mirror_dim_astrom_snr",
+            "track_b_snr", "track_b_emp_p", "global_tb_bh_q", "polarity_flip_score",
+            "mirror_dim_astrom_snr", "mirror_track_b_snr", "track_b_mirror_veto_pass",
         ]
         cands = df_all[df_all["global_candidate_flag"]][[c for c in cand_cols if c in df_all.columns]].copy()
         cands = cands.sort_values("track_a_astrom_snr", ascending=False)

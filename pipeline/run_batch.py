@@ -183,21 +183,29 @@ def run_single_batch(
     fit_sec = round(time.time() - t_fit, 2)
     df_res = pd.DataFrame(results)
 
-    # Empirical-null BH FDR (q < 0.01) across ok stars
+    # Empirical-null BH FDR (q < 0.01) + dimming-mirror veto across ok stars (v0.2.0-trackb-veto)
     if len(df_res) > 0:
         ok_mask = df_res["status"] == "ok"
         df_res["track_a_bh_q"] = np.nan
         df_res["track_a_fdr_pass"] = False
+        df_res["track_b_bh_q"] = np.nan
+        df_res["track_b_fdr_pass"] = False
         if ok_mask.any():
-            passed, adj_q = benjamini_hochberg_fdr(df_res.loc[ok_mask, "track_a_emp_p"].to_numpy(), q=cfg.fdr_q)
-            df_res.loc[ok_mask, "track_a_bh_q"] = adj_q
-            df_res.loc[ok_mask, "track_a_fdr_pass"] = passed
-        # Blinded candidate flag: Track A >= 5 sigma & FDR pass (or Track B >= 5 sigma) & r_AL > 10 R_sun
+            passed_a, adj_q_a = benjamini_hochberg_fdr(df_res.loc[ok_mask, "track_a_emp_p"].to_numpy(), q=cfg.fdr_q)
+            df_res.loc[ok_mask, "track_a_bh_q"] = adj_q_a
+            df_res.loc[ok_mask, "track_a_fdr_pass"] = passed_a
+            if "track_b_emp_p" in df_res.columns:
+                passed_b, adj_q_b = benjamini_hochberg_fdr(df_res.loc[ok_mask, "track_b_emp_p"].to_numpy(), q=cfg.fdr_q)
+                df_res.loc[ok_mask, "track_b_bh_q"] = adj_q_b
+                df_res.loc[ok_mask, "track_b_fdr_pass"] = passed_b
+        ta_mir_ok = df_res["mirror_dim_astrom_snr"] < 5.0
+        tb_mir_ok = (df_res["mirror_track_b_snr"] < 5.0) & ta_mir_ok
+        # Blinded candidate flag (v0.2.0): Track A or Track B >= 5 sigma + BH FDR q < 0.01 + dimming-mirror veto + r_AL > 10 R_sun
         df_res["candidate_flag"] = (
             (df_res["status"] == "ok")
             & (
-                ((df_res["track_a_astrom_snr"] >= 5.0) & (df_res["track_a_fdr_pass"]))
-                | (df_res["track_b_snr"] >= 5.0)
+                ((df_res["track_a_astrom_snr"] >= 5.0) & df_res["track_a_fdr_pass"] & ta_mir_ok)
+                | ((df_res["track_b_snr"] >= 5.0) & df_res["track_b_fdr_pass"] & tb_mir_ok)
             )
             & (df_res["r_al_over_rsun"] > 10.0)
         )
@@ -233,7 +241,8 @@ def run_single_batch(
         "source_id", "role", "track_a_astrom_snr", "track_a_phot_snr", "track_a_f_ev",
         "track_a_delta_al_mas", "track_a_emp_p", "track_a_bh_q", "r_al_au",
         "min_cross_section_au2", "m2_fixed_chi2_gain", "m2_lens_chi2_gain",
-        "track_b_snr", "polarity_flip_score", "mirror_dim_astrom_snr",
+        "track_b_snr", "track_b_emp_p", "track_b_bh_q", "polarity_flip_score",
+        "mirror_dim_astrom_snr", "mirror_track_b_snr", "track_b_mirror_veto_pass",
     ]
     cands = df_res[df_res["candidate_flag"]][[c for c in cand_cols if c in df_res.columns]].copy()
     cands["batch_id"] = batch_name
@@ -243,6 +252,7 @@ def run_single_batch(
     manifest = {
         "batch_id": batch_name,
         "status": "done",
+        "pipeline_version": "0.2.0-trackb-veto",
         "completed_utc": utc_now(),
         "mirror": dl_stats.get("mirror", mirror),
         "raw_format": dl_stats.get("raw_format", "fits.zip"),

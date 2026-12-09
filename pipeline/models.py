@@ -570,18 +570,19 @@ def analyze_single_star(
     # while preserving exact non-Gaussian tails, cadence, and scan angles.
     null_snrs = np.zeros(n_time_slides, dtype=np.float64)
     if len(unique_pairs) > 0 and n_time_slides > 0:
-        # Precompute pair-indicator templates and their projected variances
+        # Precompute constant-gate/constant-g_class pair templates matching the observed Track A scan
         pair_h_list = []
-        pair_denom_list = []
         for pid in unique_pairs:
-            h = (pair_ids == pid).astype(np.float64)
+            pmask = pair_ids == pid
+            if len(np.unique(gates[pmask])) > 1 or len(np.unique(gclasses[pmask])) > 1:
+                continue
+            h = pmask.astype(np.float64)
             hQh = float(h @ (Q_al @ h))
             if hQh > 1e-18:
                 pair_h_list.append((pid, h, np.sqrt(hQh)))
         if pair_h_list:
-            # Precompute Q_al @ res_w1 once; permute res_f1 across epochs
-            # Wait: permuting res_f1 changes which pairs trigger phot_snr>=3, testing coupling!
-            pair_astrom_z = np.array([abs(float(h @ (Q_al @ res_w1))) / d for _, h, d in pair_h_list])
+            Qr_al = Q_al @ res_w1
+            pair_astrom_z = np.array([abs(float(h @ Qr_al)) / d for _, h, d in pair_h_list])
             pair_indices = [np.where(pair_ids == pid)[0] for pid, _, _ in pair_h_list]
             for k in range(n_time_slides):
                 perm = rng.permutation(n_ok)
@@ -597,13 +598,50 @@ def analyze_single_star(
                             max_z = pair_astrom_z[j]
                 null_snrs[k] = max_z
 
-    emp_p_track_a = float((1 + np.sum(null_snrs >= best_pos["astrom_snr"])) / (n_time_slides + 1))
+    # Guard against 1-ULP IEEE-754 rounding differences between equivalent SNR expressions
+    ta_thresh = best_pos["astrom_snr"] * (1.0 - 1e-12)
+    emp_p_track_a = float((1 + np.sum(null_snrs >= ta_thresh)) / (n_time_slides + 1))
 
     # --- M2,fixed, M2,lens, and Track B (Stage 3b) ---
     m2_fix = fit_m2_fixed_vim(res_w1, f_ratio, psi_deg, dt_yr, Q_al, include_pm_drift=False)
     m2_lens = fit_m2_microlensing(t_days, f_ratio, sf_rel_eff, res_w1, psi_deg, Q_al)
     tb_pos = evaluate_track_b_and_polarity(df, res_w1, res_f1, f0, sig_w_eff, sig_f_eff, Q_al, rho_wf=rho_wf, sign=+1.0)
     tb_neg = evaluate_track_b_and_polarity(df, res_w1, res_f1, f0, sig_w_eff, sig_f_eff, Q_al, rho_wf=rho_wf, sign=-1.0)
+
+    # --- Time-slide / epoch-permutation empirical null for Track B (v0.2.0-trackb-veto) ---
+    # Permute photometric residuals against fixed astrometry, scan angles, and revisit structure.
+    emp_p_track_b = 1.0
+    if tb_pos["stage_3b_eligible"] and tb_pos["track_b_snr"] > 0.0 and n_time_slides > 0:
+        f_rel_b = res_f1 / max(f0, 1e-12)
+        illum_b = (f_rel_b / np.maximum(sf_rel_eff, 1e-9)) >= 2.5
+        eta_b = np.where(illum_b, f_rel_b / (1.0 + np.maximum(f_rel_b, 0.0)), 0.0)
+        psi_rad_b = np.deg2rad(psi_deg)
+        A_b = np.column_stack([np.sin(psi_rad_b), np.cos(psi_rad_b), dt_yr * np.sin(psi_rad_b), dt_yr * np.cos(psi_rad_b)])
+        Qr_b = Q_al @ res_w1
+        visits_b = df["visit_id"].to_numpy()
+        tb_thresh = tb_pos["track_b_snr"] * (1.0 - 1e-12)
+        ge_tb = 0
+        for _ in range(n_time_slides):
+            perm = rng.permutation(n_ok)
+            eta_p = eta_b[perm]
+            idx_p = np.where(eta_p > 0.0)[0]
+            if len(idx_p) < 3 or len(np.unique(visits_b[idx_p])) < 3:
+                continue
+            H_sub = eta_p[idx_p, None] * A_b[idx_p]
+            Q_sub = Q_al[np.ix_(idx_p, idx_p)]
+            M_p = H_sub.T @ (Q_sub @ H_sub)
+            b_p = H_sub.T @ Qr_b[idx_p]
+            th_p = np.linalg.pinv(M_p + 1e-12 * np.eye(4)) @ b_p
+            chi2_p = float(max(th_p @ b_p, 0.0))
+            if np.sqrt(chi2_p) >= tb_thresh:
+                ge_tb += 1
+        emp_p_track_b = float((1 + ge_tb) / (n_time_slides + 1))
+
+    # Dimming-mirror veto flags (v0.2.0-trackb-veto): reject symmetric two-sided variables/binaries/harmonics
+    track_a_mirror_veto_pass = bool(best_neg["astrom_snr"] < 5.0)
+    track_b_mirror_veto_pass = bool((tb_neg["track_b_snr"] < 5.0) and (best_neg["astrom_snr"] < 5.0))
+    track_b_coupled_pass_p05 = bool((tb_pos["track_b_snr"] >= 5.0) and (emp_p_track_b < 0.05))
+    track_b_veto_pass_p01 = bool((tb_pos["track_b_snr"] >= 5.0) and (emp_p_track_b < 0.01) and track_b_mirror_veto_pass)
 
     # Physical closure bounds for best Track A event
     phys = physical_closure_bounds(distance_pc, best_pos["f_ev"], best_pos["delta_al_mas"])
@@ -649,13 +687,18 @@ def analyze_single_star(
         "track_a_astrom_snr": best_pos["astrom_snr"],
         "track_a_r_al_mas": best_pos["r_al_mas"],
         "track_a_emp_p": emp_p_track_a,
+        "track_a_mirror_veto_pass": track_a_mirror_veto_pass,
         "mirror_dim_astrom_snr": best_neg["astrom_snr"],
         "mirror_dim_phot_snr": best_neg["phot_snr"],
-        # Competing models & Track B
+        # Competing models & Track B (with v0.2.0 empirical null + dimming-mirror veto)
         **m2_fix,
         **m2_lens,
         **tb_pos,
+        "track_b_emp_p": emp_p_track_b,
         "mirror_track_b_snr": tb_neg["track_b_snr"],
+        "track_b_mirror_veto_pass": track_b_mirror_veto_pass,
+        "track_b_coupled_pass_p05": track_b_coupled_pass_p05,
+        "track_b_veto_pass_p01": track_b_veto_pass_p01,
         # Physical closure
         **phys,
     }

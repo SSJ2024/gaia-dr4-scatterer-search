@@ -8,6 +8,8 @@ All physical constants, Gaia DR4 epochs, and hygiene defaults match:
 from dataclasses import dataclass, field
 from typing import Tuple
 
+PIPELINE_VERSION: str = "0.2.0-trackb-veto"
+
 # --- Gaia DR4 Time & Mission Constants ---
 GAIA_EPOCH_ZERO_JD: float = 2455197.5        # J2010.0 TCB (JD)
 GAIA_DR4_REF_EPOCH_YR: float = 2017.5        # Reference epoch J2017.5

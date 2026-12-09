@@ -295,6 +295,20 @@
   - **Cumulative Calibration:** quiet median `σ_AL(M1) = 0.0336 mas/FoV`, `σ_G = 2.338 mmag`, `ρ_wF = -0.0056`, intra-pair AL corr `-0.1346`; `67,464` row-4 AF8 transits; mean `29.57%` gate-switch; mean `6.32%` `g_class` switch.
   - **Cumulative Candidates (`pilot-5k/candidates/candidates.csv`):** **0** passing Track A `≥5σ` + global BH FDR `q < 0.01`; `274` total Track B `≥5σ` & `r_AL > 10 R_sun` rows (`246` non-control: `136 pilot_fgk_ms`, `91 pilot_binary_ridge`, `18 inst_scanangle`, `1 neg_quiet_control`, plus `28` positive controls; `160` symmetric `mirror >= 5`, `52` low-mirror `0 < mirror < 5`, `62` zero-mirror `mirror == 0`).
 
+## 2026-12-09 01:12–01:25 UTC — Phase III Colab L4 Notebook (`d35d683`) & Track B Veto Fix (`v0.2.0-trackb-veto`)
+
+- **Phase III Colab L4 GPU Deep Time-Slide Notebook (`d35d683`, synced to Drive `1qFduW_7FbrOKvFh1HDFEoVdFmPnvb4I0`):**
+  - Upgraded `pipeline/gpu_batch_fit.py` and `pipeline/colab_phase2_pilot.ipynb` for exact frozen `v0.1.1-pilot-noisefloor` deep time-slides across all `4,728` `ok` stars already in Drive (`max_t = 256 > 247`, `max_pairs = 96 > 95`, valid-only epoch permutations, `0.000e+00` parity verified against `v0.1.1` on `batch-002`).
+  - Default depth: `K = 50,000` uniform slides across all `4,728` stars + automatic Stage-2 fresh-seed `K = 500,000` tail refinement for any `TA >= 5σ` star with `p <= 0.002` (resolves single-star `BH q < 0.01`). Includes dedicated audit of the `58` brightening-only zero-mirror science rows and writes exclusively to `pilot-5k/phase3-gpu-slides/`.
+- **Track B Veto Fix (`v0.2.0-trackb-veto` in `pipeline/models.py`, `pipeline/run_batch.py`, `pipeline/aggregate_pilot.py`, `pipeline/config.py`):**
+  - Added exact Track B time-slide permutation null (`track_b_emp_p` + `track_b_bh_q`/`track_b_fdr_pass`) and Track B dimming-mirror veto (`mirror_track_b_snr < 5.0 & mirror_dim_astrom_snr < 5.0`) symmetrically with Track A, plus 1-ULP IEEE-754 guard & constant-gate pair filter in Track A's null loop.
+  - **Non-destructive full-pilot validation (`pipeline/validate_trackb_veto.py`, `4,728` stars `ok`, `K = 200`, `220.2 s` on 2 cores; frozen Phase II files untouched; saved to `pilot-5k/validation/`):**
+    - `neg_quiet_control` (`N = 267`): `1` → **`0`** passing (at `p < 0.05` + mirror, `p < 0.01` + mirror, and BH `q < 0.01` + mirror).
+    - `inst_scanangle` (`N = 121`): `18` (`23` unvetoed `v0.1.1`) → **`0`** passing (at all three thresholds).
+    - `pos_microlens` (`N = 1`): **`1 / 1` PASSES** (`TB = 16.18σ`, `emp_p < 0.01`, `mirror = 0.00σ`).
+    - `pos_vim_*` (`N = 30`): **`18 / 30`** pass Track B time-slide coupling (`p < 0.05`; `16 / 30` at `p < 0.01`), while **`0 / 30`** enter the brightening-only scatterer channel after dimming-mirror veto (physically exact since VIMs are symmetric two-sided variables).
+    - Total Track B flags (`pilot_fgk_ms` + `pilot_binary_ridge` + controls): **`274`** frozen (`310` unvetoed `v0.1.1`) → **`30`** (`p < 0.05` + mirror: `23` FGK MS, `6` binary ridge, `1` `pos_microlens`) → **`17`** (`p < 0.01` + mirror: `14` FGK MS, `2` binary ridge, `1` `pos_microlens`) → **`0`** (strict `5σ` + BH `q < 0.01` + mirror at `K = 200`).
+
 
 
 

@@ -1,0 +1,94 @@
+{
+  "pipeline_version": "0.2.0-trackb-veto",
+  "n_stars_ok_validated": 4728,
+  "n_time_slides": 200,
+  "elapsed_sec": 220.21,
+  "before_frozen_candidates_csv": {
+    "total": 274,
+    "by_role": {
+      "inst_scanangle": 18,
+      "neg_quiet_control": 1,
+      "pilot_binary_ridge": 91,
+      "pilot_fgk_ms": 136,
+      "pos_microlens": 1,
+      "pos_vim_VIMA2": 1,
+      "pos_vim_VIMA4": 2,
+      "pos_vim_VIMF": 15,
+      "pos_vim_VIML": 5,
+      "pos_vim_VIMO": 4
+    }
+  },
+  "before_unvetoed_v011_all10": {
+    "total": 310,
+    "by_role": {
+      "inst_scanangle": 23,
+      "neg_quiet_control": 1,
+      "pilot_binary_ridge": 101,
+      "pilot_fgk_ms": 156,
+      "pos_microlens": 1,
+      "pos_vim_VIMA2": 1,
+      "pos_vim_VIMA4": 2,
+      "pos_vim_VIMF": 15,
+      "pos_vim_VIML": 5,
+      "pos_vim_VIMO": 5
+    }
+  },
+  "after_v020_tb_p01_plus_mirror_veto": {
+    "total": 17,
+    "by_role": {
+      "pilot_binary_ridge": 2,
+      "pilot_fgk_ms": 14,
+      "pos_microlens": 1
+    }
+  },
+  "after_v020_tb_p05_plus_mirror_veto": {
+    "total": 30,
+    "by_role": {
+      "pilot_binary_ridge": 6,
+      "pilot_fgk_ms": 23,
+      "pos_microlens": 1
+    }
+  },
+  "after_v020_strict_5sig_bh_fdr_plus_mirror": {
+    "total": 0,
+    "by_role": {},
+    "note": "At K=200 CPU slides, min emp_p=1/201=0.00498 floors global BH q across 4,728 stars; deep K>=50,000 GPU slides resolve BH q<0.01."
+  },
+  "coupled_movers_before_mirror_cut_p05": {
+    "total": 113,
+    "by_role": {
+      "inst_scanangle": 5,
+      "neg_quiet_control": 1,
+      "pilot_binary_ridge": 25,
+      "pilot_fgk_ms": 63,
+      "pos_microlens": 1,
+      "pos_vim_VIMA4": 1,
+      "pos_vim_VIMF": 13,
+      "pos_vim_VIML": 3,
+      "pos_vim_VIMO": 1
+    }
+  },
+  "coupled_movers_before_mirror_cut_p01": {
+    "total": 57,
+    "by_role": {
+      "inst_scanangle": 1,
+      "pilot_binary_ridge": 8,
+      "pilot_fgk_ms": 31,
+      "pos_microlens": 1,
+      "pos_vim_VIMA4": 1,
+      "pos_vim_VIMF": 11,
+      "pos_vim_VIML": 3,
+      "pos_vim_VIMO": 1
+    }
+  },
+  "control_verification": {
+    "neg_quiet_control_passing_p01_mirror": 0,
+    "neg_quiet_control_passing_p05_mirror": 0,
+    "inst_scanangle_passing_p01_mirror": 0,
+    "inst_scanangle_passing_p05_mirror": 0,
+    "pos_microlens_passing_p01_mirror": 1,
+    "pos_vim_passing_time_slide_p05": 18,
+    "pos_vim_passing_time_slide_p01": 16,
+    "pos_vim_passing_brightening_only_mirror": 0
+  }
+}
