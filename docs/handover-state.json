@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-09T00:30:10Z",
+  "updated_utc": "2026-12-09T00:48:00Z",
   "active_agent": "antigravity",
   "pipeline_version": "0.1.2-aip-parquet",
   "mirror": "gaia.aip.de",
   "mirror_exception": "FITS-only rule waived by Siam (9 Dec 2026 ACDT) for batches 002-010: Gaia@AIP lossless Parquet stored as-downloaded in Drive (ESAC DataLink down/maintenance; bit-exact parity verified across 5 stars).",
   "repository": "SSJ2024/gaia-dr4-scatterer-search",
   "branch": "main",
-  "last_known_commit": "5446156",
+  "last_known_commit": "a005be7",
   "pilot_folder_name": "pilot-5k",
   "pilot_target_stars": 5000,
   "drive_root_folder_id": "1U7tCG70cnBEoGq8UeW4fIMWKxNofylPi",
@@ -21,13 +21,13 @@
     "step5_one_star_datalink_test": "done",
     "step6_smoke_test_100": "done",
     "step7_scale_test_1000": "done",
-    "step8_pilot_batches_003_to_010": "in_progress (8/10)"
+    "step8_pilot_batches_003_to_010": "in_progress (9/10)"
   },
-  "batches_completed": 8,
+  "batches_completed": 9,
   "batches_total_planned": 10,
-  "next_batch": "batch-009",
-  "drive_gb_used_pilot": 1.9578,
+  "next_batch": "batch-010",
+  "drive_gb_used_pilot": 2.235,
   "colab_compute_units_used": 0.0,
-  "candidates_flagged": 210,
+  "candidates_flagged": 244,
   "open_blockers": []
 }
