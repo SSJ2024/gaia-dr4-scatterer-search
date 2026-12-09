@@ -1,18 +1,18 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-08T23:42:00Z",
+  "updated_utc": "2026-12-09T00:06:11Z",
   "active_agent": "antigravity",
   "pipeline_version": "0.1.2-aip-parquet",
   "mirror": "gaia.aip.de",
   "mirror_exception": "FITS-only rule waived by Siam (9 Dec 2026 ACDT) for batches 002-010: Gaia@AIP lossless Parquet stored as-downloaded in Drive (ESAC DataLink down/maintenance; bit-exact parity verified across 5 stars).",
   "repository": "SSJ2024/gaia-dr4-scatterer-search",
   "branch": "main",
-  "last_known_commit": "2eacdb9",
+  "last_known_commit": "ca52b6b",
   "pilot_folder_name": "pilot-5k",
   "pilot_target_stars": 5000,
   "drive_root_folder_id": "1U7tCG70cnBEoGq8UeW4fIMWKxNofylPi",
   "drive_root_folder_name": "Gaia DR4 Scatterer Search",
-  "status": "paused_two_strike_stop",
+  "status": "running_pilot_batches",
   "milestones": {
     "step1_read_manuscript": "done",
     "step2_review_refine_instructions": "done",
@@ -21,15 +21,13 @@
     "step5_one_star_datalink_test": "done",
     "step6_smoke_test_100": "done",
     "step7_scale_test_1000": "done",
-    "step8_pilot_batches_003_to_010": "paused at batch-006 (5/10 done)"
+    "step8_pilot_batches_003_to_010": "in_progress (6/10)"
   },
-  "batches_completed": 5,
+  "batches_completed": 6,
   "batches_total_planned": 10,
-  "next_batch": "batch-006",
-  "drive_gb_used_pilot": 1.1307,
+  "next_batch": "batch-007",
+  "drive_gb_used_pilot": 1.4065,
   "colab_compute_units_used": 0.0,
-  "candidates_flagged": 123,
-  "open_blockers": [
-    "batch-006 slice 1 (--mirror aip --workers 2 --chunk-size 25) stopped after c001 & c002 failed attempt 1/2 with TimeoutError: AIP DD epoch_photometry_ccd stayed QUEUED > 240s (347.2s & 405.6s) and attempt 2/2 remained queued through ~593s runner timeout (exit -1); 4/60 Parquet files (16.65 MB) cached in pilot-5k-work/batches/batch-006/raw/, 0 .part files. Stopped without 3rd retry or unauthorized fallback per Rule 4."
-  ]
+  "candidates_flagged": 155,
+  "open_blockers": []
 }

@@ -200,3 +200,22 @@
     - `[AIP:c002] failure (1/2) after 405.6s: TimeoutError: AIP DD epoch_photometry_ccd stayed QUEUED > 240s`
   - **Attempt 2/2 stall:** Both chunks remained queued on `epoch_photometry_ccd` through ~593s wall time (command killed by runner timeout with `exit code -1` at `23:40:59 UTC`, ~240s into `c001` attempt 2).
 - **Action:** Per Rule 4 (strict two-strike stop & no unauthorized fallback), stopped `batch-006` immediately without a 3rd retry or switching mirrors, updated `docs/handover-state.json` and `docs/run-log.md`, and escalated to coordinator.
+
+## 2026-12-08 23:52–2026-12-09 00:06 UTC — Pilot `batch-006` Complete (`500` stars; `6/10` batches)
+
+- **Download (`--mirror aip --workers 2 --chunk-size 25 --max-dl-sec 300`, `ca52b6b`):**
+  - Resumed from `4/60` cached Parquet files (`16.65 MB`) and completed `60/60` Parquet files across `20` chunks in 2 slices (`320.14 s` + `311.86 s` = `632.00 s` resumed download wall; 1 transient `c004` `HTTP 504` on `/query/` resolved on attempt 2/2).
+  - Total raw cache: **`275.792 MB`** (`538.66 KB/star`).
+- **Unpack, Fit & Drive Sync (`--mode batch`, `v0.1.1-pilot-noisefloor`):**
+  - Unpack: `31.61 s` (`40,377` joined transits across `500` stars; `33,242` hygiene-ok; `6,752` row-4 AF8 transits; `29.93%` gate-switch; `7.05%` `g_class` switch; `99.25%` AF coherence; `64.72%` two-FoV pair fraction).
+  - CPU fit: `53.37 s` (`106.74 ms/star`, `n_slides = 200`); `465 / 500` analyzed `ok` (`35` `insufficient_transits`).
+  - Google Drive sync: `30.2 s` (`wall_sec_total = 87.15 s` for cached batch run).
+- **Calibration (`batch-006`):**
+  - Quiet median `σ_AL(M1) = 0.0337 mas/FoV`, `σ_G = 2.303 mmag`, `ρ_wF = -0.0050`, intra-pair AL corr `-0.1410`.
+- **Controls & Candidates (`batch-006`, `v0.1.1-pilot-noisefloor`):**
+  - `neg_quiet_control` (`N = 27` ok): **0** `>4σ` or `>5σ` in Track A or Dimming Mirror (`max TA = 3.16`, `max Mir = 1.63`); `1` star at `TB = 6.00σ` (`r_AL <= 10 R_sun`, not flagged in `candidates.csv`).
+  - `inst_scanangle` (`N = 14` ok): **0** passing Track A `≥5σ` + `emp_p < 0.01` (`max TA = 3.06`); `2` flagged via Track B (`≤15.85σ`).
+  - Positive controls: `1 pos_vim_VIMA2` (`TA = 9.46σ`, `TB = 11.38σ`) and `1 pos_vim_VIMF` (`TA = 5.61σ`, `TB = 14.73σ`), both `2/2` flagged.
+  - Track A `≥5σ` + BH FDR (`q < 0.01`): **0** batch or global candidates (`min BH q = 1.0000` at `n_slides = 200`). Batch `candidates.csv`: `32` (`30` non-control: `13 pilot_fgk_ms`, `15 pilot_binary_ridge`, `2 inst_scanangle`, plus `2` VIM controls; `18/32` show `mirror_dim_astrom_snr ≥ 5`).
+- **Cumulative Pilot Totals (`pilot-manifest.json`):** `6/10` batches done (`2,836` stars `ok`), `1.4065 GB` in Drive (incl. `smoke-100`), `0.0` Colab compute units, `155` candidates in `candidates.csv` (`0` at `Track A ≥ 5σ` + BH `q < 0.01`). Next: `batch-007`.
+
