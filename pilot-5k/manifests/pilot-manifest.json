@@ -1,8 +1,8 @@
 {
-  "updated_utc": "2026-12-09T00:06:11Z",
+  "updated_utc": "2026-12-09T00:17:08Z",
   "pilot_scope": "pilot-5k (10 x 500 stars)",
   "smoke_100_done": true,
-  "batches_done": 6,
+  "batches_done": 7,
   "batches_total": 10,
   "completed_batch_ids": [
     "batch-001",
@@ -10,14 +10,15 @@
     "batch-003",
     "batch-004",
     "batch-005",
-    "batch-006"
+    "batch-006",
+    "batch-007"
   ],
-  "next_batch": "batch-007",
-  "total_stars_analyzed_ok": 2836,
-  "raw_fits_gb_batches": 1.3973,
-  "raw_fits_gb_including_smoke": 1.4065,
-  "candidates_flagged_global_fdr": 155,
-  "candidates_flagged_non_control": 137,
-  "mean_ms_per_star_cpu": 109.43,
+  "next_batch": "batch-008",
+  "total_stars_analyzed_ok": 3315,
+  "raw_fits_gb_batches": 1.6732,
+  "raw_fits_gb_including_smoke": 1.6824,
+  "candidates_flagged_global_fdr": 182,
+  "candidates_flagged_non_control": 161,
+  "mean_ms_per_star_cpu": 109.51,
   "colab_compute_units_used": 0.0
 }
