@@ -1,0 +1,188 @@
+{
+  "data_root": "/home/antigravity/pilot-5k-work",
+  "fdr_q": 0.01,
+  "min_significance": 5.0,
+  "methods": {
+    "transit_dimming": {
+      "method": "transit_dimming",
+      "n_stars_total": 4794,
+      "n_stars_ok": 4743,
+      "n_candidates_fdr": 913,
+      "n_periodic_bls_cands": 524,
+      "n_aperiodic_cands": 389,
+      "elapsed_sec": 247.75,
+      "by_role": {
+        "pilot_fgk_ms": {
+          "n_total": 3495,
+          "n_ok": 3457,
+          "n_candidates": 664
+        },
+        "pilot_binary_ridge": {
+          "n_total": 874,
+          "n_ok": 865,
+          "n_candidates": 165
+        },
+        "neg_quiet_control": {
+          "n_total": 267,
+          "n_ok": 267,
+          "n_candidates": 34
+        },
+        "inst_scanangle": {
+          "n_total": 127,
+          "n_ok": 123,
+          "n_candidates": 40
+        },
+        "pos_vim_VIMF": {
+          "n_total": 16,
+          "n_ok": 16,
+          "n_candidates": 3
+        },
+        "pos_vim_VIMO": {
+          "n_total": 5,
+          "n_ok": 5,
+          "n_candidates": 1
+        },
+        "pos_vim_VIML": {
+          "n_total": 5,
+          "n_ok": 5,
+          "n_candidates": 4
+        },
+        "pos_vim_VIMA4": {
+          "n_total": 2,
+          "n_ok": 2,
+          "n_candidates": 0
+        },
+        "pos_vim_VIMA2": {
+          "n_total": 2,
+          "n_ok": 2,
+          "n_candidates": 1
+        },
+        "pos_microlens": {
+          "n_total": 1,
+          "n_ok": 1,
+          "n_candidates": 1
+        }
+      }
+    },
+    "astrometric_orbit": {
+      "method": "astrometric_orbit",
+      "n_stars_total": 4794,
+      "n_stars_ok": 4719,
+      "n_candidates_fdr": 940,
+      "elapsed_sec": 331.57,
+      "by_role": {
+        "pilot_fgk_ms": {
+          "n_total": 3495,
+          "n_ok": 3443,
+          "n_candidates": 557
+        },
+        "pilot_binary_ridge": {
+          "n_total": 874,
+          "n_ok": 858,
+          "n_candidates": 329
+        },
+        "neg_quiet_control": {
+          "n_total": 267,
+          "n_ok": 267,
+          "n_candidates": 0
+        },
+        "inst_scanangle": {
+          "n_total": 127,
+          "n_ok": 120,
+          "n_candidates": 41
+        },
+        "pos_vim_VIMF": {
+          "n_total": 16,
+          "n_ok": 16,
+          "n_candidates": 4
+        },
+        "pos_vim_VIMO": {
+          "n_total": 5,
+          "n_ok": 5,
+          "n_candidates": 5
+        },
+        "pos_vim_VIML": {
+          "n_total": 5,
+          "n_ok": 5,
+          "n_candidates": 1
+        },
+        "pos_vim_VIMA4": {
+          "n_total": 2,
+          "n_ok": 2,
+          "n_candidates": 2
+        },
+        "pos_vim_VIMA2": {
+          "n_total": 2,
+          "n_ok": 2,
+          "n_candidates": 1
+        },
+        "pos_microlens": {
+          "n_total": 1,
+          "n_ok": 1,
+          "n_candidates": 0
+        }
+      }
+    },
+    "dyson_ir_excess": {
+      "method": "dyson_ir_excess",
+      "n_stars_total": 5000,
+      "n_stars_ok_wise": 3596,
+      "n_candidates_fdr": 26,
+      "sigma_locus_w1_w3": 0.0383,
+      "sigma_locus_w1_w4": 0.2702,
+      "elapsed_sec": 3.03,
+      "by_role": {
+        "pilot_fgk_ms": {
+          "n_total": 3611,
+          "n_ok": 2617,
+          "n_candidates": 13
+        },
+        "pilot_binary_ridge": {
+          "n_total": 941,
+          "n_ok": 682,
+          "n_candidates": 3
+        },
+        "neg_quiet_control": {
+          "n_total": 267,
+          "n_ok": 210,
+          "n_candidates": 2
+        },
+        "inst_scanangle": {
+          "n_total": 150,
+          "n_ok": 68,
+          "n_candidates": 1
+        },
+        "pos_vim_VIMF": {
+          "n_total": 16,
+          "n_ok": 10,
+          "n_candidates": 6
+        },
+        "pos_vim_VIMO": {
+          "n_total": 5,
+          "n_ok": 5,
+          "n_candidates": 0
+        },
+        "pos_vim_VIML": {
+          "n_total": 5,
+          "n_ok": 3,
+          "n_candidates": 1
+        },
+        "pos_vim_VIMA4": {
+          "n_total": 2,
+          "n_ok": 1,
+          "n_candidates": 0
+        },
+        "pos_vim_VIMA2": {
+          "n_total": 2,
+          "n_ok": 0,
+          "n_candidates": 0
+        },
+        "pos_microlens": {
+          "n_total": 1,
+          "n_ok": 0,
+          "n_candidates": 0
+        }
+      }
+    }
+  }
+}
