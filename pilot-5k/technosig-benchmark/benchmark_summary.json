@@ -68,18 +68,18 @@
       "method": "astrometric_orbit",
       "n_stars_total": 4794,
       "n_stars_ok": 4703,
-      "n_candidates_fdr": 679,
-      "elapsed_sec": 521.78,
+      "n_candidates_fdr": 581,
+      "elapsed_sec": 490.85,
       "by_role": {
         "pilot_fgk_ms": {
           "n_total": 3495,
           "n_ok": 3433,
-          "n_candidates": 385
+          "n_candidates": 324
         },
         "pilot_binary_ridge": {
           "n_total": 874,
           "n_ok": 852,
-          "n_candidates": 258
+          "n_candidates": 229
         },
         "neg_quiet_control": {
           "n_total": 267,
@@ -89,14 +89,14 @@
         "inst_scanangle": {
           "n_total": 127,
           "n_ok": 120,
-          "n_candidates": 25,
-          "note_nss_nonzero": 15,
-          "note_nss_zero": 10
+          "n_candidates": 19,
+          "note_nss_nonzero": 13,
+          "note_nss_zero": 6
         },
         "pos_vim_VIMF": {
           "n_total": 16,
           "n_ok": 16,
-          "n_candidates": 2
+          "n_candidates": 0
         },
         "pos_vim_VIMO": {
           "n_total": 5,

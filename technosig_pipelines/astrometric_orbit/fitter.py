@@ -299,10 +299,11 @@ def analyze_star_astrometric_orbit(
     if not np.isfinite(sig_sigma):
         sig_sigma = float(np.sqrt(max(0.0, best_dchi2)))
 
-    # Scan-angle harmonic period veto & time-slide empirical veto on >= 5 sigma candidates
+    # Scan-angle harmonic period veto, boundary-eccentricity spike veto, & time-slide veto
     scan_period_veto = _is_scan_harmonic_period(best_p)
+    ecc_boundary_veto = best_e >= 0.85
     emp_p_ts = 1.0
-    if sig_sigma >= 5.0 and not scan_period_veto and n_time_slides > 0:
+    if sig_sigma >= 5.0 and not scan_period_veto and not ecc_boundary_veto and n_time_slides > 0:
         rng = np.random.default_rng(seed + int(abs(t[0] * 1e3)) % 100000)
         obs_circ_max = float(np.nanmax(dchi2_grid))
         exceed = 0
@@ -316,7 +317,7 @@ def analyze_star_astrometric_orbit(
                     break
         emp_p_ts = float((1 + exceed) / (1 + n_time_slides))
 
-    if scan_period_veto or (sig_sigma >= 5.0 and emp_p_ts >= 0.05):
+    if scan_period_veto or ecc_boundary_veto or (sig_sigma >= 5.0 and emp_p_ts >= 0.05):
         sig_sigma = 0.0
         p_val = 1.0
 
