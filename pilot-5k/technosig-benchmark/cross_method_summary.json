@@ -1,0 +1,46 @@
+{
+  "n_unique_stars_flagged": 740,
+  "n_multi_method_2plus": 98,
+  "n_multi_method_3plus": 9,
+  "counts_by_method": {
+    "scatterer": 274,
+    "transit_dimming": 123,
+    "astrometric_orbit": 424,
+    "dyson_ir_excess": 26
+  },
+  "pairwise_overlap": {
+    "scatterer": {
+      "scatterer": 274,
+      "transit_dimming": 21,
+      "astrometric_orbit": 72,
+      "dyson_ir_excess": 8
+    },
+    "transit_dimming": {
+      "scatterer": 21,
+      "transit_dimming": 123,
+      "astrometric_orbit": 13,
+      "dyson_ir_excess": 1
+    },
+    "astrometric_orbit": {
+      "scatterer": 72,
+      "transit_dimming": 13,
+      "astrometric_orbit": 424,
+      "dyson_ir_excess": 1
+    },
+    "dyson_ir_excess": {
+      "scatterer": 8,
+      "transit_dimming": 1,
+      "astrometric_orbit": 1,
+      "dyson_ir_excess": 26
+    }
+  },
+  "multi_method_by_role": {
+    "pilot_fgk_ms": 40,
+    "pilot_binary_ridge": 38,
+    "pos_vim_VIMF": 6,
+    "inst_scanangle": 5,
+    "pos_vim_VIMO": 4,
+    "pos_vim_VIML": 3,
+    "pos_vim_VIMA4": 2
+  }
+}

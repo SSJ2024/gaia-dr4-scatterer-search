@@ -28,7 +28,9 @@ and time-slide empirical veto:
 
 from __future__ import annotations
 
+import os
 import time
+from concurrent.futures import ProcessPoolExecutor
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
@@ -174,6 +176,7 @@ def analyze_star_astrometric_orbit(
     psi_deg: np.ndarray,
     pi_al: np.ndarray,
     distance_pc: float = np.nan,
+    scanangle_sig35: float = np.nan,
     min_epochs: int = 20,
     refine_dchi2_thresh: float = 25.0,
     n_time_slides: int = 50,
@@ -197,6 +200,7 @@ def analyze_star_astrometric_orbit(
             "significance": 0.0,
             "p_value": 1.0,
             "scan_period_veto": False,
+            "scanangle_arc_veto": False,
             "emp_p_timeslide": 1.0,
             "f_stat": 0.0,
             "delta_chi2": 0.0,
@@ -299,11 +303,21 @@ def analyze_star_astrometric_orbit(
     if not np.isfinite(sig_sigma):
         sig_sigma = float(np.sqrt(max(0.0, best_dchi2)))
 
-    # Scan-angle harmonic period veto, boundary-eccentricity spike veto, & time-slide veto
+    # Scan-angle harmonic period veto, boundary-eccentricity spike veto,
+    # partial-arc catalog scan-angle veto, & time-slide veto
     scan_period_veto = _is_scan_harmonic_period(best_p)
     ecc_boundary_veto = best_e >= 0.85
+    scanangle_arc_veto = bool(
+        (best_p / baseline >= 0.98) and np.isfinite(scanangle_sig35) and (scanangle_sig35 >= 4.0)
+    )
     emp_p_ts = 1.0
-    if sig_sigma >= 5.0 and not scan_period_veto and not ecc_boundary_veto and n_time_slides > 0:
+    if (
+        sig_sigma >= 5.0
+        and not scan_period_veto
+        and not ecc_boundary_veto
+        and not scanangle_arc_veto
+        and n_time_slides > 0
+    ):
         rng = np.random.default_rng(seed + int(abs(t[0] * 1e3)) % 100000)
         obs_circ_max = float(np.nanmax(dchi2_grid))
         exceed = 0
@@ -317,7 +331,7 @@ def analyze_star_astrometric_orbit(
                     break
         emp_p_ts = float((1 + exceed) / (1 + n_time_slides))
 
-    if scan_period_veto or ecc_boundary_veto or (sig_sigma >= 5.0 and emp_p_ts >= 0.05):
+    if scan_period_veto or ecc_boundary_veto or scanangle_arc_veto or (sig_sigma >= 5.0 and emp_p_ts >= 0.05):
         sig_sigma = 0.0
         p_val = 1.0
 
@@ -331,6 +345,7 @@ def analyze_star_astrometric_orbit(
         "significance": float(sig_sigma),
         "p_value": float(p_val),
         "scan_period_veto": bool(scan_period_veto),
+        "scanangle_arc_veto": bool(scanangle_arc_veto),
         "emp_p_timeslide": float(emp_p_ts),
         "f_stat": float(f_stat),
         "delta_chi2": float(best_dchi2),
@@ -344,33 +359,56 @@ def analyze_star_astrometric_orbit(
     }
 
 
+def _worker_astrometric_star(task: Tuple) -> Dict[str, object]:
+    sid_int, batch_id, role, t_days, dt_yr, w_al, sig_al, psi_deg, pi_al, dist_pc, sig35 = task
+    res = analyze_star_astrometric_orbit(
+        t_days, dt_yr, w_al, sig_al, psi_deg, pi_al,
+        distance_pc=dist_pc,
+        scanangle_sig35=sig35,
+    )
+    res["source_id"] = sid_int
+    res["batch_id"] = batch_id
+    res["role"] = role
+    return res
+
+
 def run_astrometric_orbit_pipeline(
     df_transits: pd.DataFrame,
     dist_map: Optional[Dict[int, float]] = None,
+    scanangle_sig35_map: Optional[Dict[int, float]] = None,
     fdr_q: float = 0.01,
     min_significance: float = 5.0,
+    workers: int = 1,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, float | int]]:
     """Run the scan-angle-whitened 12-parameter Keplerian astrometric orbit fitter."""
     t0 = time.time()
     use = df_transits[df_transits["hygiene_ok"].astype(bool)].copy()
     dmap = dist_map or {}
+    s35map = scanangle_sig35_map or {}
+    n_workers = max(1, int(workers or (os.cpu_count() or 1)))
 
-    rows: List[Dict[str, object]] = []
+    tasks = []
     for sid, grp in use.groupby("source_id", sort=False):
         sid_int = int(sid)
-        res = analyze_star_astrometric_orbit(
+        tasks.append((
+            sid_int,
+            str(grp["batch_id"].iloc[0]) if "batch_id" in grp.columns else "unknown",
+            str(grp["role"].iloc[0]) if "role" in grp.columns else "unknown",
             grp["t_days"].to_numpy(dtype=float),
             grp["dt_yr"].to_numpy(dtype=float),
             grp["w_al_mas"].to_numpy(dtype=float),
             grp["sigma_al_formal_mas"].to_numpy(dtype=float),
             grp["psi_deg"].to_numpy(dtype=float),
             grp["parallax_factor_al"].to_numpy(dtype=float),
-            distance_pc=float(dmap.get(sid_int, np.nan)),
-        )
-        res["source_id"] = sid_int
-        res["batch_id"] = str(grp["batch_id"].iloc[0]) if "batch_id" in grp.columns else "unknown"
-        res["role"] = str(grp["role"].iloc[0]) if "role" in grp.columns else "unknown"
-        rows.append(res)
+            float(dmap.get(sid_int, np.nan)),
+            float(s35map.get(sid_int, np.nan)),
+        ))
+
+    if n_workers > 1 and len(tasks) > 1:
+        with ProcessPoolExecutor(max_workers=n_workers) as pool:
+            rows = list(pool.map(_worker_astrometric_star, tasks, chunksize=32))
+    else:
+        rows = [_worker_astrometric_star(t) for t in tasks]
 
     df_raw = pd.DataFrame(rows)
     df_all, df_cands = finalize_candidate_table(
@@ -385,6 +423,7 @@ def run_astrometric_orbit_pipeline(
         "n_stars_total": int(len(df_all)),
         "n_stars_ok": int((df_all["status"] == "ok").sum()),
         "n_candidates_fdr": int(len(df_cands)),
+        "workers": n_workers,
         "elapsed_sec": round(elapsed, 2),
     }
     return df_all, df_cands, stats_out

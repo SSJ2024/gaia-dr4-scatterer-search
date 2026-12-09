@@ -23,7 +23,9 @@ harmonic pre-whitening, harmonic-period veto, and time-slide empirical veto:
 
 from __future__ import annotations
 
+import os
 import time
+from concurrent.futures import ProcessPoolExecutor
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
@@ -323,29 +325,45 @@ def analyze_star_transit_dimming(
     }
 
 
+def _worker_transit_star(task: Tuple) -> Dict[str, object]:
+    sid_int, batch_id, role, t_days, flux, flux_err, psi_deg = task
+    res = analyze_star_transit_dimming(t_days, flux, flux_err, psi_deg)
+    res["source_id"] = sid_int
+    res["batch_id"] = batch_id
+    res["role"] = role
+    return res
+
+
 def run_transit_dimming_pipeline(
     df_transits: pd.DataFrame,
     fdr_q: float = 0.01,
     min_significance: float = 5.0,
+    workers: int = 1,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, float | int]]:
     """Run the scan-angle-whitened periodic + aperiodic transit/dimming pipeline."""
     t0 = time.time()
     use = df_transits[df_transits["hygiene_ok"].astype(bool)].copy()
     flux_col = "af_flux_clean" if "af_flux_clean" in use.columns else "g_flux"
     err_col = "af_flux_err_clean" if "af_flux_err_clean" in use.columns else "g_flux_error"
+    n_workers = max(1, int(workers or (os.cpu_count() or 1)))
 
-    rows: List[Dict[str, object]] = []
+    tasks = []
     for sid, grp in use.groupby("source_id", sort=False):
-        res = analyze_star_transit_dimming(
+        tasks.append((
+            int(sid),
+            str(grp["batch_id"].iloc[0]) if "batch_id" in grp.columns else "unknown",
+            str(grp["role"].iloc[0]) if "role" in grp.columns else "unknown",
             grp["t_days"].to_numpy(dtype=float),
             grp[flux_col].to_numpy(dtype=float),
             grp[err_col].to_numpy(dtype=float),
             grp["psi_deg"].to_numpy(dtype=float),
-        )
-        res["source_id"] = int(sid)
-        res["batch_id"] = str(grp["batch_id"].iloc[0]) if "batch_id" in grp.columns else "unknown"
-        res["role"] = str(grp["role"].iloc[0]) if "role" in grp.columns else "unknown"
-        rows.append(res)
+        ))
+
+    if n_workers > 1 and len(tasks) > 1:
+        with ProcessPoolExecutor(max_workers=n_workers) as pool:
+            rows = list(pool.map(_worker_transit_star, tasks, chunksize=32))
+    else:
+        rows = [_worker_transit_star(t) for t in tasks]
 
     df_raw = pd.DataFrame(rows)
     df_all, df_cands = finalize_candidate_table(
@@ -362,6 +380,7 @@ def run_transit_dimming_pipeline(
         "n_candidates_fdr": int(len(df_cands)),
         "n_periodic_bls_cands": int((df_cands["dimming_mode"] == "periodic_bls").sum()) if len(df_cands) else 0,
         "n_aperiodic_cands": int((df_cands["dimming_mode"] == "aperiodic_dim").sum()) if len(df_cands) else 0,
+        "workers": n_workers,
         "elapsed_sec": round(elapsed, 2),
     }
     return df_all, df_cands, stats_out

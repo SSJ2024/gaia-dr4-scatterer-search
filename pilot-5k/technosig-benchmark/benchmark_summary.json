@@ -10,7 +10,8 @@
       "n_candidates_fdr": 123,
       "n_periodic_bls_cands": 100,
       "n_aperiodic_cands": 23,
-      "elapsed_sec": 424.92,
+      "workers": 2,
+      "elapsed_sec": 219.55,
       "by_role": {
         "pilot_fgk_ms": {
           "n_total": 3495,
@@ -68,18 +69,19 @@
       "method": "astrometric_orbit",
       "n_stars_total": 4794,
       "n_stars_ok": 4703,
-      "n_candidates_fdr": 581,
-      "elapsed_sec": 490.85,
+      "n_candidates_fdr": 424,
+      "workers": 2,
+      "elapsed_sec": 239.55,
       "by_role": {
         "pilot_fgk_ms": {
           "n_total": 3495,
           "n_ok": 3433,
-          "n_candidates": 324
+          "n_candidates": 227
         },
         "pilot_binary_ridge": {
           "n_total": 874,
           "n_ok": 852,
-          "n_candidates": 229
+          "n_candidates": 181
         },
         "neg_quiet_control": {
           "n_total": 267,
@@ -89,9 +91,7 @@
         "inst_scanangle": {
           "n_total": 127,
           "n_ok": 120,
-          "n_candidates": 19,
-          "note_nss_nonzero": 13,
-          "note_nss_zero": 6
+          "n_candidates": 8
         },
         "pos_vim_VIMF": {
           "n_total": 16,
@@ -116,7 +116,7 @@
         "pos_vim_VIMA2": {
           "n_total": 2,
           "n_ok": 2,
-          "n_candidates": 1
+          "n_candidates": 0
         },
         "pos_microlens": {
           "n_total": 1,
@@ -185,6 +185,52 @@
           "n_candidates": 0
         }
       }
+    }
+  },
+  "cross_method": {
+    "n_unique_stars_flagged": 740,
+    "n_multi_method_2plus": 98,
+    "n_multi_method_3plus": 9,
+    "counts_by_method": {
+      "scatterer": 274,
+      "transit_dimming": 123,
+      "astrometric_orbit": 424,
+      "dyson_ir_excess": 26
+    },
+    "pairwise_overlap": {
+      "scatterer": {
+        "scatterer": 274,
+        "transit_dimming": 21,
+        "astrometric_orbit": 72,
+        "dyson_ir_excess": 8
+      },
+      "transit_dimming": {
+        "scatterer": 21,
+        "transit_dimming": 123,
+        "astrometric_orbit": 13,
+        "dyson_ir_excess": 1
+      },
+      "astrometric_orbit": {
+        "scatterer": 72,
+        "transit_dimming": 13,
+        "astrometric_orbit": 424,
+        "dyson_ir_excess": 1
+      },
+      "dyson_ir_excess": {
+        "scatterer": 8,
+        "transit_dimming": 1,
+        "astrometric_orbit": 1,
+        "dyson_ir_excess": 26
+      }
+    },
+    "multi_method_by_role": {
+      "pilot_fgk_ms": 40,
+      "pilot_binary_ridge": 38,
+      "pos_vim_VIMF": 6,
+      "inst_scanangle": 5,
+      "pos_vim_VIMO": 4,
+      "pos_vim_VIML": 3,
+      "pos_vim_VIMA4": 2
     }
   }
 }
