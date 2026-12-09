@@ -1,0 +1,1 @@
+source_id,batch_id,role,track_a_astrom_snr,track_a_phot_snr,track_a_f_ev,track_a_delta_al_mas,mirror_dim_astrom_snr,r_al_au,gpu_n_slides_final,gpu_exceed_final,gpu_track_a_emp_p,gpu_track_a_bh_q,gpu_track_a_5sig_fdr_pass,in_frozen_58_zero_mirror
