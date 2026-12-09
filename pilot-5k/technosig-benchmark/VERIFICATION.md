@@ -32,3 +32,22 @@ Cross-matched all 4 methods (`scatterer`, `transit_dimming`, `astrometric_orbit`
 - **Multi-method candidates ($\ge 2$ methods):** **98** (`40 pilot_fgk_ms`, `38 pilot_binary_ridge`, `15 pos_vim_*`, `5 inst_scanangle`, **`0 neg_quiet_control`**).
 - **Flagged by $\ge 3$ methods:** **9** (`5 pilot_fgk_ms`, `2 pilot_binary_ridge`, `2 pos_vim_*`).
 - **Pairwise overlaps:** `scatterer ∩ astrometric_orbit = 72`, `scatterer ∩ transit_dimming = 21`, `transit_dimming ∩ astrometric_orbit = 13`, `scatterer ∩ dyson_ir_excess = 8`, `transit_dimming ∩ dyson_ir_excess = 1`, `astrometric_orbit ∩ dyson_ir_excess = 1`.
+
+## 4. Literature & Database Vetting (`vetting.py`)
+Ran [vetting.py](../../technosig_pipelines/vetting.py) (`--cross-match-only --vetting`, `3.0"` proper-motion-propagated match radius, `16.1 s`) on all **740** unique candidates in [cross_method_candidates.csv](cross_method_candidates.csv), emitting [vetted_candidates.csv](vetted_candidates.csv), [unexplained_priority_candidates.csv](unexplained_priority_candidates.csv), and [vetting_summary.json](vetting_summary.json).
+
+- **Overall:** **680 / 740 (91.9%) explained**, **60 / 740 (8.1%) unexplained** (priority shortlist).
+- **Database Reachability:**
+  - **Reachable & queried:** Gaia DR4 local variability/NSS (`740` rows), NASA Exoplanet Archive `pscomppars` (`6,476` rows, `1` match: `TOI-1823 b`), TESS `toi` (`8,175` rows, `3` matches), Kepler `cumulative` (`9,564` rows, `2` matches), K2 `k2pandc` (`4,086` rows, `0` matches).
+  - **Gracefully skipped in sandbox:** Gaia DR4 TAP (`HTTP 400`), SIMBAD (`HTTP 404`), VizieR VSX/ZTF/ASAS-SN/Pan-STARRS/OGLE (`timeout`), NASA ADS (`ADS_API_TOKEN` not set).
+
+### Vetting Breakdown by Method & Role
+
+| Method | Total | Explained | Unexplained |
+|---|---:|---:|---:|
+| **`scatterer`** | 274 | 257 | **17** |
+| **`transit_dimming`** | 123 | 105 | **18** |
+| **`astrometric_orbit`** | 424 | 406 | **18** |
+| **`dyson_ir_excess`** | 26 | 17 | **9** |
+
+- **Controls:** `pos_vim_VIMF` **15/15 explained**, `pos_vim_VIML` **5/5 explained**, `pos_vim_VIMO` **5/5 explained**, `pos_vim_VIMA4` **2/2 explained**, `pos_microlens` **1/1 explained**, `pos_vim_VIMA2` `0/1 explained` (`non_single_star == 0` in sample table), `pilot_binary_ridge` **240/254 (94.5%) explained**, `pilot_fgk_ms` **380/421 (90.3%) explained**, `inst_scanangle` **23/26 explained**, `neg_quiet_control` **9/10 explained** (note: `8/10` carry `phot_variable_flag = VARIABLE` including `TOI-1823 b`, and `1/10` is `unexplained`).

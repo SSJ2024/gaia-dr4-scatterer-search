@@ -1,0 +1,96 @@
+{
+  "n_candidates_vetted": 740,
+  "n_explained": 680,
+  "n_unexplained": 60,
+  "match_radius_arcsec": 3.0,
+  "elapsed_sec": 16.1,
+  "databases": {
+    "gaia_dr4_sample": "ok (local sample metadata, 740 rows)",
+    "gaia_dr4_tap": "skipped (HTTPError: HTTP Error 400: 400)",
+    "nasa_exoplanet_archive": "ok (live, 6476 rows)",
+    "tess_toi": "ok (live, 8175 rows)",
+    "kepler_koi": "ok (live, 9564 rows)",
+    "k2_planets": "ok (live, 4086 rows)",
+    "simbad": "skipped (HTTPError: HTTP Error 404: Not Found)",
+    "vsx": "skipped (URLError: <urlopen error timed out>)",
+    "ztf": "skipped (URLError: <urlopen error timed out>)",
+    "asassn": "skipped (URLError: <urlopen error timed out>)",
+    "panstarrs": "skipped (URLError: <urlopen error timed out>)",
+    "ogle": "skipped (URLError: <urlopen error timed out>)",
+    "ads": "skipped (ADS_API_TOKEN not set)"
+  },
+  "by_role": {
+    "inst_scanangle": {
+      "total": 26,
+      "explained": 23,
+      "unexplained": 3
+    },
+    "neg_quiet_control": {
+      "total": 10,
+      "explained": 9,
+      "unexplained": 1
+    },
+    "pilot_binary_ridge": {
+      "total": 254,
+      "explained": 240,
+      "unexplained": 14
+    },
+    "pilot_fgk_ms": {
+      "total": 421,
+      "explained": 380,
+      "unexplained": 41
+    },
+    "pos_microlens": {
+      "total": 1,
+      "explained": 1,
+      "unexplained": 0
+    },
+    "pos_vim_VIMA2": {
+      "total": 1,
+      "explained": 0,
+      "unexplained": 1
+    },
+    "pos_vim_VIMA4": {
+      "total": 2,
+      "explained": 2,
+      "unexplained": 0
+    },
+    "pos_vim_VIMF": {
+      "total": 15,
+      "explained": 15,
+      "unexplained": 0
+    },
+    "pos_vim_VIML": {
+      "total": 5,
+      "explained": 5,
+      "unexplained": 0
+    },
+    "pos_vim_VIMO": {
+      "total": 5,
+      "explained": 5,
+      "unexplained": 0
+    }
+  },
+  "by_method": {
+    "scatterer": {
+      "total": 274,
+      "explained": 257,
+      "unexplained": 17
+    },
+    "transit_dimming": {
+      "total": 123,
+      "explained": 105,
+      "unexplained": 18
+    },
+    "astrometric_orbit": {
+      "total": 424,
+      "explained": 406,
+      "unexplained": 18
+    },
+    "dyson_ir_excess": {
+      "total": 26,
+      "explained": 17,
+      "unexplained": 9
+    }
+  }
+}

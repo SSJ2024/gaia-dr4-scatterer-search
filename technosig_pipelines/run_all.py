@@ -26,6 +26,7 @@ from .common import load_sample_table, load_transits_for_batches
 from .cross_match import run_cross_method_matching
 from .dyson_ir_excess import run_dyson_ir_excess_pipeline
 from .transit_dimming import run_transit_dimming_pipeline
+from .vetting import run_vetting
 
 
 def _control_breakdown(df_all: pd.DataFrame, df_cands: pd.DataFrame) -> Dict[str, Dict[str, int]]:
@@ -62,6 +63,7 @@ def main() -> None:
         choices=["transit_dimming", "astrometric_orbit", "dyson_ir_excess"],
     )
     ap.add_argument("--cross-match-only", action="store_true", help="Skip pipeline runs and only run cross-method matching on existing outputs")
+    ap.add_argument("--vetting", action="store_true", help="Run literature/database vetting on cross_method_candidates.csv")
     ap.add_argument("--save-full", action="store_true", help="Also save full per-star results CSVs")
     args = ap.parse_args()
 
@@ -74,9 +76,10 @@ def main() -> None:
     else:
         summary = {"data_root": str(args.data_root), "fdr_q": args.fdr_q, "min_significance": args.min_significance, "methods": {}}
 
+    sample_csv = args.sample_csv or (args.data_root / "00-sample" / "sample-5k.csv")
+    wise_csv = args.wise_csv or (args.data_root / "00-sample" / "wise-crossmatch.csv")
+
     if not args.cross_match_only:
-        sample_csv = args.sample_csv or (args.data_root / "00-sample" / "sample-5k.csv")
-        wise_csv = args.wise_csv or (args.data_root / "00-sample" / "wise-crossmatch.csv")
         sample_df = load_sample_table(sample_csv)
         dist_map = dict(zip(sample_df["source_id"], sample_df["distance_pc"].astype(float)))
         sig35_map = (
@@ -150,12 +153,22 @@ def main() -> None:
                 break
     _, cross_summary = run_cross_method_matching(args.out_dir, scatterer_candidates_csv=scat_csv)
     summary["cross_method"] = cross_summary
-    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(
         f"[cross_match] unique={cross_summary['n_unique_stars_flagged']} "
         f"multi_2+={cross_summary['n_multi_method_2plus']} "
         f"multi_3+={cross_summary['n_multi_method_3plus']}"
     )
+
+    if args.vetting:
+        _, vet_summary = run_vetting(args.out_dir / "cross_method_candidates.csv", sample_csv, args.out_dir)
+        summary["vetting"] = vet_summary
+        print(
+            f"[vetting] total={vet_summary['n_candidates_vetted']} "
+            f"explained={vet_summary['n_explained']} "
+            f"unexplained={vet_summary['n_unexplained']} ({vet_summary['elapsed_sec']}s)"
+        )
+
+    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
