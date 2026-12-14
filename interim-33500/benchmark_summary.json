@@ -1,0 +1,170 @@
+{
+  "data_root": "/home/antigravity/interim-33500-work",
+  "fdr_q": 0.01,
+  "min_significance": 5.0,
+  "methods": {
+    "dyson_ir_excess": {
+      "method": "dyson_ir_excess",
+      "n_stars_total": 33486,
+      "n_stars_ok_wise": 26722,
+      "n_candidates_fdr": 60,
+      "sigma_locus_w1_w3": 0.0696,
+      "sigma_locus_w1_w4": 0.6697,
+      "elapsed_sec": 12.48,
+      "by_role": {
+        "chunk_fgk_ms": {
+          "n_total": 20812,
+          "n_ok": 16537,
+          "n_candidates": 40
+        },
+        "chunk_binary_ridge": {
+          "n_total": 12674,
+          "n_ok": 10185,
+          "n_candidates": 20
+        }
+      }
+    },
+    "transit_dimming": {
+      "method": "transit_dimming",
+      "n_stars_total": 32450,
+      "n_stars_ok": 32097,
+      "n_candidates_fdr": 542,
+      "workers": 2,
+      "elapsed_sec_this_run": 428.51,
+      "by_role": {
+        "chunk_fgk_ms": {
+          "n_total": 20285,
+          "n_ok": 20122,
+          "n_candidates": 383
+        },
+        "chunk_binary_ridge": {
+          "n_total": 12165,
+          "n_ok": 11975,
+          "n_candidates": 159
+        }
+      },
+      "n_periodic_bls_cands": 465,
+      "n_aperiodic_cands": 77,
+      "n_scan_period_vetoed": 64
+    },
+    "astrometric_orbit": {
+      "method": "astrometric_orbit",
+      "n_stars_total": 32450,
+      "n_stars_ok": 31845,
+      "n_candidates_fdr": 2849,
+      "workers": 2,
+      "elapsed_sec_this_run": 455.5,
+      "by_role": {
+        "chunk_fgk_ms": {
+          "n_total": 20285,
+          "n_ok": 19991,
+          "n_candidates": 1219
+        },
+        "chunk_binary_ridge": {
+          "n_total": 12165,
+          "n_ok": 11854,
+          "n_candidates": 1630
+        }
+      },
+      "n_scan_period_vetoed": 3352,
+      "n_scanangle_arc_vetoed": 483
+    }
+  },
+  "cross_method": {
+    "n_unique_stars_flagged": 3396,
+    "n_multi_method_2plus": 55,
+    "n_multi_method_3plus": 0,
+    "counts_by_method": {
+      "scatterer": 0,
+      "transit_dimming": 542,
+      "astrometric_orbit": 2849,
+      "dyson_ir_excess": 60
+    },
+    "pairwise_overlap": {
+      "scatterer": {
+        "scatterer": 0,
+        "transit_dimming": 0,
+        "astrometric_orbit": 0,
+        "dyson_ir_excess": 0
+      },
+      "transit_dimming": {
+        "scatterer": 0,
+        "transit_dimming": 542,
+        "astrometric_orbit": 49,
+        "dyson_ir_excess": 0
+      },
+      "astrometric_orbit": {
+        "scatterer": 0,
+        "transit_dimming": 49,
+        "astrometric_orbit": 2849,
+        "dyson_ir_excess": 6
+      },
+      "dyson_ir_excess": {
+        "scatterer": 0,
+        "transit_dimming": 0,
+        "astrometric_orbit": 6,
+        "dyson_ir_excess": 60
+      }
+    },
+    "multi_method_by_role": {
+      "chunk_binary_ridge": 28,
+      "chunk_fgk_ms": 27
+    }
+  },
+  "vetting": {
+    "n_candidates_vetted": 3396,
+    "n_explained": 3155,
+    "n_unexplained": 241,
+    "match_radius_arcsec": 3.0,
+    "elapsed_sec": 223.23,
+    "databases": {
+      "gaia_dr4_sample": "ok (local sample metadata, 3396 rows)",
+      "gaia_dr4_tap": "ok (live, 4/6 tables, 1142 matched) (2 sub-tables skipped)",
+      "nasa_exoplanet_archive": "ok (live, 6477 rows)",
+      "tess_toi": "ok (live, 8183 rows)",
+      "kepler_koi": "ok (live, 9564 rows)",
+      "k2_planets": "ok (live, 4086 rows)",
+      "simbad": "skipped (HTTPError: HTTP Error 404: Not Found)",
+      "vsx": "skipped (URLError: <urlopen error timed out>)",
+      "ztf": "skipped (URLError: <urlopen error timed out>)",
+      "asassn": "skipped (URLError: <urlopen error timed out>)",
+      "panstarrs": "skipped (URLError: <urlopen error timed out>)",
+      "ogle": "skipped (URLError: <urlopen error timed out>)",
+      "ads": "skipped (ADS_API_TOKEN not set)"
+    },
+    "by_role": {
+      "chunk_binary_ridge": {
+        "total": 1781,
+        "explained": 1667,
+        "unexplained": 114
+      },
+      "chunk_fgk_ms": {
+        "total": 1615,
+        "explained": 1488,
+        "unexplained": 127
+      }
+    },
+    "by_method": {
+      "scatterer": {
+        "total": 0,
+        "explained": 0,
+        "unexplained": 0
+      },
+      "transit_dimming": {
+        "total": 542,
+        "explained": 480,
+        "unexplained": 62
+      },
+      "astrometric_orbit": {
+        "total": 2849,
+        "explained": 2693,
+        "unexplained": 156
+      },
+      "dyson_ir_excess": {
+        "total": 60,
+        "explained": 34,
+        "unexplained": 26
+      }
+    }
+  }
+}

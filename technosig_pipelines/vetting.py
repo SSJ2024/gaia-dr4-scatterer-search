@@ -128,17 +128,25 @@ def _query_gaia_dr4_live(
 
     ok_tables = 0
     failed_tables: List[str] = []
-    chunk_size = 250
+    chunk_size = 500
     for tag, q_tmpl in queries:
         try:
             for i in range(0, len(source_ids), chunk_size):
                 id_str = ",".join(str(s) for s in source_ids[i : i + chunk_size])
                 q = q_tmpl.format(ids=id_str)
-                txt = _http_post_text(
-                    GAIA_TAP_URL,
-                    {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q},
-                    timeout=15.0,
-                )
+                txt = ""
+                for attempt in range(3):
+                    try:
+                        txt = _http_post_text(
+                            GAIA_TAP_URL,
+                            {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q},
+                            timeout=30.0,
+                        )
+                        break
+                    except Exception:
+                        if attempt == 2:
+                            raise
+                        time.sleep(2.0 * (attempt + 1))
                 df = pd.read_csv(io.StringIO(txt))
                 for _, row in df.iterrows():
                     sid = int(row["source_id"])
