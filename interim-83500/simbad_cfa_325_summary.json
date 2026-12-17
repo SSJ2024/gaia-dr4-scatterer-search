@@ -1,0 +1,163 @@
+{
+  "mirror": "Harvard CfA SIMBAD mirror (https://simbad.harvard.edu/simbad/sim-tap/sync)",
+  "mirror_data_cutoff": "2026-10-14",
+  "cds_strasbourg_note": "Primary CDS Strasbourg SIMBAD/VizieR degraded due to cybersecurity incident",
+  "n_queried": 325,
+  "n_ok": 325,
+  "n_error": 0,
+  "n_any_simbad_match_6arcsec": 131,
+  "n_explained_by_simbad_otype": 9,
+  "otype_counts_all_matches": {
+    "*": 92,
+    "PM*": 30,
+    "Em*": 5,
+    "EB*": 1,
+    "**": 1,
+    "Y*?": 1,
+    "SB*": 1
+  },
+  "explained_by_method": {
+    "scatterer": {
+      "n_unexplained_pre_simbad": 12,
+      "n_any_simbad_match": 12,
+      "n_explained_by_simbad_otype": 0
+    },
+    "transit_dimming": {
+      "n_unexplained_pre_simbad": 123,
+      "n_any_simbad_match": 40,
+      "n_explained_by_simbad_otype": 1
+    },
+    "astrometric_orbit": {
+      "n_unexplained_pre_simbad": 147,
+      "n_any_simbad_match": 67,
+      "n_explained_by_simbad_otype": 8
+    },
+    "dyson_ir_excess": {
+      "n_unexplained_pre_simbad": 47,
+      "n_any_simbad_match": 13,
+      "n_explained_by_simbad_otype": 0
+    }
+  },
+  "scatterer_12_matches": [
+    {
+      "source_id": 405641179865509632,
+      "phot_g_mean_mag": 11.494,
+      "track_b_snr": 16.07,
+      "simbad_status": "matched",
+      "simbad_main_id": "TYC 3286-955-1",
+      "simbad_otype": "PM*",
+      "simbad_sp_type": "",
+      "simbad_explains": false
+    },
+    {
+      "source_id": 334973677762255488,
+      "phot_g_mean_mag": 11.465,
+      "track_b_snr": 13.93,
+      "simbad_status": "matched",
+      "simbad_main_id": "TYC 2832-642-1",
+      "simbad_otype": "PM*",
+      "simbad_sp_type": "",
+      "simbad_explains": false
+    },
+    {
+      "source_id": 404027539175524992,
+      "phot_g_mean_mag": 11.469,
+      "track_b_snr": 13.08,
+      "simbad_status": "matched",
+      "simbad_main_id": "TYC 3276-724-1",
+      "simbad_otype": "*",
+      "simbad_sp_type": "",
+      "simbad_explains": false
+    },
+    {
+      "source_id": 379829766445725184,
+      "phot_g_mean_mag": 11.284,
+      "track_b_snr": 12.97,
+      "simbad_status": "matched",
+      "simbad_main_id": "TYC 2782-1472-1",
+      "simbad_otype": "*",
+      "simbad_sp_type": "",
+      "simbad_explains": false
+    },
+    {
+      "source_id": 353370190922499456,
+      "phot_g_mean_mag": 11.408,
+      "track_b_snr": 12.77,
+      "simbad_status": "matched",
+      "simbad_main_id": "Gaia DR3 353370190922499456",
+      "simbad_otype": "PM*",
+      "simbad_sp_type": "",
+      "simbad_explains": false
+    },
+    {
+      "source_id": 462667075565019136,
+      "phot_g_mean_mag": 11.445,
+      "track_b_snr": 11.6,
+      "simbad_status": "matched",
+      "simbad_main_id": "TYC 4062-437-1",
+      "simbad_otype": "*",
+      "simbad_sp_type": "",
+      "simbad_explains": false
+    },
+    {
+      "source_id": 484356316811794816,
+      "phot_g_mean_mag": 11.432,
+      "track_b_snr": 11.48,
+      "simbad_status": "matched",
+      "simbad_main_id": "TYC 4343-654-1",
+      "simbad_otype": "*",
+      "simbad_sp_type": "",
+      "simbad_explains": false
+    },
+    {
+      "source_id": 416174359523100288,
+      "phot_g_mean_mag": 11.517,
+      "track_b_snr": 10.01,
+      "simbad_status": "matched",
+      "simbad_main_id": "TYC 3261-659-1",
+      "simbad_otype": "*",
+      "simbad_sp_type": "",
+      "simbad_explains": false
+    },
+    {
+      "source_id": 490479320968673536,
+      "phot_g_mean_mag": 11.524,
+      "track_b_snr": 9.85,
+      "simbad_status": "matched",
+      "simbad_main_id": "TYC 4077-225-1",
+      "simbad_otype": "PM*",
+      "simbad_sp_type": "",
+      "simbad_explains": false
+    },
+    {
+      "source_id": 356259982358575360,
+      "phot_g_mean_mag": 11.612,
+      "track_b_snr": 9.69,
+      "simbad_status": "matched",
+      "simbad_main_id": "TYC 3284-911-1",
+      "simbad_otype": "*",
+      "simbad_sp_type": "",
+      "simbad_explains": false
+    },
+    {
+      "source_id": 495972932036423808,
+      "phot_g_mean_mag": 11.64,
+      "track_b_snr": 9.43,
+      "simbad_status": "matched",
+      "simbad_main_id": "TYC 4342-2304-1",
+      "simbad_otype": "*",
+      "simbad_sp_type": "",
+      "simbad_explains": false
+    },
+    {
+      "source_id": 488706225331597568,
+      "phot_g_mean_mag": 11.489,
+      "track_b_snr": 7.62,
+      "simbad_status": "matched",
+      "simbad_main_id": "TYC 4072-710-1",
+      "simbad_otype": "*",
+      "simbad_sp_type": "",
+      "simbad_explains": false
+    }
+  ]
+}

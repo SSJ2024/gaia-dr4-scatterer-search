@@ -113,12 +113,17 @@ def _iter_fits_tables(
         if not p.exists():
             continue
         if p.suffix == ".parquet":
+            pf = pq.ParquetFile(
+                p,
+                thrift_string_size_limit=1_000_000_000,
+                thrift_container_size_limit=1_000_000_000,
+            )
             if col_list is not None:
-                schema_names = set(pq.read_schema(p).names)
+                schema_names = set(pf.schema_arrow.names)
                 read_cols = [c for c in col_list if c in schema_names]
-                pa_tbl = pq.read_table(p, columns=read_cols, use_threads=False)
+                pa_tbl = pf.read(columns=read_cols, use_threads=False)
             else:
-                pa_tbl = pq.read_table(p, use_threads=False)
+                pa_tbl = pf.read(use_threads=False)
             if pa_tbl.num_rows > 0:
                 yield _ParquetTableAdapter(pa_tbl)
         elif p.suffix in (".h5", ".hdf5"):

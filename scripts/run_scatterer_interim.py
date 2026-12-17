@@ -347,26 +347,54 @@ def main() -> None:
 
     if len(deep_df) > 0:
         t_d = time.time()
+        deep_cache_path = out_dir / ".deep_slides_cache.json"
+        deep_map: Dict[int, Dict] = {}
+        if deep_cache_path.exists():
+            try:
+                raw_c = json.loads(deep_cache_path.read_text(encoding="utf-8"))
+                deep_map = {int(k): v for k, v in raw_c.items()}
+            except Exception:
+                deep_map = {}
+
         deep_tasks = []
         for bid, bgrp in deep_df.groupby("batch_id"):
+            needed_sids = [int(s) for s in bgrp["source_id"].astype(int).tolist() if int(s) not in deep_map]
+            if not needed_sids:
+                continue
             pq_path = args.work_root / "batches" / str(bid) / "processed" / "transits_clean.parquet"
             df_tr = pd.read_parquet(pq_path)
-            sids_set = set(bgrp["source_id"].astype(int).tolist())
+            sids_set = set(needed_sids)
             df_tr = df_tr[df_tr["source_id"].isin(sids_set)]
             by_sid = {int(s): g.copy() for s, g in df_tr.groupby("source_id")}
             for _, row in bgrp.iterrows():
                 sid = int(row["source_id"])
-                if sid in by_sid:
+                if sid in by_sid and sid not in deep_map:
                     ta_s = float(row["track_a_astrom_snr"]) if (row["track_a_astrom_snr"] >= 5.0 and row["track_a_emp_p"] <= 0.02) else 0.0
                     tb_s = float(row["track_b_snr"]) if (row["track_b_snr"] >= 5.0 and row["track_b_emp_p"] <= 0.02) else 0.0
                     deep_tasks.append((sid, by_sid[sid], ta_s, tb_s, args.deep_k, args.deep_k_escalate))
 
-        deep_results = []
-        with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as pool:
-            for r in pool.map(_worker_deep_star, deep_tasks):
-                deep_results.append(r)
+        if deep_tasks:
+            print(
+                f"  [Stage 2] Running {len(deep_tasks)} uncached deep-slide stars "
+                f"({len(deep_map)} already cached, workers={args.workers})",
+                flush=True,
+            )
+            done_s2 = 0
+            with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as pool:
+                for r in pool.imap_unordered(_worker_deep_star, deep_tasks) if hasattr(pool, "imap_unordered") else (
+                    fut.result() for fut in concurrent.futures.as_completed([pool.submit(_worker_deep_star, t) for t in deep_tasks])
+                ):
+                    deep_map[int(r["source_id"])] = r
+                    done_s2 += 1
+                    if done_s2 % 25 == 0 or done_s2 == len(deep_tasks):
+                        deep_cache_path.write_text(
+                            json.dumps({str(k): v for k, v in deep_map.items()}), encoding="utf-8"
+                        )
+                        print(
+                            f"  [Stage 2] {done_s2}/{len(deep_tasks)} done ({time.time()-t_d:.1f}s)",
+                            flush=True,
+                        )
 
-        deep_map = {int(r["source_id"]): r for r in deep_results}
         for idx in df.index[need_deep]:
             sid = int(df.at[idx, "source_id"])
             if sid in deep_map:

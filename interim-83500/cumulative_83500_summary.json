@@ -1,0 +1,360 @@
+{
+  "scope": {
+    "new_50000_batches": "batch-0068..batch-0167 (100 batches)",
+    "interim_33500_batches": "batch-0001..batch-0067 (67 batches)",
+    "cumulative_batches": "batch-0001..batch-0167 (167 batches)",
+    "overlap_stars": 0,
+    "new_50000_stars": 49764,
+    "interim_33500_stars": 33486,
+    "cumulative_83500_stars": 83250,
+    "note_batch_0131": "batch-0131 contains 286 stars on Drive (250 parquet + 36 Flatiron HDF5); remaining 214 of its nominal 500 stars were not uploaded to Drive, plus 22 individual stars across other batches (49,764 / 50,000 = 99.53%)."
+  },
+  "per_method": {
+    "scatterer": {
+      "new_50000": {
+        "ok": 47395,
+        "dropped": 2369,
+        "flags_preregistered": 24,
+        "flags_explained_dr4": 12,
+        "flags_unexplained_automated": 12,
+        "flags_unexplained_non_gate_boundary": 0,
+        "v020_p01_mirror": 394
+      },
+      "interim_33500": {
+        "ok": 32009,
+        "dropped": 1477,
+        "flags_preregistered": 0,
+        "flags_explained_dr4": 0,
+        "flags_unexplained_automated": 0,
+        "flags_unexplained_non_gate_boundary": 0,
+        "v020_p01_mirror": 106
+      },
+      "cumulative_83500": {
+        "ok": 79404,
+        "dropped": 3846,
+        "flags_preregistered_sum_of_runs": 24,
+        "flags_preregistered_joint_bh_fdr_k200k": 0,
+        "joint_bh_q_at_k200k_for_25_zeros": 0.01588,
+        "flags_unexplained_non_gate_boundary": 0,
+        "v020_p01_mirror": 500
+      }
+    },
+    "transit_dimming": {
+      "new_50000": {
+        "ok": 47518,
+        "dropped": 2246,
+        "flags": 1081,
+        "periodic_bls": 903,
+        "aperiodic": 178,
+        "explained_auto": 958,
+        "unexplained_auto": 123,
+        "explained_simbad_cfa_extra": 1
+      },
+      "interim_33500": {
+        "ok": 32097,
+        "dropped": 1389,
+        "flags": 542,
+        "periodic_bls": 465,
+        "aperiodic": 77,
+        "explained_auto": 480,
+        "unexplained_auto": 62
+      },
+      "cumulative_83500": {
+        "ok": 79615,
+        "dropped": 3635,
+        "flags": 1623,
+        "periodic_bls": 1368,
+        "aperiodic": 255,
+        "explained_auto": 1438,
+        "unexplained_auto": 185
+      }
+    },
+    "astrometric_orbit": {
+      "new_50000": {
+        "ok": 47187,
+        "dropped": 2577,
+        "flags": 4217,
+        "explained_auto": 4070,
+        "unexplained_auto": 147,
+        "explained_simbad_cfa_extra": 8
+      },
+      "interim_33500": {
+        "ok": 31845,
+        "dropped": 1641,
+        "flags": 2849,
+        "explained_auto": 2693,
+        "unexplained_auto": 156
+      },
+      "cumulative_83500": {
+        "ok": 79032,
+        "dropped": 4218,
+        "flags": 7066,
+        "explained_auto": 6763,
+        "unexplained_auto": 303
+      }
+    },
+    "dyson_ir_excess": {
+      "new_50000": {
+        "ok": 33870,
+        "dropped": 15894,
+        "flags": 133,
+        "explained_auto": 86,
+        "unexplained_auto": 47,
+        "explained_simbad_cfa_extra": 0
+      },
+      "interim_33500": {
+        "ok": 26722,
+        "dropped": 6764,
+        "flags": 60,
+        "explained_auto": 34,
+        "unexplained_auto": 26
+      },
+      "cumulative_83500": {
+        "ok": 60592,
+        "dropped": 22658,
+        "flags": 193,
+        "explained_auto": 120,
+        "unexplained_auto": 73
+      }
+    }
+  },
+  "cross_method": {
+    "new_50000": {
+      "n_unique_stars_flagged": 5349,
+      "n_multi_method_2plus": 106,
+      "n_multi_method_3plus": 0,
+      "counts_by_method": {
+        "scatterer": 24,
+        "transit_dimming": 1081,
+        "astrometric_orbit": 4217,
+        "dyson_ir_excess": 133
+      },
+      "pairwise_overlap": {
+        "scatterer": {
+          "scatterer": 24,
+          "transit_dimming": 0,
+          "astrometric_orbit": 1,
+          "dyson_ir_excess": 0
+        },
+        "transit_dimming": {
+          "scatterer": 0,
+          "transit_dimming": 1081,
+          "astrometric_orbit": 95,
+          "dyson_ir_excess": 4
+        },
+        "astrometric_orbit": {
+          "scatterer": 1,
+          "transit_dimming": 95,
+          "astrometric_orbit": 4217,
+          "dyson_ir_excess": 6
+        },
+        "dyson_ir_excess": {
+          "scatterer": 0,
+          "transit_dimming": 4,
+          "astrometric_orbit": 6,
+          "dyson_ir_excess": 133
+        }
+      },
+      "multi_method_by_role": {
+        "chunk_fgk_ms": 54,
+        "chunk_binary_ridge": 52
+      }
+    },
+    "interim_33500": {
+      "n_unique_stars_flagged": 3396,
+      "n_multi_method_2plus": 55,
+      "n_multi_method_3plus": 0,
+      "counts_by_method": {
+        "scatterer": 0,
+        "transit_dimming": 542,
+        "astrometric_orbit": 2849,
+        "dyson_ir_excess": 60
+      },
+      "pairwise_overlap": {
+        "scatterer": {
+          "scatterer": 0,
+          "transit_dimming": 0,
+          "astrometric_orbit": 0,
+          "dyson_ir_excess": 0
+        },
+        "transit_dimming": {
+          "scatterer": 0,
+          "transit_dimming": 542,
+          "astrometric_orbit": 49,
+          "dyson_ir_excess": 0
+        },
+        "astrometric_orbit": {
+          "scatterer": 0,
+          "transit_dimming": 49,
+          "astrometric_orbit": 2849,
+          "dyson_ir_excess": 6
+        },
+        "dyson_ir_excess": {
+          "scatterer": 0,
+          "transit_dimming": 0,
+          "astrometric_orbit": 6,
+          "dyson_ir_excess": 60
+        }
+      },
+      "multi_method_by_role": {
+        "chunk_binary_ridge": 28,
+        "chunk_fgk_ms": 27
+      }
+    },
+    "cumulative_83500": {
+      "n_unique_stars_flagged": 8745,
+      "n_multi_method_2plus": 161,
+      "n_multi_method_3plus": 0,
+      "pairwise_overlap": {
+        "transit_orbit": 144,
+        "orbit_dyson": 12,
+        "transit_dyson": 4,
+        "scatterer_orbit": 1,
+        "scatterer_transit": 0,
+        "scatterer_dyson": 0
+      }
+    }
+  },
+  "vetting_breakdown": {
+    "new_50000_automated": {
+      "n_total": 5349,
+      "n_explained": 5024,
+      "n_unexplained": 325,
+      "n_nss_binary": 4035,
+      "n_vari": 2893,
+      "n_eb_explicit": 44,
+      "n_exo_or_toi": 5,
+      "n_microlensing": 0,
+      "n_dr4_planetary_transit": 0,
+      "n_dr4_yso": 0
+    },
+    "new_50000_post_simbad_cfa_20261014": {
+      "n_total": 5349,
+      "n_explained": 5033,
+      "n_unexplained": 316,
+      "n_newly_explained_by_simbad_cfa": 9
+    },
+    "interim_33500_automated": {
+      "n_total": 3396,
+      "n_explained": 3155,
+      "n_unexplained": 241,
+      "n_nss_binary": 2631,
+      "n_vari": 1561,
+      "n_eb_explicit": 17,
+      "n_exo_or_toi": 3,
+      "n_microlensing": 0,
+      "n_dr4_planetary_transit": 0,
+      "n_dr4_yso": 0
+    },
+    "cumulative_83500_automated": {
+      "n_total": 8745,
+      "n_explained": 8179,
+      "n_unexplained": 566,
+      "n_nss_binary": 6666,
+      "n_vari": 4454,
+      "n_eb_explicit": 61,
+      "n_exo_or_toi": 8,
+      "n_microlensing": 0,
+      "n_dr4_planetary_transit": 0,
+      "n_dr4_yso": 0
+    },
+    "exoplanet_toi_matches_new50k": [
+      {
+        "source_id": 358016722764168704,
+        "methods": "transit_dimming,astrometric_orbit",
+        "max_sig": 13.84,
+        "classification": "VARI:SOLARLIKE | NSS:OrbitalAlternative | DR4_VARI:SOLARLIKE | TESS:TOI-6299.01 [PC] (0.88\")"
+      },
+      {
+        "source_id": 473104258412065408,
+        "methods": "astrometric_orbit",
+        "max_sig": 18.19,
+        "classification": "NSS:Orbital | TESS:TOI-1677.01 [PC] (1.40\")"
+      },
+      {
+        "source_id": 384251315018012672,
+        "methods": "astrometric_orbit",
+        "max_sig": 15.82,
+        "classification": "NSS:Orbital | TESS:TOI-1546.01 [PC] (0.55\")"
+      },
+      {
+        "source_id": 423174507685656448,
+        "methods": "transit_dimming",
+        "max_sig": 6.51,
+        "classification": "VARI:SOLARLIKE | DR4_VARI:nan | TESS:TOI-2043.01 [PC] (0.32\")"
+      },
+      {
+        "source_id": 443040655569966208,
+        "methods": "astrometric_orbit",
+        "max_sig": 5.81,
+        "classification": "NSS:OrbitalAlternative | TESS:TOI-1567.01 [FP] (2.14\")"
+      }
+    ],
+    "microlensing_matches_new50k": 0,
+    "dr4_vari_planetary_transit_matches_new50k": 0
+  },
+  "drops_new_50000": {
+    "total_sample_stars": 49764,
+    "scatterer": {
+      "analysed_ok": 47395,
+      "dropped_total": 2369,
+      "reason_breakdown": {
+        "ok": 47395,
+        "insufficient_transits": 2369
+      }
+    },
+    "transit_dimming": {
+      "analysed_ok": 47518,
+      "dropped_total": 2246,
+      "dropped_zero_hygiene_transits": 1848,
+      "dropped_insufficient_epochs": 398
+    },
+    "astrometric_orbit": {
+      "analysed_ok": 47187,
+      "dropped_total": 2577,
+      "dropped_zero_hygiene_transits": 1848,
+      "dropped_insufficient_epochs": 729
+    },
+    "dyson_ir_excess": {
+      "analysed_ok": 33870,
+      "dropped_total": 15894,
+      "no_allwise_match": 3996,
+      "failed_wise_quality_gates": 11898
+    }
+  },
+  "drops_interim_33500": {
+    "total_sample_stars": 33486,
+    "scatterer": {
+      "analysed_ok": 32009,
+      "dropped_total": 1477
+    },
+    "transit_dimming": {
+      "analysed_ok": 32097,
+      "dropped_total": 1389,
+      "dropped_zero_hygiene_transits": 1036,
+      "dropped_insufficient_epochs": 353
+    },
+    "astrometric_orbit": {
+      "analysed_ok": 31845,
+      "dropped_total": 1641,
+      "dropped_zero_hygiene_transits": 1036,
+      "dropped_insufficient_epochs": 605
+    },
+    "dyson_ir_excess": {
+      "analysed_ok": 26722,
+      "dropped_total": 6764,
+      "no_allwise_match": 2159,
+      "failed_wise_quality_gates": 4605
+    }
+  },
+  "tess_planet_bar_verification": {
+    "new_50000_passing_33500_bar": 18,
+    "new_50000_refuted_by_tess": 17,
+    "new_50000_rejected_chromaticity_crowding": 1,
+    "new_50000_uncatalogued_eb_in_tess": 1,
+    "new_50000_surviving_planet_candidates": 0,
+    "cumulative_83500_tested_in_tess": 22,
+    "cumulative_83500_refuted_or_rejected": 22,
+    "cumulative_83500_surviving_planet_candidates": 0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "method": "scatterer",
+  "pipeline_version": "0.2.0-trackb-veto",
+  "n_stars_total": 49764,
+  "n_stars_ok": 47395,
+  "n_stage1_slides": 200,
+  "n_stage2_survivors_deep_checked": 500,
+  "deep_k": 50000,
+  "deep_k_escalate": 200000,
+  "counts": {
+    "unvetoed_5sig_ral10": 3248,
+    "coupled_emp_p05_pre_mirror": 1430,
+    "v020_emp_p01_plus_mirror_veto": 394,
+    "v020_emp_p01_mirror_ta": 57,
+    "v020_emp_p01_mirror_tb": 338,
+    "strict_5sig_global_bh_q01_mirror": 24,
+    "strict_ta": 0,
+    "strict_tb": 24
+  },
+  "calibration_ok_medians": {
+    "al_rms_m1_mas": 0.0401,
+    "g_mmag_rms": 2.927,
+    "rho_wf_star": 0.0034
+  },
+  "by_role_strict": {
+    "chunk_fgk_ms": 18,
+    "chunk_binary_ridge": 6
+  },
+  "by_role_v020_p01_mirror": {
+    "chunk_fgk_ms": 218,
+    "chunk_binary_ridge": 176
+  },
+  "elapsed_sec": 453.97
+}
