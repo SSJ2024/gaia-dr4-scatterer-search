@@ -8,7 +8,7 @@ All physical constants, Gaia DR4 epochs, and hygiene defaults match:
 from dataclasses import dataclass, field
 from typing import Tuple
 
-PIPELINE_VERSION: str = "0.2.0-trackb-veto"
+PIPELINE_VERSION: str = "0.2.1-gate12-veto"
 
 # --- Gaia DR4 Time & Mission Constants ---
 GAIA_EPOCH_ZERO_JD: float = 2455197.5        # J2010.0 TCB (JD)
@@ -34,6 +34,15 @@ ALLOWED_CCD_PROC_FLAGS: Tuple[int, ...] = (0, 8192)
 MIN_AF_CCDS_VALID: int = 6                   # Allow 8 AF on row 4 (and >=6 after cosmic/flag rejection)
 AF_COHERENCE_SIGMA_CLIP: float = 4.0         # Reject single-CCD cosmic/hot-column spikes inside a transit
 AF_MIN_COHERENT_FRAC: float = 0.75           # Require >=75% of valid AF CCDs coherent with transit median
+
+# TDI Gate 12 / ungated (Gate 0) saturation-boundary artefact veto (v0.2.1-gate12-veto)
+# Around G ~ 11.1-11.7, stars straddle the ungated/Gate 12 transition, causing frequent intra-transit
+# gate mixing (gates {0, 10, 11, 12}) and a one-sided positive brightening tail (+0.8%-2.6%) in
+# ungated (gate_mode == 0) transits correlated with AL centroid shifts (rho_wf ~ +0.25 to +0.78).
+GATE12_MIN_UNIQUE_GATES: int = 3             # Require >=3 distinct TDI gate modes (incl. 0 and 12)
+GATE12_MIN_MIXED_TRANSIT_FRAC: float = 0.40  # >=40% of FoV transits mix gates across AF1-AF9
+GATE12_MAX_ILLUM_FREL: float = 0.030         # Artefact brightening tail stays below +3.0%
+GATE12_MAX_GATED_FREL: float = 0.020         # Unsaturated gated transits (gate_mode != 0) stay below +2.0%
 
 # DataLink Retrieval Config (FITS ONLY, verified 8 Dec 2026)
 DATALINK_PRODUCTS: Tuple[str, ...] = (

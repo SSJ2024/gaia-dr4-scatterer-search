@@ -325,13 +325,14 @@ def main() -> None:
     print(f"[Scatterer] Stage 1 complete: {n_ok:,}/{len(df):,} ok stars in {time.time()-t0:.1f}s", flush=True)
 
     # Identify Stage 2 deep time-slide candidates:
-    # Any ok star with r_al > 10 R_sun, mirror < 5 sigma, SNR >= 5 sigma, and K=200 emp_p <= 0.02
+    # Any ok star with r_al > 10 R_sun, mirror < 5 sigma, Gate 12 veto pass, SNR >= 5 sigma, and K=200 emp_p <= 0.02
     ta_mir_ok = df["mirror_dim_astrom_snr"].fillna(999.0) < 5.0
     tb_mir_ok = (df["mirror_track_b_snr"].fillna(999.0) < 5.0) & ta_mir_ok
     r_ok = df["r_al_over_rsun"].fillna(0.0) > 10.0
+    gate12_ok = df["gate12_veto_pass"].fillna(True).astype(bool) if "gate12_veto_pass" in df.columns else pd.Series(True, index=df.index)
 
-    need_deep_ta = ok_mask & r_ok & ta_mir_ok & (df["track_a_astrom_snr"] >= 5.0) & (df["track_a_emp_p"] <= 0.02)
-    need_deep_tb = ok_mask & r_ok & tb_mir_ok & (df["track_b_snr"] >= 5.0) & (df["track_b_emp_p"] <= 0.02)
+    need_deep_ta = ok_mask & r_ok & ta_mir_ok & gate12_ok & (df["track_a_astrom_snr"] >= 5.0) & (df["track_a_emp_p"] <= 0.02)
+    need_deep_tb = ok_mask & r_ok & tb_mir_ok & gate12_ok & (df["track_b_snr"] >= 5.0) & (df["track_b_emp_p"] <= 0.02)
     need_deep = need_deep_ta | need_deep_tb
     deep_df = df[need_deep].copy()
     print(
@@ -420,13 +421,16 @@ def main() -> None:
         df.loc[ok_mask, "global_tb_bh_q"] = qb
         df.loc[ok_mask, "global_tb_fdr_pass"] = pb
 
-    ta_strict = ok_mask & r_ok & ta_mir_ok & (df["track_a_astrom_snr"] >= 5.0) & df["global_ta_fdr_pass"]
-    tb_strict = ok_mask & r_ok & tb_mir_ok & (df["track_b_snr"] >= 5.0) & df["global_tb_fdr_pass"]
+    ta_strict = ok_mask & r_ok & ta_mir_ok & gate12_ok & (df["track_a_astrom_snr"] >= 5.0) & df["global_ta_fdr_pass"]
+    tb_strict = ok_mask & r_ok & tb_mir_ok & gate12_ok & (df["track_b_snr"] >= 5.0) & df["global_tb_fdr_pass"]
     strict_pass = ta_strict | tb_strict
 
-    # Intermediate v0.2.0 tier (per-star emp_p < 0.01 + mirror veto + r_AL > 10 R_sun)
-    ta_p01 = ok_mask & r_ok & ta_mir_ok & (df["track_a_astrom_snr"] >= 5.0) & (df["track_a_emp_p_final"] < 0.01)
-    tb_p01 = ok_mask & r_ok & tb_mir_ok & (df["track_b_snr"] >= 5.0) & (df["track_b_emp_p_final"] < 0.01)
+    # Intermediate v0.2.1 tier (per-star emp_p < 0.01 + mirror veto + Gate 12 veto + r_AL > 10 R_sun)
+    ta_p01_pre_g12 = ok_mask & r_ok & ta_mir_ok & (df["track_a_astrom_snr"] >= 5.0) & (df["track_a_emp_p_final"] < 0.01)
+    tb_p01_pre_g12 = ok_mask & r_ok & tb_mir_ok & (df["track_b_snr"] >= 5.0) & (df["track_b_emp_p_final"] < 0.01)
+    v020_p01_pre_g12 = ta_p01_pre_g12 | tb_p01_pre_g12
+    ta_p01 = ta_p01_pre_g12 & gate12_ok
+    tb_p01 = tb_p01_pre_g12 & gate12_ok
     v020_p01 = ta_p01 | tb_p01
 
     # Coupled astrometric-photometric (pre-mirror, emp_p < 0.05) & unvetoed v0.1.1 baseline
@@ -437,8 +441,8 @@ def main() -> None:
     unvetoed_5sig = ok_mask & r_ok & ((df["track_a_astrom_snr"] >= 5.0) | (df["track_b_snr"] >= 5.0))
 
     df["significance"] = np.maximum(
-        np.where(ta_mir_ok, df["track_a_astrom_snr"].fillna(0.0), 0.0),
-        np.where(tb_mir_ok, df["track_b_snr"].fillna(0.0), 0.0),
+        np.where(ta_mir_ok & gate12_ok, df["track_a_astrom_snr"].fillna(0.0), 0.0),
+        np.where(tb_mir_ok & gate12_ok, df["track_b_snr"].fillna(0.0), 0.0),
     )
     df["p_value"] = np.minimum(df["track_a_emp_p_final"], df["track_b_emp_p_final"])
     df["bh_q"] = np.minimum(df["global_ta_bh_q"], df["global_tb_bh_q"])
@@ -453,6 +457,8 @@ def main() -> None:
         "track_a_emp_p", "track_a_emp_p_final", "deep_ta_k", "global_ta_bh_q",
         "track_b_snr", "track_b_emp_p", "track_b_emp_p_final", "deep_tb_k", "global_tb_bh_q",
         "mirror_dim_astrom_snr", "mirror_track_b_snr",
+        "gate12_boundary_regime", "gate12_artefact_flag", "gate12_veto_pass",
+        "frac_mixed_gate_transits", "rho_wf_gate0", "max_frel_illum", "max_frel_gated",
         "r_al_au", "r_al_over_rsun", "min_cross_section_au2",
         "m2_fixed_chi2_gain", "m2_lens_chi2_gain", "polarity_flip_score",
         "al_rms_m1_mas", "g_mmag_rms", "harm_amp3_mas", "harm_amp5_mas",
@@ -464,6 +470,9 @@ def main() -> None:
 
     df_p01 = df[v020_p01][keep_cols].sort_values(["p_value", "significance"], ascending=[True, False]).reset_index(drop=True)
     df_p01.to_csv(out_dir / "scatterer_v020_p01_mirror.csv", index=False)
+
+    n_g12_regime = int((ok_mask & df["gate12_boundary_regime"].fillna(False).astype(bool)).sum()) if "gate12_boundary_regime" in df.columns else 0
+    n_g12_flagged = int((ok_mask & (~gate12_ok)).sum())
 
     summary = {
         "method": "scatterer",
@@ -477,12 +486,16 @@ def main() -> None:
         "counts": {
             "unvetoed_5sig_ral10": int(unvetoed_5sig.sum()),
             "coupled_emp_p05_pre_mirror": int(coupled_p05.sum()),
+            "v020_emp_p01_mirror_pre_gate12": int(v020_p01_pre_g12.sum()),
+            "v021_gate12_vetoed_from_p01": int((v020_p01_pre_g12 & (~gate12_ok)).sum()),
             "v020_emp_p01_plus_mirror_veto": int(v020_p01.sum()),
             "v020_emp_p01_mirror_ta": int(ta_p01.sum()),
             "v020_emp_p01_mirror_tb": int(tb_p01.sum()),
             "strict_5sig_global_bh_q01_mirror": int(strict_pass.sum()),
             "strict_ta": int(ta_strict.sum()),
             "strict_tb": int(tb_strict.sum()),
+            "n_gate12_boundary_regime_ok": n_g12_regime,
+            "n_gate12_artefact_flagged_ok": n_g12_flagged,
         },
         "calibration_ok_medians": {
             "al_rms_m1_mas": round(float(df.loc[ok_mask, "al_rms_m1_mas"].median()), 4),

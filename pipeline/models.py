@@ -29,7 +29,16 @@ import numpy as np
 import pandas as pd
 from scipy import optimize, stats
 
-from .config import C_LIGHT, H_PLANCK, K_BOLTZ, R_SUN_AU
+from .config import (
+    C_LIGHT,
+    GATE12_MAX_GATED_FREL,
+    GATE12_MAX_ILLUM_FREL,
+    GATE12_MIN_MIXED_TRANSIT_FRAC,
+    GATE12_MIN_UNIQUE_GATES,
+    H_PLANCK,
+    K_BOLTZ,
+    R_SUN_AU,
+)
 
 
 def build_astrometric_design_matrix(
@@ -637,11 +646,74 @@ def analyze_single_star(
                 ge_tb += 1
         emp_p_track_b = float((1 + ge_tb) / (n_time_slides + 1))
 
-    # Dimming-mirror veto flags (v0.2.0-trackb-veto): reject symmetric two-sided variables/binaries/harmonics
+    # --- TDI Gate 12 / ungated (Gate 0) saturation-boundary veto (v0.2.1-gate12-veto) ---
+    # Stars near G ~ 11.1-11.7 straddle the Gaia TDI Gate 12 / ungated boundary, mixing
+    # gates {0, 10, 11, 12} within single FoV transits. Ungated (gate_mode == 0) transits
+    # exhibit an 8-17x flux scatter jump and one-sided positive brightening tail (+0.8%-2.6%)
+    # tightly correlated with AL centroid shifts (rho_wf ~ +0.25 to +0.78), while gated
+    # transits remain quiet (< 2%). Flag and veto this regime when the brightening matches
+    # the low-amplitude boundary artefact, without killing genuine >=3% brightenings or
+    # events present on clean gated transits (>=2%).
+    n_unique_gate_modes = int(len(u_gates))
+    has_gate0_and_gate12 = bool((0 in u_gates) and (12 in u_gates))
+    m_gate0 = gates == 0
+    m_gated = gates != 0
+    n_gate0 = int(np.sum(m_gate0))
+    n_gated = int(np.sum(m_gated))
+    frac_gate0 = float(n_gate0 / n_ok)
+    frac_gate12 = float(np.mean(gates == 12))
+    if "n_unique_gates_transit" in df.columns:
+        frac_mixed_gate_transits = float(np.mean(df["n_unique_gates_transit"].to_numpy(dtype=int) > 1))
+        mixed_ok = frac_mixed_gate_transits >= GATE12_MIN_MIXED_TRANSIT_FRAC
+    else:
+        frac_mixed_gate_transits = np.nan
+        mixed_ok = True
+
+    f_rel_pos = res_f1 / max(f0, 1e-12)
+    illum_pos_mask = (f_rel_pos / np.maximum(sf_rel_eff, 1e-9)) >= 2.5
+    max_frel_illum_tb = float(np.max(f_rel_pos[illum_pos_mask])) if np.any(illum_pos_mask) else 0.0
+    max_frel_illum = float(max(max_frel_illum_tb, best_pos["f_ev"]))
+    max_frel_gated = float(np.max(f_rel_pos[m_gated])) if n_gated > 0 else 0.0
+    frac_illum_gate0 = float(np.mean(m_gate0[illum_pos_mask])) if np.any(illum_pos_mask) else 0.0
+
+    std_f_g0 = float(np.std(f_rel_pos[m_gate0])) if n_gate0 >= 4 else 0.0
+    std_f_gated = float(np.std(f_rel_pos[m_gated])) if n_gated >= 4 else np.nan
+    gate0_flux_rms_ratio = float(std_f_g0 / max(std_f_gated, 1e-6)) if (n_gate0 >= 4 and n_gated >= 4) else 0.0
+    std_w_g0 = float(np.std(res_w1[m_gate0])) if n_gate0 >= 4 else 0.0
+    std_w_gated = float(np.std(res_w1[m_gated])) if n_gated >= 4 else np.nan
+    gate0_al_rms_ratio = float(std_w_g0 / max(std_w_gated, 1e-6)) if (n_gate0 >= 4 and n_gated >= 4) else 0.0
+    rho_wf_gate0 = (
+        float(np.corrcoef(res_w1[m_gate0], f_rel_pos[m_gate0])[0, 1])
+        if (n_gate0 >= 5 and np.std(res_w1[m_gate0]) > 0 and np.std(f_rel_pos[m_gate0]) > 0)
+        else 0.0
+    )
+
+    gate12_boundary_regime = bool(
+        has_gate0_and_gate12 and (n_unique_gate_modes >= GATE12_MIN_UNIQUE_GATES) and mixed_ok
+    )
+    gate12_artefact_flag = bool(
+        gate12_boundary_regime
+        and (max_frel_illum < GATE12_MAX_ILLUM_FREL)
+        and (max_frel_gated < GATE12_MAX_GATED_FREL)
+    )
+    gate12_veto_pass = not gate12_artefact_flag
+
+    # Dimming-mirror & Gate 12 veto flags (v0.2.0 + v0.2.1-gate12-veto)
     track_a_mirror_veto_pass = bool(best_neg["astrom_snr"] < 5.0)
     track_b_mirror_veto_pass = bool((tb_neg["track_b_snr"] < 5.0) and (best_neg["astrom_snr"] < 5.0))
     track_b_coupled_pass_p05 = bool((tb_pos["track_b_snr"] >= 5.0) and (emp_p_track_b < 0.05))
-    track_b_veto_pass_p01 = bool((tb_pos["track_b_snr"] >= 5.0) and (emp_p_track_b < 0.01) and track_b_mirror_veto_pass)
+    track_a_veto_pass_p01 = bool(
+        (best_pos["astrom_snr"] >= 5.0)
+        and (emp_p_track_a < 0.01)
+        and track_a_mirror_veto_pass
+        and gate12_veto_pass
+    )
+    track_b_veto_pass_p01 = bool(
+        (tb_pos["track_b_snr"] >= 5.0)
+        and (emp_p_track_b < 0.01)
+        and track_b_mirror_veto_pass
+        and gate12_veto_pass
+    )
 
     # Physical closure bounds for best Track A event
     phys = physical_closure_bounds(distance_pc, best_pos["f_ev"], best_pos["delta_al_mas"])
@@ -680,6 +752,21 @@ def analyze_single_star(
         "harmonic_delta_chi2": harmonic_delta_chi2,
         "harm_amp3_mas": harm_amp3,
         "harm_amp5_mas": harm_amp5,
+        # TDI Gate 12 / Gate 0 saturation-boundary diagnostics & veto (v0.2.1-gate12-veto)
+        "n_unique_gate_modes": n_unique_gate_modes,
+        "has_gate0_and_gate12": has_gate0_and_gate12,
+        "frac_gate0": frac_gate0,
+        "frac_gate12": frac_gate12,
+        "frac_mixed_gate_transits": frac_mixed_gate_transits,
+        "gate0_flux_rms_ratio": gate0_flux_rms_ratio,
+        "gate0_al_rms_ratio": gate0_al_rms_ratio,
+        "rho_wf_gate0": rho_wf_gate0,
+        "max_frel_illum": max_frel_illum,
+        "max_frel_gated": max_frel_gated,
+        "frac_illum_gate0": frac_illum_gate0,
+        "gate12_boundary_regime": gate12_boundary_regime,
+        "gate12_artefact_flag": gate12_artefact_flag,
+        "gate12_veto_pass": gate12_veto_pass,
         # Track A (Stage 3a) positive vs dimming mirror
         "track_a_f_ev": best_pos["f_ev"],
         "track_a_phot_snr": best_pos["phot_snr"],
@@ -688,9 +775,10 @@ def analyze_single_star(
         "track_a_r_al_mas": best_pos["r_al_mas"],
         "track_a_emp_p": emp_p_track_a,
         "track_a_mirror_veto_pass": track_a_mirror_veto_pass,
+        "track_a_veto_pass_p01": track_a_veto_pass_p01,
         "mirror_dim_astrom_snr": best_neg["astrom_snr"],
         "mirror_dim_phot_snr": best_neg["phot_snr"],
-        # Competing models & Track B (with v0.2.0 empirical null + dimming-mirror veto)
+        # Competing models & Track B (with v0.2.0 empirical null + mirror veto + v0.2.1 Gate 12 veto)
         **m2_fix,
         **m2_lens,
         **tb_pos,
