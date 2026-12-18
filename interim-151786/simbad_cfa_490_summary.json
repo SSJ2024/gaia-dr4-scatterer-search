@@ -1,0 +1,249 @@
+{
+  "mirror": "Harvard CfA SIMBAD mirror (simbad.harvard.edu/simbad/sim-tap/sync)",
+  "data_cutoff": "2026-10-14",
+  "cds_strasbourg_status": "degraded/HTTP 404 (cybersecurity incident)",
+  "n_queried": 490,
+  "n_answered_ok": 490,
+  "n_errors": 0,
+  "n_matched_6arcsec": 252,
+  "n_newly_explained_by_simbad_cfa": 29,
+  "n_unexplained_post_simbad_cfa": 461,
+  "newly_explained_by_method": {
+    "astrometric_orbit": 24,
+    "transit_dimming": 5
+  },
+  "newly_explained_list": [
+    {
+      "source_id": 748617678776016384,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 16.9923366788366,
+      "simbad_cfa_main_id": "UCAC4 618-048020",
+      "simbad_cfa_otype": "SB*",
+      "simbad_cfa_sep_arcsec": 0.08
+    },
+    {
+      "source_id": 823418008864217600,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 15.737010715473902,
+      "simbad_cfa_main_id": "BD+49  1892",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 0.16
+    },
+    {
+      "source_id": 944761692655304064,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 15.39133892861138,
+      "simbad_cfa_main_id": "TYC 2928-1567-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 1.49
+    },
+    {
+      "source_id": 978801503203010688,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 15.084723740336791,
+      "simbad_cfa_main_id": "UCAC4 693-045798",
+      "simbad_cfa_otype": "SB*",
+      "simbad_cfa_sep_arcsec": 0.04
+    },
+    {
+      "source_id": 583283187594125824,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 14.84769713410558,
+      "simbad_cfa_main_id": "UCAC4 478-046977",
+      "simbad_cfa_otype": "SB*",
+      "simbad_cfa_sep_arcsec": 0.71
+    },
+    {
+      "source_id": 977707115471960448,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 12.659631672686846,
+      "simbad_cfa_main_id": "TYC 3392-1583-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 0.51
+    },
+    {
+      "source_id": 584139539649222144,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 11.75825468378765,
+      "simbad_cfa_main_id": "TYC  232-48-1",
+      "simbad_cfa_otype": "SB*",
+      "simbad_cfa_sep_arcsec": 0.78
+    },
+    {
+      "source_id": 597353500455905280,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 11.395194509890228,
+      "simbad_cfa_main_id": "UCAC4 496-053058",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 0.62
+    },
+    {
+      "source_id": 927378413819127040,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 11.147785148857043,
+      "simbad_cfa_main_id": "BD+46  1314",
+      "simbad_cfa_otype": "SB*",
+      "simbad_cfa_sep_arcsec": 5.88
+    },
+    {
+      "source_id": 637877375887468288,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 10.909641649272995,
+      "simbad_cfa_main_id": "GSC 01409-00875",
+      "simbad_cfa_otype": "**",
+      "simbad_cfa_sep_arcsec": 0.61
+    },
+    {
+      "source_id": 747260434750628352,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 10.900859105001743,
+      "simbad_cfa_main_id": "TYC 2506-926-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 1.57
+    },
+    {
+      "source_id": 969529429021839872,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 10.15143119448155,
+      "simbad_cfa_main_id": "TYC 3378-311-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 0.62
+    },
+    {
+      "source_id": 578861471519274496,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 9.969471961434959,
+      "simbad_cfa_main_id": "TYC  230-1147-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 0.43
+    },
+    {
+      "source_id": 609160816525521664,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 9.802848423503118,
+      "simbad_cfa_main_id": "TYC  816-1375-1",
+      "simbad_cfa_otype": "SB*",
+      "simbad_cfa_sep_arcsec": 1.29
+    },
+    {
+      "source_id": 894629047669931136,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 9.69387098844745,
+      "simbad_cfa_main_id": "TYC 2462-644-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 0.57
+    },
+    {
+      "source_id": 941676016351645568,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 9.636921890506784,
+      "simbad_cfa_main_id": "Gaia DR3 941676016350196096",
+      "simbad_cfa_otype": "EB*",
+      "simbad_cfa_sep_arcsec": 2.01
+    },
+    {
+      "source_id": 727083232445059584,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 9.60218934510075,
+      "simbad_cfa_main_id": "BD+26  2062",
+      "simbad_cfa_otype": "SB*",
+      "simbad_cfa_sep_arcsec": 0.65
+    },
+    {
+      "source_id": 711355229710599808,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 9.058932175917576,
+      "simbad_cfa_main_id": "TYC 2486-395-1",
+      "simbad_cfa_otype": "SB*",
+      "simbad_cfa_sep_arcsec": 0.51
+    },
+    {
+      "source_id": 845650168338591232,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 8.430860981897728,
+      "simbad_cfa_main_id": "TYC 3828-364-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 1.2
+    },
+    {
+      "source_id": 597527571185822592,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 7.5574371157603295,
+      "simbad_cfa_main_id": "TYC  811-2314-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 0.73
+    },
+    {
+      "source_id": 828289463851384064,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 7.520490538585126,
+      "simbad_cfa_main_id": "BD+53  1382",
+      "simbad_cfa_otype": "SB*",
+      "simbad_cfa_sep_arcsec": 0.71
+    },
+    {
+      "source_id": 836265011962386432,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 6.476987987910343,
+      "simbad_cfa_main_id": "TYC 3449-72-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 0.81
+    },
+    {
+      "source_id": 749064183576009472,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 5.933690189305622,
+      "simbad_cfa_main_id": "TYC 2513-1069-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 0.49
+    },
+    {
+      "source_id": 773199425878124928,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 5.930179963573836,
+      "simbad_cfa_main_id": "NGP 46  39",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 1.42
+    },
+    {
+      "source_id": 827503106879050112,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 5.471640832402175,
+      "simbad_cfa_main_id": "TYC 3440-831-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 0.51
+    },
+    {
+      "source_id": 577078098018451584,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 5.261247977152061,
+      "simbad_cfa_main_id": "TYC  226-1242-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 0.69
+    },
+    {
+      "source_id": 647029955490186368,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 5.193381028349088,
+      "simbad_cfa_main_id": "TYC 1964-790-1",
+      "simbad_cfa_otype": "SB*",
+      "simbad_cfa_sep_arcsec": 0.36
+    },
+    {
+      "source_id": 874621337658610560,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 5.180477780811703,
+      "simbad_cfa_main_id": "TYC 1933-1426-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 0.74
+    },
+    {
+      "source_id": 979972212505622016,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 5.087079504391452,
+      "simbad_cfa_main_id": "TYC 3400-1107-1",
+      "simbad_cfa_otype": "Em*",
+      "simbad_cfa_sep_arcsec": 0.82
+    }
+  ]
+}

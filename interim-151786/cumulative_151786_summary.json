@@ -1,0 +1,196 @@
+{
+  "scope": {
+    "new_68500_batches": "batch-0168..batch-0304 (137 batches across chunk-002 [168-215] & chunk-003 [216-304])",
+    "interim_83500_batches": "batch-0001..batch-0167 (167 batches)",
+    "cumulative_batches": "batch-0001..batch-0304 (304 batches)",
+    "overlap_stars": 0,
+    "new_68500_stars": 68453,
+    "interim_83500_stars": 83250,
+    "cumulative_151786_unique_stars": 151703,
+    "note_completeness": "68,453 / 68,500 nominal stars unpacked in batches 168-304 (99.93%); cumulative 151,703 unique stars across batches 1-304 (batch-0305 excluded as requested)."
+  },
+  "per_method": {
+    "scatterer_v021_gate12_veto": {
+      "new_68500": {
+        "ok": 65293,
+        "dropped": 3160,
+        "flags_preregistered": 0,
+        "flags_unexplained": 0,
+        "v020_p01_mirror_pre_gate12": 277,
+        "v021_gate12_vetoed_from_p01": 171,
+        "v021_p01_mirror_gate12": 106,
+        "deep_k_max": 2000000,
+        "min_global_bh_q": 0.016323
+      },
+      "interim_83500_under_v021": {
+        "ok": 79404,
+        "dropped": 3846,
+        "flags_preregistered_v020": 24,
+        "flags_preregistered_v021": 4,
+        "flags_explained_v021": 4,
+        "flags_unexplained_v021": 0
+      },
+      "cumulative_151703_under_v021": {
+        "ok": 144697,
+        "dropped": 7006,
+        "flags_preregistered_sum_v021": 4,
+        "flags_explained_v021": 4,
+        "flags_unexplained_v021": 0
+      }
+    },
+    "transit_dimming": {
+      "new_68500": {
+        "ok": 65483,
+        "dropped": 2970,
+        "dropped_zero_hygiene": 2257,
+        "dropped_insufficient_epochs": 713,
+        "flags": 1245,
+        "periodic_bls": 1070,
+        "aperiodic": 175,
+        "explained_auto": 1069,
+        "unexplained_auto": 176,
+        "explained_simbad_cfa_extra": 5
+      },
+      "cumulative_151703": {
+        "ok": 145098,
+        "dropped": 6605,
+        "flags": 2868,
+        "periodic_bls": 2438,
+        "aperiodic": 430
+      }
+    },
+    "astrometric_orbit": {
+      "new_68500": {
+        "ok": 64998,
+        "dropped": 3455,
+        "dropped_zero_hygiene": 2257,
+        "dropped_insufficient_epochs": 1198,
+        "flags": 5747,
+        "explained_auto": 5468,
+        "unexplained_auto": 279,
+        "explained_simbad_cfa_extra": 24,
+        "explained_dr3_nss_extra": 1
+      },
+      "cumulative_151703": {
+        "ok": 144030,
+        "dropped": 7673,
+        "flags": 12813
+      }
+    },
+    "dyson_ir_excess": {
+      "new_68500": {
+        "ok": 57073,
+        "dropped": 11380,
+        "no_allwise_match": 4205,
+        "failed_wise_quality_gates": 7175,
+        "flags": 89,
+        "explained_auto": 53,
+        "unexplained_auto": 36,
+        "explained_simbad_cfa_extra": 0
+      },
+      "cumulative_151703": {
+        "ok": 117665,
+        "dropped": 34038,
+        "flags": 282
+      }
+    }
+  },
+  "cross_method": {
+    "new_68500": {
+      "n_unique_stars_flagged": 6979,
+      "n_multi_method_2plus": 101,
+      "n_multi_method_3plus": 1,
+      "counts_by_method": {
+        "scatterer": 0,
+        "transit_dimming": 1245,
+        "astrometric_orbit": 5747,
+        "dyson_ir_excess": 89
+      },
+      "pairwise_overlap": {
+        "scatterer": {
+          "scatterer": 0,
+          "transit_dimming": 0,
+          "astrometric_orbit": 0,
+          "dyson_ir_excess": 0
+        },
+        "transit_dimming": {
+          "scatterer": 0,
+          "transit_dimming": 1245,
+          "astrometric_orbit": 96,
+          "dyson_ir_excess": 3
+        },
+        "astrometric_orbit": {
+          "scatterer": 0,
+          "transit_dimming": 96,
+          "astrometric_orbit": 5747,
+          "dyson_ir_excess": 4
+        },
+        "dyson_ir_excess": {
+          "scatterer": 0,
+          "transit_dimming": 3,
+          "astrometric_orbit": 4,
+          "dyson_ir_excess": 89
+        }
+      },
+      "multi_method_by_role": {
+        "chunk_fgk_ms": 60,
+        "chunk_binary_ridge": 41
+      }
+    },
+    "cumulative_151703_v020_archive_sum": {
+      "n_unique_stars_flagged": 15724,
+      "n_multi_method_2plus": 262,
+      "n_multi_method_3plus": 1
+    }
+  },
+  "vetting": {
+    "new_68500_automated": {
+      "total": 6979,
+      "explained": 6489,
+      "unexplained": 490,
+      "exo_toi_k2_matches": 14
+    },
+    "new_68500_post_simbad_cfa_and_dr3": {
+      "total": 6979,
+      "explained": 6519,
+      "unexplained": 460,
+      "newly_explained_simbad_cfa_20261014": 29,
+      "newly_explained_dr3_nss": 1
+    },
+    "cumulative_151703_automated": {
+      "total": 15724,
+      "explained": 14668,
+      "unexplained": 1056
+    },
+    "cumulative_151703_post_simbad_cfa_and_v021": {
+      "total_with_v021_gate12_applied": 15704,
+      "explained": 14699,
+      "unexplained": 1005,
+      "note": "Adjusts interim-83500 scatterer counts for v0.2.1-gate12-veto (-20 Gate 12 strict flags: -8 explained, -12 unexplained)."
+    },
+    "unreachable_or_degraded_databases": [
+      "CDS Strasbourg primary SIMBAD TAP (HTTP 404 \u2014 ongoing cybersecurity incident)",
+      "CDS Strasbourg VizieR (VSX, ZTF, ASAS-SN, Pan-STARRS VizieR, OGLE \u2014 timeouts)",
+      "NASA ADS (ADS_API_TOKEN not set)"
+    ],
+    "simbad_mirror_used": "Harvard CfA SIMBAD TAP mirror (simbad.harvard.edu/simbad/sim-tap/sync, HTTP 200 on 490/490 stars, data ingested to 2026-10-14)"
+  },
+  "tess_planet_bar_verification": {
+    "new_68500_passing_planet_bar": 22,
+    "new_68500_with_archival_tess_lc": 13,
+    "new_68500_refuted_by_tess": 13,
+    "new_68500_no_archival_tess_lc_faint_t13p5_14p1": 9,
+    "new_68500_surviving_planet_candidates": 0,
+    "cumulative_151703_planet_bar_tested": 44,
+    "cumulative_151703_refuted_or_rejected": 35,
+    "cumulative_151703_unverified_no_tess_lc": 9,
+    "cumulative_151703_surviving_planet_candidates": 0
+  },
+  "clean_shortlist_new_68500": {
+    "total": 13,
+    "scatterer_unexplained": 0,
+    "planet_candidates_surviving_tess": 0,
+    "clean_uncatalogued_astrometric_orbits": 8,
+    "clean_unblended_dyson_ir_excess": 5
+  }
+}
