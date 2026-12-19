@@ -1,0 +1,224 @@
+{
+  "scope": {
+    "new_50500_batches": "batch-0305..batch-0405 (101 batches in chunk-003; batch-0406 excluded)",
+    "interim_151786_batches": "batch-0001..batch-0304 (304 batches)",
+    "cumulative_batches": "batch-0001..batch-0405 (405 batches)",
+    "overlap_stars": 0,
+    "new_50500_stars": 50473,
+    "interim_151786_stars": 151703,
+    "cumulative_202176_unique_stars": 202176,
+    "note_completeness": "50,473 / 50,500 nominal stars unpacked in batches 305-405 (99.95%); cumulative 202,176 unique stars across batches 1-405 (batch-0406+ excluded as requested)."
+  },
+  "per_method": {
+    "scatterer_v021_gate12_veto": {
+      "new_50500": {
+        "ok": 48194,
+        "dropped": 2279,
+        "flags_strict_pre_gate12": 37,
+        "gate12_killed_from_strict": 30,
+        "flags_strict_post_gate12_v021": 5,
+        "flags_explained_post_gate12_auto": 4,
+        "flags_unexplained_post_gate12_auto": 1,
+        "flags_unexplained_clean_after_epoch_audit": 0,
+        "note_automated_unexplained_1": "1048566482354147072 (G=11.06, 29.0sig, DR4 RUWE=1.71, DR3 RUWE=2.22, chunk_binary_ridge): epoch audit proves all brightenings (+1.1% to +2.85%) occur exclusively on gate_mode=12/0 transits over a gate_mode=10 baseline with zero BP/RP brightening (<0.005 mag) \u2014 a bright Gate 10->12/0 TDI-gate edge-case artefact on an uncatalogued binary, not a physical scatterer.",
+        "v020_p01_mirror_pre_gate12": 391,
+        "v021_gate12_vetoed_from_p01": 278,
+        "v021_p01_mirror_gate12": 113,
+        "deep_k_max": 2000000
+      },
+      "cumulative_202176_under_v021": {
+        "ok": 192891,
+        "dropped": 9285,
+        "flags_strict_post_gate12_v021": 9,
+        "flags_explained_v021": 8,
+        "flags_unexplained_auto_v021": 1,
+        "flags_unexplained_clean_physical": 0
+      }
+    },
+    "transit_dimming": {
+      "new_50500": {
+        "ok": 48297,
+        "dropped": 2176,
+        "dropped_zero_hygiene": 1782,
+        "dropped_insufficient_epochs": 394,
+        "flags": 1234,
+        "periodic_bls": 1005,
+        "aperiodic": 229,
+        "explained_auto": 1028,
+        "unexplained_auto": 206
+      },
+      "cumulative_202176": {
+        "ok": 193395,
+        "dropped": 8781,
+        "flags": 4102,
+        "periodic_bls": 3443,
+        "aperiodic": 659
+      }
+    },
+    "astrometric_orbit": {
+      "new_50500": {
+        "ok": 48011,
+        "dropped": 2462,
+        "dropped_zero_hygiene": 1782,
+        "dropped_insufficient_epochs": 680,
+        "flags": 4299,
+        "explained_auto": 4128,
+        "unexplained_auto": 171,
+        "explained_dr3_nss_extra": 1
+      },
+      "cumulative_202176": {
+        "ok": 192041,
+        "dropped": 10135,
+        "flags": 17112
+      }
+    },
+    "dyson_ir_excess": {
+      "new_50500": {
+        "ok": 41946,
+        "dropped": 8527,
+        "no_allwise_match": 2907,
+        "failed_wise_quality_gates": 5620,
+        "flags": 63,
+        "explained_auto": 41,
+        "unexplained_auto": 22
+      },
+      "cumulative_202176": {
+        "ok": 159611,
+        "dropped": 42565,
+        "flags": 345
+      }
+    }
+  },
+  "cross_method": {
+    "new_50500": {
+      "n_unique_stars_flagged": 5494,
+      "n_multi_method_2plus": 106,
+      "n_multi_method_3plus": 1,
+      "counts_by_method": {
+        "scatterer": 5,
+        "transit_dimming": 1234,
+        "astrometric_orbit": 4299,
+        "dyson_ir_excess": 63
+      },
+      "pairwise_overlap": {
+        "scatterer": {
+          "scatterer": 5,
+          "transit_dimming": 0,
+          "astrometric_orbit": 1,
+          "dyson_ir_excess": 0
+        },
+        "transit_dimming": {
+          "scatterer": 0,
+          "transit_dimming": 1234,
+          "astrometric_orbit": 96,
+          "dyson_ir_excess": 4
+        },
+        "astrometric_orbit": {
+          "scatterer": 1,
+          "transit_dimming": 96,
+          "astrometric_orbit": 4299,
+          "dyson_ir_excess": 7
+        },
+        "dyson_ir_excess": {
+          "scatterer": 0,
+          "transit_dimming": 4,
+          "astrometric_orbit": 7,
+          "dyson_ir_excess": 63
+        }
+      },
+      "multi_method_by_role": {
+        "chunk_fgk_ms": 64,
+        "chunk_binary_ridge": 42
+      }
+    },
+    "cumulative_202176_v021": {
+      "n_unique_stars_flagged": 21198,
+      "n_multi_method_2plus": 368,
+      "n_multi_method_3plus": 2
+    }
+  },
+  "vetting": {
+    "new_50500_automated": {
+      "total": 5494,
+      "explained": 5097,
+      "unexplained": 397,
+      "exo_toi_k2_matches": 12
+    },
+    "new_50500_post_mirrors_and_dr3": {
+      "total": 5494,
+      "explained": 5124,
+      "unexplained": 370,
+      "newly_explained_vizier_cfa": 26,
+      "newly_explained_simbad_cfa_20261014": 0,
+      "newly_explained_dr3_nss": 1
+    },
+    "cumulative_202176_automated": {
+      "total": 21218,
+      "explained": 19765,
+      "unexplained": 1453
+    },
+    "cumulative_202176_post_mirrors_and_v021": {
+      "total_with_v021_gate12_applied": 21198,
+      "explained": 19823,
+      "unexplained": 1375
+    },
+    "unreachable_or_degraded_databases": [
+      "CDS Strasbourg primary SIMBAD TAP (HTTP 404 \u2014 ongoing cybersecurity incident)",
+      "CDS Strasbourg primary VizieR (timeouts \u2014 ongoing cybersecurity incident)",
+      "Harvard CfA SIMBAD mirror (simbad.harvard.edu, cutoff 2026-10-14 \u2014 answered HTTP 200 on first 50/397 stars, then timed out under heavy load)",
+      "NASA ADS (ADS_API_TOKEN not set)"
+    ],
+    "external_mirrors_used": [
+      "Harvard CfA VizieR mirror (vizier.cfa.harvard.edu \u2014 HTTP 200 on 397/397 stars across VSX, ASAS-SN, ZTF, SB9, WDS + SDSS DR16/GLADE/HyperLEDA on clean Dyson stars)",
+      "Harvard CfA SIMBAD mirror (simbad.harvard.edu, cutoff 2026-10-14 \u2014 HTTP 200 on 50/397 stars before read timeouts)"
+    ]
+  },
+  "tess_planet_bar_verification": {
+    "new_50500_passing_planet_bar": 29,
+    "new_50500_with_archival_tess_lc": 19,
+    "new_50500_refuted_by_tess_total": 19,
+    "new_50500_refuted_by_tess_flat": 15,
+    "new_50500_refuted_by_tess_blend": 4,
+    "new_50500_no_archival_tess_lc_unverified": 10,
+    "new_50500_surviving_planet_candidates": 0,
+    "cumulative_202176_planet_bar_tested": 73,
+    "cumulative_202176_refuted_or_rejected": 54,
+    "cumulative_202176_unverified_no_tess_lc": 19,
+    "cumulative_202176_surviving_planet_candidates": 0
+  },
+  "clean_shortlist": {
+    "new_50500": {
+      "total": 14,
+      "scatterer_unexplained_clean": 0,
+      "planet_candidates_surviving_tess": 0,
+      "clean_uncatalogued_astrometric_orbits": 9,
+      "clean_unblended_dyson_ir_excess": 5
+    },
+    "cumulative_202176_surviving_post_followups": {
+      "total": 31,
+      "from_interim_83500_post_followup_9": {
+        "total": 5,
+        "orbits": 4,
+        "dyson_ir_excess": 1,
+        "note": "4 of original 9 refuted in followup-9"
+      },
+      "from_interim_151786_post_followup_13": {
+        "total": 12,
+        "orbits": 8,
+        "dyson_ir_excess": 4,
+        "note": "1 of original 13 (844901091682648320) compromised by 8.64\" SDSS galaxy in followup-13; 1 orbit (843677472680850432) is a real binary with aliased pipeline period"
+      },
+      "from_interim_200000_new": {
+        "total": 14,
+        "orbits": 9,
+        "dyson_ir_excess": 5
+      },
+      "totals_by_method": {
+        "scatterer": 0,
+        "planet_candidates_surviving_tess": 0,
+        "astrometric_orbit": 21,
+        "dyson_ir_excess": 10
+      }
+    }
+  }
+}

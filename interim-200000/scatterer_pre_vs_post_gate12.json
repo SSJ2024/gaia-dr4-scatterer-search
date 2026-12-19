@@ -1,0 +1,11 @@
+{
+  "pre_gate12_strict_total": 37,
+  "pre_gate12_strict_ta": 0,
+  "pre_gate12_strict_tb": 37,
+  "gate12_killed_from_strict": 30,
+  "gate12_zero_exceed_at_200k": 30,
+  "post_gate12_strict_total": 5,
+  "post_gate12_strict_ta": 0,
+  "post_gate12_strict_tb": 5,
+  "elapsed_sec": 436.8
+}
