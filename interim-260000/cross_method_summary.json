@@ -1,0 +1,41 @@
+{
+  "n_unique_stars_flagged": 6331,
+  "n_multi_method_2plus": 124,
+  "n_multi_method_3plus": 0,
+  "counts_by_method": {
+    "scatterer": 3,
+    "transit_dimming": 1428,
+    "astrometric_orbit": 4910,
+    "dyson_ir_excess": 114
+  },
+  "pairwise_overlap": {
+    "scatterer": {
+      "scatterer": 3,
+      "transit_dimming": 0,
+      "astrometric_orbit": 1,
+      "dyson_ir_excess": 0
+    },
+    "transit_dimming": {
+      "scatterer": 0,
+      "transit_dimming": 1428,
+      "astrometric_orbit": 118,
+      "dyson_ir_excess": 2
+    },
+    "astrometric_orbit": {
+      "scatterer": 1,
+      "transit_dimming": 118,
+      "astrometric_orbit": 4910,
+      "dyson_ir_excess": 3
+    },
+    "dyson_ir_excess": {
+      "scatterer": 0,
+      "transit_dimming": 2,
+      "astrometric_orbit": 3,
+      "dyson_ir_excess": 114
+    }
+  },
+  "multi_method_by_role": {
+    "chunk_fgk_ms": 89,
+    "chunk_binary_ridge": 35
+  }
+}

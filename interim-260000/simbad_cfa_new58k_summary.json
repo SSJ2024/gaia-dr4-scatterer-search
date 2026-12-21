@@ -1,0 +1,244 @@
+{
+  "mirror": "Harvard CfA SIMBAD mirror (simbad.harvard.edu, cutoff 2026-10-14) + Harvard CfA VizieR mirror (vizier.cfa.harvard.edu: VSX, ASAS-SN, ZTF, SB9, WDS)",
+  "data_cutoff": "2026-10-14 (SIMBAD-CfA)",
+  "cds_strasbourg_status": "degraded/HTTP 404 (SIMBAD) & timeout (VizieR) due to CDS cybersecurity incident",
+  "simbad_cfa_live_at_probe": false,
+  "simbad_cfa_n_queried": 462,
+  "simbad_cfa_n_answered_ok": 0,
+  "simbad_cfa_n_timeout_or_skipped": 462,
+  "simbad_cfa_n_matched_6arcsec": 0,
+  "n_newly_explained_by_simbad_cfa": 0,
+  "n_newly_explained_by_vizier_cfa_only": 28,
+  "n_newly_explained_external_mirrors_total": 28,
+  "n_unexplained_post_mirrors": 434,
+  "newly_explained_by_method": {
+    "transit_dimming": 16,
+    "astrometric_orbit": 12
+  },
+  "newly_explained_list": [
+    {
+      "source_id": 1448482191638100736,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 22.212262957915094,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:Gaia DR3 1448482191638100736 ROT"
+    },
+    {
+      "source_id": 1529809768210478848,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 21.073302315676678,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:Gaia DR3 1529809768210478848 ROT"
+    },
+    {
+      "source_id": 1630429685040313600,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 18.615267438347388,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "WDS:16516+6133 5.400000095367432"
+    },
+    {
+      "source_id": 1577863477225059712,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 16.897414103600898,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:Gaia DR3 1577863477225059712 ROT"
+    },
+    {
+      "source_id": 1631188519861747968,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 16.72160078249432,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "WDS:17055+6316 7.199999809265137"
+    },
+    {
+      "source_id": 1550390942255516800,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 16.54057181873996,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:Gaia DR3 1550390942255516800 ROT"
+    },
+    {
+      "source_id": 1503164547020572416,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 15.884277714374257,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:Gaia DR3 1503164547020572416 ROT"
+    },
+    {
+      "source_id": 1571144292948874624,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 15.630730078135922,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "WDS:12318+5508 6.599999904632568"
+    },
+    {
+      "source_id": 1384254799722713600,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 15.247178490146272,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "WDS:15499+4247 4.800000190734863"
+    },
+    {
+      "source_id": 1531245696035426048,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 14.629429005904859,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:NSV 5574"
+    },
+    {
+      "source_id": 1566786584769767168,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 14.153092830288552,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "WDS:13174+5812 4.0"
+    },
+    {
+      "source_id": 1534042849322843776,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 13.29962499943366,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "WDS:12397+4028 Aa,Ab 0.20000000298023224; WDS:12397+4028 AB 3.799999952316284"
+    },
+    {
+      "source_id": 1571703566410145920,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 12.882062473418591,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "WDS:12339+5629 6.5"
+    },
+    {
+      "source_id": 1556542331855453568,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 10.91626220780604,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:Gaia DR3 1556542331855453568 ROT"
+    },
+    {
+      "source_id": 1571162434891159808,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 9.807640744458478,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "WDS:12339+5522 11.5"
+    },
+    {
+      "source_id": 1456630294354604544,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 8.732472040437436,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:Gaia DR3 1456630290058555392 ROT"
+    },
+    {
+      "source_id": 1586778317503304064,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 8.7097641908295,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "WDS:14495+4517 7.300000190734863"
+    },
+    {
+      "source_id": 1401340969900228608,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 7.9053422251344,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:Gaia DR3 1401340969900228608 ROT"
+    },
+    {
+      "source_id": 1664955793262705536,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 7.510283932741883,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:Gaia DR3 1664956544879622016 ROT"
+    },
+    {
+      "source_id": 1716146958706661760,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 7.475723420992726,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:Gaia DR3 1716146958706661760 ROT"
+    },
+    {
+      "source_id": 1561939662637899136,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 7.1579318803938285,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "WDS:13337+5418 8.300000190734863"
+    },
+    {
+      "source_id": 1557461076899636864,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 6.601864713138919,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:Gaia DR3 1557461076899636864 ROT"
+    },
+    {
+      "source_id": 1523156073594708992,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 6.570100046175838,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:NSV 6109; WDS:13082+3844 6.300000190734863"
+    },
+    {
+      "source_id": 1729252377100311552,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 5.976270946334916,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:Gaia DR3 1729252377100311552 ROT"
+    },
+    {
+      "source_id": 1424284002294967424,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 5.878521675306421,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:Gaia DR3 1424284002294967424 ROT"
+    },
+    {
+      "source_id": 1432326410160372480,
+      "methods_flagged": "astrometric_orbit",
+      "max_significance": 5.412706937194443,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "VSX:ASASSN-V J170932.75+554033.6 ROT 25.917"
+    },
+    {
+      "source_id": 1389698447430527872,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 5.381053467692355,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "WDS:15318+4015 AB 25.0; WDS:15318+4015 AC 52.5"
+    },
+    {
+      "source_id": 1653227646325273984,
+      "methods_flagged": "transit_dimming",
+      "max_significance": 5.0903196069102075,
+      "simbad_cfa_main_id": "",
+      "simbad_cfa_otype": "",
+      "vizier_cfa_matches": "WDS:16157+7113 9.699999809265137"
+    }
+  ]
+}

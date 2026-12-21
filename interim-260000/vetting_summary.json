@@ -1,0 +1,56 @@
+{
+  "n_candidates_vetted": 6331,
+  "n_explained": 5869,
+  "n_unexplained": 462,
+  "match_radius_arcsec": 3.0,
+  "elapsed_sec": 420.77,
+  "databases": {
+    "gaia_dr4_sample": "ok (local sample metadata, 6331 rows)",
+    "gaia_dr4_tap": "ok (live, 6/6 tables, 1985 matched)",
+    "nasa_exoplanet_archive": "ok (live, 6488 rows)",
+    "tess_toi": "ok (live, 8183 rows)",
+    "kepler_koi": "ok (live, 9564 rows)",
+    "k2_planets": "ok (live, 4086 rows)",
+    "simbad": "skipped (HTTPError: HTTP Error 404: Not Found)",
+    "vsx": "skipped (URLError: <urlopen error timed out>)",
+    "ztf": "skipped (URLError: <urlopen error timed out>)",
+    "asassn": "skipped (URLError: <urlopen error timed out>)",
+    "panstarrs": "skipped (URLError: <urlopen error timed out>)",
+    "ogle": "skipped (URLError: <urlopen error timed out>)",
+    "ads": "skipped (ADS_API_TOKEN not set)"
+  },
+  "by_role": {
+    "chunk_binary_ridge": {
+      "total": 2167,
+      "explained": 2074,
+      "unexplained": 93
+    },
+    "chunk_fgk_ms": {
+      "total": 4164,
+      "explained": 3795,
+      "unexplained": 369
+    }
+  },
+  "by_method": {
+    "scatterer": {
+      "total": 3,
+      "explained": 3,
+      "unexplained": 0
+    },
+    "transit_dimming": {
+      "total": 1428,
+      "explained": 1209,
+      "unexplained": 219
+    },
+    "astrometric_orbit": {
+      "total": 4910,
+      "explained": 4724,
+      "unexplained": 186
+    },
+    "dyson_ir_excess": {
+      "total": 114,
+      "explained": 56,
+      "unexplained": 58
+    }
+  }
+}

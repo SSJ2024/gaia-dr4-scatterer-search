@@ -1,0 +1,16 @@
+{
+  "pre_gate12_strict_total": 14,
+  "pre_gate12_strict_ta": 0,
+  "pre_gate12_strict_tb": 14,
+  "gate12_killed_from_strict": 10,
+  "gate12_zero_exceed_at_200k": 10,
+  "gate12_zero_exceed_at_2m": 6,
+  "non_gate12_dropped_bh_rank_after_veto": 1,
+  "post_gate12_strict_total": 3,
+  "post_gate12_strict_ta": 0,
+  "post_gate12_strict_tb": 3,
+  "n_gate12_stage2_checked": 152,
+  "deep_k_gate12_cmp": 50000,
+  "deep_k_escalate_gate12_cmp": 2000000,
+  "note": "All 11 Gate-12-vetoed stars with 0/200,000 exceedances were escalated to K=2,000,000 for apples-to-apples v0.2.0 vs v0.2.1 comparison."
+}

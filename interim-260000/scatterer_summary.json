@@ -1,0 +1,37 @@
+{
+  "method": "scatterer",
+  "pipeline_version": "0.2.1-gate12-veto",
+  "n_stars_total": 58469,
+  "n_stars_ok": 55694,
+  "n_stage1_slides": 200,
+  "n_stage2_survivors_deep_checked": 177,
+  "deep_k": 50000,
+  "deep_k_escalate": 2000000,
+  "counts": {
+    "unvetoed_5sig_ral10": 2514,
+    "coupled_emp_p05_pre_mirror": 979,
+    "v020_emp_p01_mirror_pre_gate12": 255,
+    "v021_gate12_vetoed_from_p01": 126,
+    "v020_emp_p01_plus_mirror_veto": 129,
+    "v020_emp_p01_mirror_ta": 40,
+    "v020_emp_p01_mirror_tb": 90,
+    "strict_5sig_global_bh_q01_mirror": 3,
+    "strict_ta": 0,
+    "strict_tb": 3,
+    "n_gate12_boundary_regime_ok": 14391,
+    "n_gate12_artefact_flagged_ok": 13611
+  },
+  "calibration_ok_medians": {
+    "al_rms_m1_mas": 0.0382,
+    "g_mmag_rms": 2.555,
+    "rho_wf_star": -0.0052
+  },
+  "by_role_strict": {
+    "chunk_fgk_ms": 3
+  },
+  "by_role_v020_p01_mirror": {
+    "chunk_fgk_ms": 94,
+    "chunk_binary_ridge": 35
+  },
+  "elapsed_sec": 5.97
+}
