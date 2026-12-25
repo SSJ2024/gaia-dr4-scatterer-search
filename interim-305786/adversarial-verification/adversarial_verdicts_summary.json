@@ -1,0 +1,74 @@
+{
+  "date_utc": "2026-12-25",
+  "disclaimer": "Candidate language only. No technosignature, artificial-acceleration, or planet claim. Nothing published, posted, or emailed.",
+  "n_candidates_tested": 2,
+  "n_surviving_candidates": 0,
+  "n_killed": 2,
+  "candidates": {
+    "1961338872041630720": {
+      "verdict": "KILL",
+      "kill_category": "Partially resolved close binary / unmodeled high-order IPD scan-angle systematic (7psi-12psi)",
+      "decisive_numbers": {
+        "pure_5p_chi2_0": 489.65,
+        "pure_5p_chi2_red": 4.619,
+        "pure_5p_dchi2_jump": 229.77,
+        "m0_2to6psi_dchi2_jump": 63.33,
+        "m0_2to8psi_dchi2_jump": 30.78,
+        "m0_2to10psi_dchi2_jump": 13.25,
+        "m0_2to12psi_chi2_0": 85.68,
+        "m0_2to12psi_chi2_red": 1.02,
+        "m0_2to12psi_dchi2_jump": 4.39,
+        "m0_2to12psi_snr_f": 0.73,
+        "synthetic_real_jump_under_2to12psi_median_dchi2": 17.77,
+        "ipd_gof_harmonic_amplitude_dr4": 0.2666,
+        "ipd_gof_harmonic_amplitude_dr3": 0.0235,
+        "ipd_gof_harmonic_phase_deg": 44.01,
+        "astro_scanangle_sig35": 11.93,
+        "phot_g_scanangle_sig24": 7.87,
+        "phot_g_corr_ipd": -0.5275,
+        "has_residual_image": true,
+        "rv_nb_deblended_transits": "15/51",
+        "dr4_minus_dr3_dpm_sigma": 5.92,
+        "dr4_minus_dr2_dpm_sigma": 4.25,
+        "visit_wild_bootstrap_50k_f_global_42k_p": 1.0,
+        "bayesian_no_harmonics_lnB_kep_minus_jump": 1.5,
+        "bayesian_2to6psi_kepler_frac_e_gt_0p95": 0.6629
+      }
+    },
+    "1866662369619375744": {
+      "verdict": "KILL",
+      "kill_category": "Ordinary eccentric Keplerian binary degeneracy + failure of 42,281-star population look-elsewhere significance",
+      "decisive_numbers": {
+        "m0_2to6psi_chi2_0": 116.25,
+        "m0_2to6psi_chi2_red": 1.118,
+        "inter_visit_jump_dchi2": 33.71,
+        "inter_visit_jump_chi2_after": 82.54,
+        "kepler_e0p50_dchi2": 32.51,
+        "kepler_e0p80_P1298d_dchi2": 36.05,
+        "kepler_e0p90_P1275d_dchi2": 36.67,
+        "kepler_e0p95_P1269d_dchi2": 37.33,
+        "kepler_e0p99_P1263d_dchi2": 37.92,
+        "kepler_e0p99_chi2_after": 78.32,
+        "post_kepler_jump_snr": 0.725,
+        "synthetic_true_e0p95_binary_lnB_jump_minus_kep_3trials": [
+          7.82,
+          5.37,
+          1.31
+        ],
+        "white_noise_50k_M_eff": 12.74,
+        "white_noise_single_star_lee_p": 6.1e-07,
+        "white_noise_42281_star_global_p": 0.0255,
+        "visit_wild_bootstrap_300k_dc_global_42k_p": 0.7047,
+        "visit_wild_bootstrap_300k_f_global_42k_p": 1.0,
+        "leave_2_visits_out_dchi2": 18.63,
+        "leave_2_visits_out_chi2_0_red": 0.9816,
+        "gaia_dr4_astrometric_gof_al": 0.655,
+        "gaia_dr4_ruwe": 1.014,
+        "gaia_dr4_aen_mas": 0.0,
+        "dr4_minus_dr3_dpm_sigma": 2.03,
+        "dr4_minus_dr2_dpm_sigma": 1.61,
+        "neighbor_3p23_ruled_out": true
+      }
+    }
+  }
+}

@@ -1,0 +1,573 @@
+{
+  "source_id": "1961338872041630720",
+  "gaia_multi_release_astrometry": {
+    "dr4_dr3_status": "ok",
+    "dr4_dr3_row": {
+      "source_id": "1961338872041630720",
+      "ra": "331.83800944911656",
+      "ra_error": "0.0042885384",
+      "dec": "42.21565993675328",
+      "dec_error": "0.004575946",
+      "parallax": "3.152348434518471",
+      "parallax_error": "0.0063655064",
+      "pmra": "-8.250260761156362",
+      "pmra_error": "0.0029277382",
+      "pmdec": "-25.386136796184594",
+      "pmdec_error": "0.0030758623",
+      "ruwe": "1.1926866",
+      "astrometric_excess_noise": "0.05060638",
+      "astrometric_gof_al": "8.355821",
+      "astrometric_chi2_al": "1609.8087",
+      "astrometric_n_good_obs_al": "1001",
+      "ipd_gof_harmonic_amplitude": "0.26663828",
+      "ipd_gof_harmonic_phase": "44.00659",
+      "ipd_frac_multi_peak": "0",
+      "radial_velocity": "-17.590061",
+      "radial_velocity_error": "0.44631284",
+      "rv_nb_transits": "51",
+      "rv_renormalised_gof": "1.1546141",
+      "dr3_source_id": "1961338872041630720",
+      "dr3_angdist_mas": "0.2801573",
+      "ra3": "331.8380140899146",
+      "dec3": "42.21567043649066",
+      "plx3": "3.182035171818287",
+      "plx3_err": "0.011573067",
+      "pmra3": "-8.30373650785463",
+      "pmra3_err": "0.010460037",
+      "pmdec3": "-25.420682950529923",
+      "pmdec3_err": "0.01006209",
+      "ruwe3": "1.0956239",
+      "aen3": "0.073146656",
+      "gof3": "3.0485687",
+      "ipd3_amp": "0.023472417",
+      "ipd3_phase": "174.14326",
+      "rv3": "-17.260866",
+      "rv3_err": "0.6885038",
+      "rv3_n": "25",
+      "rv3_chip": "0.4568069"
+    },
+    "dr4_vs_dr3_metrics": {
+      "dpmra_masyr": 0.0535,
+      "dpmdec_masyr": 0.0345,
+      "dpm_tot_masyr": 0.0637,
+      "dpm_sigma_quad": 5.92,
+      "dpm_dv_kms": 0.0957,
+      "pm_from_pos_dr3_dr4_masyr": [
+        -8.249,
+        -25.199
+      ],
+      "dplx_mas": -0.0297,
+      "dplx_sigma": -2.25,
+      "ipd_amp_dr3_to_dr4": [
+        0.0235,
+        0.2666
+      ],
+      "ipd_phase_dr3_to_dr4_deg": [
+        174.1,
+        44.0
+      ],
+      "ruwe_dr3_to_dr4": [
+        1.096,
+        1.193
+      ],
+      "rv_dr3_to_dr4": [
+        "-17.260866",
+        "-17.590061"
+      ]
+    },
+    "dr2_status": "ok",
+    "dr2_row": {
+      "dr2_source_id": "1961338872041630720",
+      "ra2": "331.83801565282425",
+      "dec2": "42.2156740209294",
+      "plx2": "3.0999355180893984",
+      "plx2_err": "0.026355282154438192",
+      "pmra2": "-8.288000439499973",
+      "pmra2_err": "0.038050483682091366",
+      "pmdec2": "-25.22134420413641",
+      "pmdec2_err": "0.03975770972637027",
+      "aen2": "0.0",
+      "gof2": "1.9507208",
+      "rv2": NaN,
+      "rv2_err": NaN
+    },
+    "dr4_vs_dr2_metrics": {
+      "dpmra_masyr": 0.0377,
+      "dpmdec_masyr": -0.1648,
+      "dpm_tot_masyr": 0.1691,
+      "dpm_sigma_quad": 4.25,
+      "pm_from_pos_dr2_dr4_masyr": [
+        -8.27,
+        -25.352
+      ]
+    },
+    "esa_nss_two_body_orbit": {
+      "status": "ok",
+      "n_rows": 0,
+      "rows": []
+    },
+    "esa_nss_acceleration_astro": {
+      "status": "ok",
+      "n_rows": 0,
+      "rows": []
+    },
+    "esa_nss_non_linear_spectro": {
+      "status": "ok",
+      "n_rows": 0,
+      "rows": []
+    },
+    "esa_nss_vim_fl": {
+      "status": "ok",
+      "n_rows": 0,
+      "rows": []
+    },
+    "esa_tycho2tdsc_merge_best_neighbour": {
+      "status": "ok",
+      "n_rows": 0,
+      "rows": []
+    },
+    "esa_hipparcos2_best_neighbour": {
+      "status": "ok",
+      "n_rows": 0,
+      "rows": []
+    }
+  },
+  "external_archives": {
+    "ra_j2000": 331.838064,
+    "dec_j2000": 42.215783,
+    "services": {
+      "simbad_cds": {
+        "status": "error: HTTPError: HTTP Error 404: Not Found",
+        "n_rows": 0,
+        "rows": []
+      },
+      "simbad_cfa": {
+        "status": "error: TimeoutError: The read operation timed out",
+        "n_rows": 0,
+        "rows": []
+      },
+      "vizier_cds_probe": {
+        "status": "error: HTTPError: HTTP Error 404: Not Found"
+      },
+      "vizier_cfa": {
+        "WDS_double_stars": {
+          "catalog": "B/wds/wds",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "INT4_interferometry": {
+          "catalog": "B/int4/int4",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "ORB6_visual_orbits": {
+          "catalog": "B/orb6/orbits",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "SB9_spec_binaries": {
+          "catalog": "B/sb9/main",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "MSC_Tokovinin_multiples": {
+          "catalog": "J/ApJS/235/6/table1",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "ElBadry2021_wide_binaries": {
+          "catalog": "J/MNRAS/506/2269/catalog",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "Kervella2022_PMa_HipGaia": {
+          "catalog": "J/A+A/657/A7/tablea1",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "Brandt2021_HGCA": {
+          "catalog": "J/ApJS/254/42/hgca",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "Tokovinin_SOAR_speckle_2021": {
+          "catalog": "J/AJ/162/41/table3",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "Tokovinin_SOAR_speckle_2022": {
+          "catalog": "J/AJ/164/58/table2",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "Ziegler_SOAR_TESS_speckle": {
+          "catalog": "J/AJ/162/192/table2",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "APOGEE_DR17": {
+          "catalog": "III/284/allstars",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "LAMOST_DR7_LRS": {
+          "catalog": "V/156/dr7lrs",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "LAMOST_DR7_MRS": {
+          "catalog": "V/156/dr7mrs",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "LAMOST_DR9_LRS": {
+          "catalog": "V/164/dr9lrs",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "RAVE_DR6": {
+          "catalog": "III/283/rave6",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "GALAH_DR3": {
+          "catalog": "J/MNRAS/506/150/catalog",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "SDSS_SEGUE_DR16": {
+          "catalog": "V/154/sdss16",
+          "status": "ok",
+          "n_hits": 5,
+          "sample": [
+            "objID\tRA_ICRS\tDE_ICRS\tmode\tclass\tclean\te_RA_ICRS\te_DE_ICRS\tumag\tgmag\trmag\timag\tzmag\te_umag\te_gmag\te_rmag\te_imag\te_zmag\tzsp\te_zsp\tf_zsp\tzph\te_zph\t<zph>\tQ\tSDSS16\tSp-ID\tMJD",
+            "1237672025170707242\t331.838048\t+42.215772\t4\t6\t0\t    0.057\t    0.055\t14.957\t14.818\t12.456\t12.265\t13.007\t   0.005\t   0.010\t  0.002\t  0.002\t   0.006\t        \t           \t   \t       \t       \t       \t3\tSDSS J220721.13+421256.7\t                \t53885.3864",
+            "1237672025170707250\t331.838053\t+42.215762\t3\t6\t0\t    0.057\t    0.055\t14.771\t13.254\t14.057\t14.013\t12.710\t   0.005\t   0.003\t  0.002\t  0.004\t   0.005\t        \t           \t   \t       \t       \t       \t3\tSDSS J220721.13+421256.7\t                \t53885.3864"
+          ]
+        },
+        "TIC_v8p2": {
+          "catalog": "IV/39/tic82",
+          "status": "ok",
+          "n_hits": 2,
+          "sample": [
+            "TIC\tRAJ2000\tDEJ2000\tTYC\tUCAC4\t2MASS\tGAIA\tS/G\tRef\tpmRA\te_pmRA\tpmDE\te_pmDE\tr_pm\tTeff\ts_Teff\tlogg\ts_logg\t[M/H]\te_[M/H]\tRad\ts_Rad\tMass\ts_Mass\tLClass\tDist\ts_Dist\tNcont\tRcont\te_Mass\tE_Mass\te_Rad\tE_Rad\te_logg\tE_logg\te_Dist\tE_Dist\tr_Dist\te_Teff\tE_Teff\tr_Teff\te_RAJ2000\te_DEJ2000\tRAOdeg\tDEOdeg\te_RAOdeg\te_DEOdeg\tSloan",
+            "  468735983\t331.83806383471\t+42.21578261263\t            \t662-104287\t22072112+4212568 \t1961338872041630720\tSTAR    \ttmgaia2    \t   -8.288\t  0.038\t  -25.221\t 0.040\tgaia2 \t 5670.0\t  137.8\t 4.3973\t 0.0816\t       \t       \t   1.052\t 0.055\t 1.008\t 0.129\tDWARF   \t    319.6340\t      2.7135\t  429\t    0.6322\t 0.119\t 0.139\t 0.056\t 0.054\t 0.0922\t 0.0710\t    2.6910\t        2.7360\tbj2018\t 119.0\t 156.6\tdered \t     0.632505\t     0.616556\t331.83801565282\t 42.21567402093\t     0.019618\t     0.019594\tSloan",
+            " 2006337970\t331.83709180241\t+42.21723684971\t            \t          \t                 \t1961341831270967808\tSTAR    \tgaia2      \t   -3.172\t  0.686\t   -0.184\t 0.699\tgaia2 \t       \t       \t       \t       \t       \t       \t        \t      \t      \t      \t        \t   2241.5600\t   1154.4000\t     \t          \t      \t      \t      \t      \t       \t       \t  856.6800\t     1452.1200\tbj2018\t      \t      \t      \t    11.404037\t    10.838110\t331.83707335962\t 42.21723605877\t     0.362864\t     0.351526\tSloan"
+          ]
+        },
+        "TYCHO2": {
+          "catalog": "I/259/tyc2",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "UCAC4": {
+          "catalog": "I/322A/out",
+          "status": "ok",
+          "n_hits": 1,
+          "sample": [
+            "UCAC4\tRAJ2000\tDEJ2000\tePos\tf.mag\tof\tdb\tpmRA\tpmDE\tJmag\tKmag\tBmag\tVmag\trmag\timag\tH\tA\tb\th\tZ\tB\tL\tN\tS",
+            "662-104287\t331.8380627\t+42.2157881\t  24\t12.371\t0\t 0\t  -10.3\t  -24.5\t11.183\t10.747\t13.227\t12.485\t12.273\t12.143\t0\t0\t0\t1\t1\t0\t0\t1\t0"
+          ]
+        },
+        "2MASS_PSC": {
+          "catalog": "II/246/out",
+          "status": "ok",
+          "n_hits": 1,
+          "sample": [
+            "RAJ2000\tDEJ2000\t2MASS\tJmag\te_Jmag\tHmag\te_Hmag\tKmag\te_Kmag\tQflg\tRflg\tBflg\tCflg\tXflg\tAflg",
+            "331.838040\t+42.215797\t22072112+4212568 \t11.183\t 0.023\t10.879\t 0.029\t10.747\t 0.021\tAAA\t222\t111\t000\t0\t0"
+          ]
+        },
+        "VSX_variables": {
+          "catalog": "B/vsx/vsx",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "ASASSN_variables": {
+          "catalog": "II/366/catalog",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "ZTF_variables": {
+          "catalog": "J/ApJS/249/18/table2",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "Gaia_DR3_NSS_I357": {
+          "catalog": "I/357/tbooc",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "Gaia_DR3_EB_I358": {
+          "catalog": "I/358/veb",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "Gaia_DR3_VRM_I358": {
+          "catalog": "I/358/vrm",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "ROSAT_2RXS": {
+          "catalog": "J/A+A/588/A103/cat2rxs",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "eROSITA_eRASS1": {
+          "catalog": "J/A+A/682/A34/erass1-m",
+          "status": "ok",
+          "n_hits": 0,
+          "sample": []
+        },
+        "GALEX_AIS": {
+          "catalog": "II/335/galex_ais",
+          "status": "error: TimeoutError: The read operation timed out",
+          "n_hits": 0,
+          "sample": []
+        }
+      },
+      "nasa_exoplanet_archive": {
+        "pscomppars": {
+          "status": "ok",
+          "n_rows": 0,
+          "rows": []
+        },
+        "toi": {
+          "status": "error: HTTPError: HTTP Error 400: Bad Request",
+          "n_rows": 0,
+          "rows": []
+        },
+        "koi": {
+          "status": "error: HTTPError: HTTP Error 400: Bad Request",
+          "n_rows": 0,
+          "rows": []
+        },
+        "k2": {
+          "status": "ok",
+          "n_rows": 0,
+          "rows": []
+        }
+      },
+      "panstarrs_dr2": {
+        "status": "ok",
+        "n_rows": 5,
+        "rows": [
+          {
+            "objID": 158653318381409529,
+            "raMean": 331.83802155556873,
+            "decMean": 42.215697493651994,
+            "gMeanPSFMag": 13.154000282287598,
+            "rMeanPSFMag": 12.633000373840332,
+            "iMeanPSFMag": 12.37600040435791,
+            "zMeanPSFMag": 12.218000411987305,
+            "yMeanPSFMag": 12.109800338745117,
+            "rMeanKronMag": -999.0,
+            "nDetections": 108,
+            "sep_arcsec": 0.13900452843655908
+          },
+          {
+            "objID": 158653318378959269,
+            "raMean": 331.8376999,
+            "decMean": 42.21571803,
+            "gMeanPSFMag": -999.0,
+            "rMeanPSFMag": 13.558699607849121,
+            "iMeanPSFMag": 12.830300331115723,
+            "zMeanPSFMag": 12.490599632263184,
+            "yMeanPSFMag": -999.0,
+            "rMeanKronMag": 13.34689998626709,
+            "nDetections": 7,
+            "sep_arcsec": 0.8514157290197523
+          },
+          {
+            "objID": 158653318378718733,
+            "raMean": 331.8379145307073,
+            "decMean": 42.21505467435556,
+            "gMeanPSFMag": -999.0,
+            "rMeanPSFMag": -999.0,
+            "iMeanPSFMag": 16.30579948425293,
+            "zMeanPSFMag": 17.925800323486328,
+            "yMeanPSFMag": -999.0,
+            "rMeanKronMag": -999.0,
+            "nDetections": 3,
+            "sep_arcsec": 2.1935921635337383
+          },
+          {
+            "objID": 158653318365469239,
+            "raMean": 331.83648477,
+            "decMean": 42.21542899,
+            "gMeanPSFMag": 19.174800872802734,
+            "rMeanPSFMag": -999.0,
+            "iMeanPSFMag": -999.0,
+            "zMeanPSFMag": 18.672500610351562,
+            "yMeanPSFMag": -999.0,
+            "rMeanKronMag": -999.0,
+            "nDetections": 3,
+            "sep_arcsec": 4.149302786831676
+          },
+          {
+            "objID": 158663318371071279,
+            "raMean": 331.8370665676868,
+            "decMean": 42.21721729223792,
+            "gMeanPSFMag": -999.0,
+            "rMeanPSFMag": 19.4773006439209,
+            "iMeanPSFMag": 18.947799682617188,
+            "zMeanPSFMag": 18.709199905395508,
+            "yMeanPSFMag": 18.349899291992188,
+            "rMeanKronMag": 17.66029930114746,
+            "nDetections": 26,
+            "sep_arcsec": 6.1443086935087345
+          }
+        ]
+      },
+      "irsa_allwise": {
+        "status": "ok",
+        "n_rows": 1,
+        "rows": [
+          {
+            "designation": "J220721.12+421256.5",
+            "ra": "331.8380202",
+            "dec": "42.2157075",
+            "w1mpro": "10.709",
+            "w2mpro": "10.745",
+            "w3mpro": "10.794",
+            "w4mpro": "8.729",
+            "w3snr": "12.2",
+            "w4snr": "1.2",
+            "ext_flg": "0",
+            "nb": "1",
+            "ph_qual": "AAAU",
+            "cc_flags": "0000"
+          }
+        ]
+      },
+      "mast_observations_15arcsec": {
+        "status": "ok",
+        "n_obs": 19,
+        "collections": {
+          "HLSP": 9,
+          "PS1": 5,
+          "TESS": 4,
+          "SDSS": 1
+        },
+        "instruments": {
+          "Photometer": 13,
+          "GPC1": 5,
+          "SDSS Camera": 1
+        },
+        "highres_imaging_hits": []
+      },
+      "exofop_tess": {
+        "status": "ok",
+        "tic_id": "468735983",
+        "n_imaging": 0,
+        "n_spectroscopy": 0
+      },
+      "esa_datalink_retry": {
+        "status": "error: TimeoutError: The read operation timed out",
+        "bytes": 0
+      },
+      "ipac_ned": {
+        "status": "error: HTTPError: HTTP Error 400: Bad Request",
+        "n_rows": 0,
+        "rows": []
+      }
+    }
+  },
+  "companion_physical_limits": {
+    "a0_jump_au": 0.05173,
+    "m1_msun": 1.03,
+    "d_pc": 317.22,
+    "gaia_dr4_rv_constraints": {
+      "rv_nb_transits": 51,
+      "rv_duration_d": 1987.3,
+      "rv_single_kms": -17.59,
+      "rv_single_err_kms": 0.45,
+      "rv_std_kms": 3.79,
+      "rv_mad_kms": 2.91,
+      "rv_mean_err_kms": 2.88,
+      "rv_uwe": 1.162,
+      "rv_rgof": 1.155,
+      "rv_chisq_p": 0.0726,
+      "rv_nb_deblended": 15,
+      "vbroad_kms": 10.21,
+      "approx_3sig_K1_upper_kms": 3.21
+    },
+    "dark_companion_grid": [
+      {
+        "P_yr": 0.5,
+        "a_rel_au": 0.65,
+        "rho_sep_mas": 2.1,
+        "m2_min_dark_msun": 0.0885,
+        "m2_min_dark_mjup": 92.7,
+        "K1_sin_i_0p866_e0_kms": 2.67,
+        "K1_sin_i_0p866_e0p8_kms": 4.45,
+        "K1_sin_i_0p866_e0p95_kms": 8.55
+      },
+      {
+        "P_yr": 1.5,
+        "a_rel_au": 1.34,
+        "rho_sep_mas": 4.2,
+        "m2_min_dark_msun": 0.0413,
+        "m2_min_dark_mjup": 43.3,
+        "K1_sin_i_0p866_e0_kms": 0.89,
+        "K1_sin_i_0p866_e0p8_kms": 1.48,
+        "K1_sin_i_0p866_e0p95_kms": 2.85
+      },
+      {
+        "P_yr": 4.0,
+        "a_rel_au": 2.56,
+        "rho_sep_mas": 8.1,
+        "m2_min_dark_msun": 0.0212,
+        "m2_min_dark_mjup": 22.2,
+        "K1_sin_i_0p866_e0_kms": 0.33,
+        "K1_sin_i_0p866_e0p8_kms": 0.56,
+        "K1_sin_i_0p866_e0p95_kms": 1.07
+      },
+      {
+        "P_yr": 10.0,
+        "a_rel_au": 4.7,
+        "rho_sep_mas": 14.8,
+        "m2_min_dark_msun": 0.0114,
+        "m2_min_dark_mjup": 12.0,
+        "K1_sin_i_0p866_e0_kms": 0.13,
+        "K1_sin_i_0p866_e0p8_kms": 0.22,
+        "K1_sin_i_0p866_e0p95_kms": 0.43
+      },
+      {
+        "P_yr": 30.0,
+        "a_rel_au": 9.77,
+        "rho_sep_mas": 30.8,
+        "m2_min_dark_msun": 0.0055,
+        "m2_min_dark_mjup": 5.7,
+        "K1_sin_i_0p866_e0_kms": 0.04,
+        "K1_sin_i_0p866_e0p8_kms": 0.07,
+        "K1_sin_i_0p866_e0p95_kms": 0.14
+      }
+    ]
+  }
+}
