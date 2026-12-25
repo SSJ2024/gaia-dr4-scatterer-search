@@ -1,0 +1,13 @@
+{
+  "n_input_pre_extvet": 2,
+  "verdict_counts": {
+    "unexplained_nonkep_candidate": 2
+  },
+  "n_surviving_unexplained_candidates": 2,
+  "n_plots_saved": 2,
+  "plots": [
+    "/home/antigravity/interim-305786-work/results/plots/accel_cand_1961338872041630720.png",
+    "/home/antigravity/interim-305786-work/results/plots/accel_cand_1866662369619375744.png"
+  ],
+  "disclaimer": "Candidate language only. Unexplained non-Keplerian residuals do NOT imply technology."
+}

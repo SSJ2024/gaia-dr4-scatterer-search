@@ -1,0 +1,332 @@
+{
+  "scope": {
+    "new_batches": "batch-0523..batch-0612 (90 batches: 65 in chunk-004 [523-587] + 25 in chunk-005 [588-612]; 544 Drive Parquet files deduplicated to 540 unique files, 31.30 GB raw; batch-0613 excluded)",
+    "prev_batches": "batch-0001..batch-0522 (522 batches)",
+    "cumulative_batches": "batch-0001..batch-0612 (612 batches)",
+    "new_stars_unpacked": 44726,
+    "prev_stars_unpacked": 260645,
+    "cumulative_unique_stars": 305371,
+    "nominal_new_stars_500x90": 45000,
+    "unpack_completeness_pct": 99.39,
+    "overlap_with_prior_candidate_tables": 0,
+    "note_vs_305786": "User estimate ~305,786 included ~415 nominal/unpack-dropped stars across batches 0001-0612; exact unpacked unique stars joined across ASTROMETRY+PHOTOMETRY+CCD = 305,371 (batch-0613 excluded)."
+  },
+  "scatterer_v021_gate12_veto_unchanged": {
+    "new_batch_0523_0612": {
+      "total": 44726,
+      "ok": 42534,
+      "dropped": 2192,
+      "calibration_medians": {
+        "al_rms_m1_mas": 0.0417,
+        "g_mmag_rms": 3.093,
+        "rho_wf_star": 0.002
+      },
+      "v020_p01_mirror_pre_gate12": 441,
+      "v021_gate12_vetoed_from_p01": 312,
+      "v021_p01_mirror_gate12": 129,
+      "pre_gate12_strict_v020_2m": 45,
+      "gate12_killed_from_strict": 37,
+      "gate12_zero_exceed_at_2m": 15,
+      "non_gate12_dropped_bh_rank_after_veto": 2,
+      "post_gate12_strict_v021_2m": 6,
+      "post_gate12_strict_ta": 0,
+      "post_gate12_strict_tb": 6,
+      "explained_dr4_variable_nss": 5,
+      "edge_case_gate12_high_ruwe_leakage": 1,
+      "edge_case_source_id": "1915481029480714496",
+      "unexplained_clean_physical": 0,
+      "deep_k_max": 2000000
+    },
+    "cumulative_305371_vs_260645": {
+      "prev_260645_ok": 248585,
+      "prev_260645_dropped": 12060,
+      "prev_260645_strict_post_gate12": 12,
+      "prev_260645_explained": 11,
+      "prev_260645_unexplained_auto": 1,
+      "cum_305371_ok": 291119,
+      "cum_305371_dropped": 14252,
+      "cum_305371_strict_post_gate12": 18,
+      "cum_305371_explained": 16,
+      "cum_305371_unexplained_auto_gate12_edge_cases": 2,
+      "cum_305371_unexplained_clean_physical": 0
+    }
+  },
+  "acceleration_anomaly_v1_new": {
+    "scope": "batch-0523..batch-0612 (44,726 total; 42,281 ok with >=24 hygiene-ok epochs; 2,445 dropped)",
+    "summary": {
+      "pipeline": "acceleration_anomaly_v1.0",
+      "disclaimer": "Candidate language only; unexplained non-Keplerian residuals are NOT evidence of technology.",
+      "n_batches": 90,
+      "n_stars_total": 44726,
+      "n_stars_ok": 42281,
+      "n_dropped_insufficient_epochs": 2445,
+      "n_kepler_triggered": 12614,
+      "n_raw_nonkep_flagged": 76,
+      "n_candidates_pre_extvet": 2,
+      "class_counts": {
+        "quiet": 29667,
+        "keplerian_orbit": 10815,
+        "dropped_insufficient_epochs": 2445,
+        "quiet_mild_excess": 1584,
+        "smooth_accel": 139,
+        "artefact_single_visit": 27,
+        "known_binary_var_or_blend": 20,
+        "artefact_gate12": 18,
+        "artefact_phot_coupled": 6,
+        "high_ruwe_unresolved_binary": 3,
+        "candidate_jump_nonkep": 2
+      },
+      "controls_real_dr4": {
+        "quiet_fgk_ms_ruwe_lt_1p15": {
+          "n": 10421,
+          "raw_nonkep": 0,
+          "clean_candidates": 0,
+          "rate_clean": 0.0
+        },
+        "known_nss_two_body_orbit": {
+          "n": 4928,
+          "kep_or_acc_detected": 4576,
+          "raw_nonkep": 40,
+          "class_breakdown": {
+            "keplerian_orbit": 4533,
+            "quiet": 328,
+            "quiet_mild_excess": 24,
+            "artefact_single_visit": 19,
+            "artefact_gate12": 13,
+            "known_binary_var_or_blend": 6,
+            "smooth_accel": 3,
+            "artefact_phot_coupled": 2
+          }
+        },
+        "known_nss_acceleration": {
+          "n": 867,
+          "kep_or_acc_detected": 835,
+          "raw_nonkep": 7,
+          "class_breakdown": {
+            "keplerian_orbit": 785,
+            "smooth_accel": 43,
+            "quiet_mild_excess": 22,
+            "quiet": 10,
+            "artefact_gate12": 3,
+            "artefact_single_visit": 2,
+            "known_binary_var_or_blend": 1,
+            "artefact_phot_coupled": 1
+          }
+        },
+        "gate12_boundary_regime": {
+          "n": 11631,
+          "raw_nonkep": 19,
+          "vetoed_gate12": 18,
+          "clean_candidates": 0
+        }
+      },
+      "synthetic_injections": {
+        "n_hosts_requested": 80,
+        "n_hosts_used": 80,
+        "scenarios": {
+          "null_quiet": {
+            "n_hosts": 80,
+            "n_departed_acc_or_kep": 1,
+            "n_raw_nonkep_flag": 0,
+            "n_survive_art_and_loov": 0,
+            "rate_raw": 0.0,
+            "rate_clean": 0.0
+          },
+          "kepler_binary_P400_a0p5": {
+            "n_hosts": 80,
+            "n_departed_acc_or_kep": 80,
+            "n_raw_nonkep_flag": 0,
+            "n_survive_art_and_loov": 0,
+            "rate_raw": 0.0,
+            "rate_clean": 0.0
+          },
+          "kepler_binary_P900_e0p5_a0p8": {
+            "n_hosts": 80,
+            "n_departed_acc_or_kep": 80,
+            "n_raw_nonkep_flag": 0,
+            "n_survive_art_and_loov": 0,
+            "rate_raw": 0.0,
+            "rate_clean": 0.0
+          },
+          "smooth_accel_0p15": {
+            "n_hosts": 80,
+            "n_departed_acc_or_kep": 79,
+            "n_raw_nonkep_flag": 0,
+            "n_survive_art_and_loov": 0,
+            "rate_raw": 0.0,
+            "rate_clean": 0.0
+          },
+          "single_visit_glitch_10sig": {
+            "n_hosts": 80,
+            "n_departed_acc_or_kep": 74,
+            "n_raw_nonkep_flag": 1,
+            "n_survive_art_and_loov": 0,
+            "rate_raw": 0.0125,
+            "rate_clean": 0.0
+          },
+          "gate_step_0p4mas": {
+            "n_hosts": 80,
+            "n_departed_acc_or_kep": 46,
+            "n_raw_nonkep_flag": 0,
+            "n_survive_art_and_loov": 0,
+            "rate_raw": 0.0,
+            "rate_clean": 0.0
+          },
+          "kink_0p3masyr": {
+            "n_hosts": 80,
+            "n_departed_acc_or_kep": 78,
+            "n_raw_nonkep_flag": 28,
+            "n_survive_art_and_loov": 14,
+            "rate_raw": 0.35,
+            "rate_clean": 0.175
+          },
+          "kink_0p8masyr": {
+            "n_hosts": 80,
+            "n_departed_acc_or_kep": 80,
+            "n_raw_nonkep_flag": 72,
+            "n_survive_art_and_loov": 47,
+            "rate_raw": 0.9,
+            "rate_clean": 0.5875
+          },
+          "jump_0p4mas": {
+            "n_hosts": 80,
+            "n_departed_acc_or_kep": 79,
+            "n_raw_nonkep_flag": 49,
+            "n_survive_art_and_loov": 30,
+            "rate_raw": 0.6125,
+            "rate_clean": 0.375
+          },
+          "jump_0p8mas": {
+            "n_hosts": 80,
+            "n_departed_acc_or_kep": 79,
+            "n_raw_nonkep_flag": 55,
+            "n_survive_art_and_loov": 36,
+            "rate_raw": 0.6875,
+            "rate_clean": 0.45
+          }
+        }
+      },
+      "elapsed_sec": 120.2
+    },
+    "external_vetting": {
+      "n_input_pre_extvet": 2,
+      "verdict_counts": {
+        "unexplained_nonkep_candidate": 2
+      },
+      "n_surviving_unexplained_candidates": 2,
+      "n_plots_saved": 2,
+      "plots": [
+        "/home/antigravity/interim-305786-work/results/plots/accel_cand_1961338872041630720.png",
+        "/home/antigravity/interim-305786-work/results/plots/accel_cand_1866662369619375744.png"
+      ],
+      "disclaimer": "Candidate language only. Unexplained non-Keplerian residuals do NOT imply technology."
+    },
+    "deep_forensic_notes": {
+      "1961338872041630720": {
+        "batch": "batch-0590",
+        "G": 12.353,
+        "bp_rp": 0.928,
+        "distance_pc": 317.22,
+        "teff_K": 5788.6,
+        "logg": 4.435,
+        "mh": 0.148,
+        "snr_jump": 5.848,
+        "p_jump": 2.481e-09,
+        "bh_q_raw": 3.315e-08,
+        "tb_jump_days": 2221.29,
+        "dr_mas": 0.16306,
+        "dr_au": 0.05173,
+        "dRA_mas": -0.0955,
+        "dDec_mas": 0.1322,
+        "chi2_0_red": 1.79,
+        "chi2_red_after_jump": 1.166,
+        "dchi2_jump": 63.33,
+        "dchi2_kep_e_le_0p92": 61.42,
+        "dchi2_kep_e_le_0p95": 59.94,
+        "kep_ext_best_P_d": 1603.7,
+        "kep_ext_best_e": 0.95,
+        "dbic_jump_vs_acc": 42.06,
+        "dbic_jump_vs_kep": 20.75,
+        "loov_snr": 4.775,
+        "deep_k1000_emp_p": 0.001,
+        "ruwe_dr4_dr3": [
+          1.193,
+          1.096
+        ],
+        "rv_rgof": 1.15,
+        "dpm_dr4_dr3_sigma": 5.92,
+        "assessment": "Uncatalogued astrometric anomaly candidate; dPM=5.92sig supports real motion departure, but extended eccentric Keplerian (e=0.95, P=1604d) yields dchi2=59.94 vs jump 63.33. Not uniquely non-Keplerian; not a technology claim."
+      },
+      "1866662369619375744": {
+        "batch": "batch-0554",
+        "G": 14.213,
+        "bp_rp": 1.533,
+        "distance_pc": 284.85,
+        "teff_K": 4581.2,
+        "logg": 4.597,
+        "mh": 0.798,
+        "snr_jump": 5.14,
+        "p_jump": 1.374e-07,
+        "bh_q_raw": 1.592e-06,
+        "tb_jump_days": 2415.87,
+        "dr_mas": 0.18265,
+        "dr_au": 0.05203,
+        "dRA_mas": -0.1746,
+        "dDec_mas": 0.0537,
+        "chi2_0_red": 1.118,
+        "chi2_red_after_jump": 0.817,
+        "dchi2_jump": 33.71,
+        "dchi2_kep_e_le_0p92": 36.9,
+        "dchi2_kep_e_le_0p95": 35.18,
+        "kep_ext_best_P_d": 1603.7,
+        "kep_ext_best_e": 0.95,
+        "dbic_jump_vs_acc": 18.87,
+        "dbic_jump_vs_kep": 15.93,
+        "loov_snr": 4.665,
+        "deep_k1000_emp_p": 0.001,
+        "ruwe_dr4_dr3": [
+          1.014,
+          1.081
+        ],
+        "dpm_dr4_dr3_sigma": 2.03,
+        "gaia_closest_neighbor_arcsec": 3.23,
+        "assessment": "Weak/marginal jump candidate; baseline chi2_red already 1.118 (0.817 post-jump) and extended eccentric Keplerian (e=0.95, P=1604d) beats jump (35.18 vs 33.71). Neighbor at 3.23\". Not uniquely non-Keplerian; not a technology claim."
+      }
+    }
+  },
+  "companion_dyson_ir_quick_pass": {
+    "method": "dyson_ir_excess",
+    "n_stars_total": 44726,
+    "n_stars_ok_wise": 26689,
+    "n_candidates_fdr": 131,
+    "sigma_locus_w1_w3": 0.0645,
+    "sigma_locus_w1_w4": 0.6419,
+    "elapsed_sec": 9.57,
+    "by_role": {
+      "chunk_fgk_ms": {
+        "n_total": 32671,
+        "n_ok": 19204,
+        "n_candidates": 105
+      },
+      "chunk_binary_ridge": {
+        "n_total": 12055,
+        "n_ok": 7485,
+        "n_candidates": 26
+      }
+    }
+  },
+  "databases": {
+    "reached": [
+      "ESA Gaia DR4 TAP (gaia_source, all_source_flags, spurious_signal, nss_*, dr3_neighbourhood)",
+      "ESA Gaia DR3 TAP (gaia_source, nss_two_body_orbit, nss_acceleration_astro, nss_non_linear_spectro, nss_vim_fl)",
+      "IRSA/Gaia AllWISE crossmatch (40,444 / 44,726 matched)",
+      "NASA Exoplanet Archive (pscomppars, TOI, KOI, K2)",
+      "Harvard CfA VizieR mirror (VSX, SB9, WDS, ASAS-SN, ZTF)"
+    ],
+    "unavailable_or_degraded": [
+      "Harvard CfA SIMBAD mirror (read timeout)",
+      "CDS Strasbourg primary SIMBAD/VizieR (ongoing incident)",
+      "NASA ADS (ADS_API_TOKEN not set)"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "pre_gate12_strict_total": 45,
+  "pre_gate12_strict_ta": 0,
+  "pre_gate12_strict_tb": 45,
+  "gate12_killed_from_strict": 37,
+  "gate12_zero_exceed_at_200k": 15,
+  "non_gate12_dropped_bh_rank_after_veto": 2,
+  "post_gate12_strict_total": 6,
+  "post_gate12_strict_ta": 0,
+  "post_gate12_strict_tb": 6,
+  "n_gate12_stage2_checked": 383,
+  "deep_k_gate12_cmp": 50000,
+  "deep_k_escalate_gate12_cmp": 2000000,
+  "elapsed_sec": 555.2
+}

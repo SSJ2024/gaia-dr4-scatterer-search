@@ -1,0 +1,155 @@
+{
+  "pipeline": "acceleration_anomaly_v1.0",
+  "disclaimer": "Candidate language only; unexplained non-Keplerian residuals are NOT evidence of technology.",
+  "n_batches": 90,
+  "n_stars_total": 44726,
+  "n_stars_ok": 42281,
+  "n_dropped_insufficient_epochs": 2445,
+  "n_kepler_triggered": 12614,
+  "n_raw_nonkep_flagged": 76,
+  "n_candidates_pre_extvet": 2,
+  "class_counts": {
+    "quiet": 29667,
+    "keplerian_orbit": 10815,
+    "dropped_insufficient_epochs": 2445,
+    "quiet_mild_excess": 1584,
+    "smooth_accel": 139,
+    "artefact_single_visit": 27,
+    "known_binary_var_or_blend": 20,
+    "artefact_gate12": 18,
+    "artefact_phot_coupled": 6,
+    "high_ruwe_unresolved_binary": 3,
+    "candidate_jump_nonkep": 2
+  },
+  "controls_real_dr4": {
+    "quiet_fgk_ms_ruwe_lt_1p15": {
+      "n": 10421,
+      "raw_nonkep": 0,
+      "clean_candidates": 0,
+      "rate_clean": 0.0
+    },
+    "known_nss_two_body_orbit": {
+      "n": 4928,
+      "kep_or_acc_detected": 4576,
+      "raw_nonkep": 40,
+      "class_breakdown": {
+        "keplerian_orbit": 4533,
+        "quiet": 328,
+        "quiet_mild_excess": 24,
+        "artefact_single_visit": 19,
+        "artefact_gate12": 13,
+        "known_binary_var_or_blend": 6,
+        "smooth_accel": 3,
+        "artefact_phot_coupled": 2
+      }
+    },
+    "known_nss_acceleration": {
+      "n": 867,
+      "kep_or_acc_detected": 835,
+      "raw_nonkep": 7,
+      "class_breakdown": {
+        "keplerian_orbit": 785,
+        "smooth_accel": 43,
+        "quiet_mild_excess": 22,
+        "quiet": 10,
+        "artefact_gate12": 3,
+        "artefact_single_visit": 2,
+        "known_binary_var_or_blend": 1,
+        "artefact_phot_coupled": 1
+      }
+    },
+    "gate12_boundary_regime": {
+      "n": 11631,
+      "raw_nonkep": 19,
+      "vetoed_gate12": 18,
+      "clean_candidates": 0
+    }
+  },
+  "synthetic_injections": {
+    "n_hosts_requested": 80,
+    "n_hosts_used": 80,
+    "scenarios": {
+      "null_quiet": {
+        "n_hosts": 80,
+        "n_departed_acc_or_kep": 1,
+        "n_raw_nonkep_flag": 0,
+        "n_survive_art_and_loov": 0,
+        "rate_raw": 0.0,
+        "rate_clean": 0.0
+      },
+      "kepler_binary_P400_a0p5": {
+        "n_hosts": 80,
+        "n_departed_acc_or_kep": 80,
+        "n_raw_nonkep_flag": 0,
+        "n_survive_art_and_loov": 0,
+        "rate_raw": 0.0,
+        "rate_clean": 0.0
+      },
+      "kepler_binary_P900_e0p5_a0p8": {
+        "n_hosts": 80,
+        "n_departed_acc_or_kep": 80,
+        "n_raw_nonkep_flag": 0,
+        "n_survive_art_and_loov": 0,
+        "rate_raw": 0.0,
+        "rate_clean": 0.0
+      },
+      "smooth_accel_0p15": {
+        "n_hosts": 80,
+        "n_departed_acc_or_kep": 79,
+        "n_raw_nonkep_flag": 0,
+        "n_survive_art_and_loov": 0,
+        "rate_raw": 0.0,
+        "rate_clean": 0.0
+      },
+      "single_visit_glitch_10sig": {
+        "n_hosts": 80,
+        "n_departed_acc_or_kep": 74,
+        "n_raw_nonkep_flag": 1,
+        "n_survive_art_and_loov": 0,
+        "rate_raw": 0.0125,
+        "rate_clean": 0.0
+      },
+      "gate_step_0p4mas": {
+        "n_hosts": 80,
+        "n_departed_acc_or_kep": 46,
+        "n_raw_nonkep_flag": 0,
+        "n_survive_art_and_loov": 0,
+        "rate_raw": 0.0,
+        "rate_clean": 0.0
+      },
+      "kink_0p3masyr": {
+        "n_hosts": 80,
+        "n_departed_acc_or_kep": 78,
+        "n_raw_nonkep_flag": 28,
+        "n_survive_art_and_loov": 14,
+        "rate_raw": 0.35,
+        "rate_clean": 0.175
+      },
+      "kink_0p8masyr": {
+        "n_hosts": 80,
+        "n_departed_acc_or_kep": 80,
+        "n_raw_nonkep_flag": 72,
+        "n_survive_art_and_loov": 47,
+        "rate_raw": 0.9,
+        "rate_clean": 0.5875
+      },
+      "jump_0p4mas": {
+        "n_hosts": 80,
+        "n_departed_acc_or_kep": 79,
+        "n_raw_nonkep_flag": 49,
+        "n_survive_art_and_loov": 30,
+        "rate_raw": 0.6125,
+        "rate_clean": 0.375
+      },
+      "jump_0p8mas": {
+        "n_hosts": 80,
+        "n_departed_acc_or_kep": 79,
+        "n_raw_nonkep_flag": 55,
+        "n_survive_art_and_loov": 36,
+        "rate_raw": 0.6875,
+        "rate_clean": 0.45
+      }
+    }
+  },
+  "elapsed_sec": 120.2
+}
